@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Litestar main\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-19 17:13+0000\n"
+"POT-Creation-Date: 2026-11-30 21:40+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -48,8 +48,8 @@ msgstr ""
 #: litestar.dto.config.DTOConfig.exclude:7
 #: litestar.dto.config.DTOConfig.include:7
 msgid ""
-"The field names are dot-separated paths to nested fields, e.g. ``\"address."
-"street\"`` will"
+"The field names are dot-separated paths to nested fields, e.g. "
+"``\"address.street\"`` will"
 msgstr ""
 
 #: ../../../../litestar/dto/config.py:docstring of
@@ -136,11 +136,6 @@ msgstr ""
 msgid ""
 "Fields starting with an underscore are considered private and excluded from "
 "data transfer."
-msgstr ""
-
-#: ../../../../litestar/dto/config.py:docstring of
-#: litestar.dto.config.DTOConfig.experimental_codegen_backend:1
-msgid "Use the experimental codegen backend"
 msgstr ""
 
 #: ../../../../litestar/dto/config.py:docstring of
