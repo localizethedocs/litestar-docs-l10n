@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Litestar main\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-19 17:13+0000\n"
+"POT-Creation-Date: 2026-11-30 21:40+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -102,7 +102,10 @@ msgstr ""
 
 #: ../../../../litestar/security/session_auth/auth.py:docstring of
 #: litestar.security.session_auth.SessionAuth.dependencies:1
-msgid "An optional dictionary of dependency providers."
+msgid ""
+"A sequence of :class:`Provider <.di.Provider>` instances, or a mapping of "
+"names or types to providers, :class:`Provide <.di.Provide>` instances or "
+"callables."
 msgstr ""
 
 #: ../../../../litestar/security/session_auth/auth.py:docstring of

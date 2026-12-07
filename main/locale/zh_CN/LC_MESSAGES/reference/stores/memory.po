@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Litestar main\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-19 17:13+0000\n"
+"POT-Creation-Date: 2026-11-30 21:40+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -31,27 +31,50 @@ msgstr ""
 msgid "Initialize :class:`MemoryStore`"
 msgstr ""
 
-#: ../../../../litestar/stores/memory.py:docstring of
-#: litestar.stores.memory.MemoryStore.set:1
-msgid "Set a value."
-msgstr ""
-
 #: ../../../reference/stores/memory.rst:0
 msgid "Parameters"
 msgstr ""
 
 #: ../../../../litestar/stores/memory.py:docstring of
-#: litestar.stores.memory.MemoryStore.set:3
-msgid "Key to associate the value with"
+#: litestar.stores.memory.MemoryStore.__init__:3
+msgid ""
+"Maximum total size in bytes of the stored keys and values. If storing a "
+"value exceeds it, the oldest values are deleted until it fits. A value that, "
+"together with its key, is larger than ``max_size`` is not stored, and any "
+"value stored under its key is deleted"
 msgstr ""
 
 #: ../../../../litestar/stores/memory.py:docstring of
-#: litestar.stores.memory.MemoryStore.set:4
-msgid "Value to store"
+#: litestar.stores.memory.MemoryStore.__init__:7
+msgid ""
+"Maximum number of stored values. If storing a value exceeds it, the oldest "
+"values are deleted"
+msgstr ""
+
+#: ../../../../litestar/stores/memory.py:docstring of
+#: litestar.stores.memory.MemoryStore.set:1
+msgid "Set a value."
+msgstr ""
+
+#: ../../../../litestar/stores/memory.py:docstring of
+#: litestar.stores.memory.MemoryStore.set:3
+msgid ""
+"If ``max_size`` or ``max_entries`` is exceeded, the oldest values are "
+"deleted."
 msgstr ""
 
 #: ../../../../litestar/stores/memory.py:docstring of
 #: litestar.stores.memory.MemoryStore.set:5
+msgid "Key to associate the value with"
+msgstr ""
+
+#: ../../../../litestar/stores/memory.py:docstring of
+#: litestar.stores.memory.MemoryStore.set:6
+msgid "Value to store"
+msgstr ""
+
+#: ../../../../litestar/stores/memory.py:docstring of
+#: litestar.stores.memory.MemoryStore.set:7
 msgid "Time in seconds before the key is considered expired"
 msgstr ""
 
@@ -60,7 +83,7 @@ msgid "Returns"
 msgstr ""
 
 #: ../../../../litestar/stores/memory.py:docstring of
-#: litestar.stores.memory.MemoryStore.set:7
+#: litestar.stores.memory.MemoryStore.set:9
 msgid "``None``"
 msgstr ""
 

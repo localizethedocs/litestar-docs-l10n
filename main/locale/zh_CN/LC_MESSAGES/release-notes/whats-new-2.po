@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Litestar main\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-19 17:13+0000\n"
+"POT-Creation-Date: 2026-11-30 21:40+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -44,7 +44,7 @@ msgstr ""
 #: ../../../release-notes/whats-new-2.rst:18
 msgid ""
 "The name \"Starlite\" was chosen as an homage to `Starlette <https://"
-"www.starlette.io/>`_, the ASGI framework and toolkit Starlite was initially "
+"starlette.dev/>`_, the ASGI framework and toolkit Starlite was initially "
 "based on. Over the course of its development, Starlite grew more independent "
 "and relied less on Starlette, up to the point were Starlette was officially "
 "removed as a dependency in November 2022, with the release of `v1.39.0 "
@@ -324,7 +324,7 @@ msgid "``starlite.AbstractAsyncClassicPaginator``"
 msgstr ""
 
 #: ../../../release-notes/whats-new-2.rst:112
-msgid ":class:`.pagination.AbstractAsyncClassicPaginator`"
+msgid "``litestar.pagination.AbstractAsyncClassicPaginator``"
 msgstr ""
 
 #: ../../../release-notes/whats-new-2.rst:114
@@ -332,7 +332,7 @@ msgid "``starlite.AbstractAsyncCursorPaginator``"
 msgstr ""
 
 #: ../../../release-notes/whats-new-2.rst:114
-msgid ":class:`.pagination.AbstractAsyncCursorPaginator`"
+msgid "``litestar.pagination.AbstractAsyncCursorPaginator``"
 msgstr ""
 
 #: ../../../release-notes/whats-new-2.rst:116
@@ -340,7 +340,7 @@ msgid "``starlite.AbstractAsyncOffsetPaginator``"
 msgstr ""
 
 #: ../../../release-notes/whats-new-2.rst:116
-msgid ":class:`.pagination.AbstractAsyncOffsetPaginator`"
+msgid "``litestar.pagination.AbstractAsyncOffsetPaginator``"
 msgstr ""
 
 #: ../../../release-notes/whats-new-2.rst:118
@@ -348,7 +348,7 @@ msgid "``starlite.AbstractSyncClassicPaginator``"
 msgstr ""
 
 #: ../../../release-notes/whats-new-2.rst:118
-msgid ":class:`.pagination.AbstractSyncClassicPaginator`"
+msgid "``litestar.pagination.AbstractSyncClassicPaginator``"
 msgstr ""
 
 #: ../../../release-notes/whats-new-2.rst:120
@@ -356,7 +356,7 @@ msgid "``starlite.AbstractSyncCursorPaginator``"
 msgstr ""
 
 #: ../../../release-notes/whats-new-2.rst:120
-msgid ":class:`.pagination.AbstractSyncCursorPaginator`"
+msgid "``litestar.pagination.AbstractSyncCursorPaginator``"
 msgstr ""
 
 #: ../../../release-notes/whats-new-2.rst:122
@@ -364,7 +364,7 @@ msgid "``starlite.AbstractSyncOffsetPaginator``"
 msgstr ""
 
 #: ../../../release-notes/whats-new-2.rst:122
-msgid ":class:`.pagination.AbstractSyncOffsetPaginator`"
+msgid "``litestar.pagination.AbstractSyncOffsetPaginator``"
 msgstr ""
 
 #: ../../../release-notes/whats-new-2.rst:124
@@ -372,7 +372,7 @@ msgid "``starlite.ClassicPagination``"
 msgstr ""
 
 #: ../../../release-notes/whats-new-2.rst:124
-msgid ":class:`.pagination.ClassicPagination`"
+msgid "``litestar.pagination.ClassicPagination``"
 msgstr ""
 
 #: ../../../release-notes/whats-new-2.rst:126
@@ -380,7 +380,7 @@ msgid "``starlite.CursorPagination``"
 msgstr ""
 
 #: ../../../release-notes/whats-new-2.rst:126
-msgid ":class:`.pagination.CursorPagination`"
+msgid "``litestar.pagination.CursorPagination``"
 msgstr ""
 
 #: ../../../release-notes/whats-new-2.rst:128
@@ -388,7 +388,7 @@ msgid "``starlite.OffsetPagination``"
 msgstr ""
 
 #: ../../../release-notes/whats-new-2.rst:128
-msgid ":class:`.pagination.OffsetPagination`"
+msgid "``litestar.pagination.OffsetPagination``"
 msgstr ""
 
 #: ../../../release-notes/whats-new-2.rst:130
@@ -1177,12 +1177,13 @@ msgstr ""
 #: ../../../release-notes/whats-new-2.rst:471
 msgid ""
 "from litestar import post\n"
+"from litestar.params import JSONBody\n"
 "\n"
 "from .models import User, UserDTO, UserReturnDTO\n"
 "\n"
 "\n"
 "@post(dto=UserDTO, return_dto=UserReturnDTO, sync_to_thread=False)\n"
-"def create_user(data: User) -> User:\n"
+"def create_user(data: JSONBody[User]) -> User:\n"
 "    return data"
 msgstr ""
 
@@ -1200,6 +1201,7 @@ msgid ""
 "\n"
 "from litestar import Litestar, post\n"
 "from litestar.dto import DTOConfig, dto_field\n"
+"from litestar.params import JSONBody\n"
 "\n"
 "from .my_lib import Base\n"
 "\n"
@@ -1216,7 +1218,7 @@ msgid ""
 "\n"
 "\n"
 "@post(\"/users\", dto=UserDTO, sync_to_thread=False)\n"
-"def create_user(data: User) -> User:\n"
+"def create_user(data: JSONBody[User]) -> User:\n"
 "    assert data.name == \"Litestar User\"\n"
 "    data.created_at = datetime.min\n"
 "    return data\n"
@@ -1230,8 +1232,8 @@ msgid ""
 "> curl http://127.0.0.1:8000/users -H 'Content-Type: application/json' -d "
 "'{\"userName\":\"Litestar User\",\"password\":\"xyz\",\"created_at\":"
 "\"2023-04-24T00:00:00Z\"}'\n"
-"{\"created_at\":\"0001-01-01T00:00:00\",\"id\":"
-"\"c23fdf6c-9721-4058-8a6c-968e3c2bd7da\",\"userName\":\"Litestar User\"}"
+"{\"created_at\":\"0001-01-01T00:00:00\",\"id\":\"e68c7952-2f9f-4864-a6c2-"
+"f2bb70fa0bdc\",\"userName\":\"Litestar User\"}"
 msgstr ""
 
 #: ../../../release-notes/whats-new-2.rst:478
@@ -1250,6 +1252,7 @@ msgid ""
 "\n"
 "from litestar import Litestar, post\n"
 "from litestar.dto import DTOConfig, dto_field\n"
+"from litestar.params import JSONBody\n"
 "\n"
 "from .my_lib import Base\n"
 "\n"
@@ -1292,7 +1295,7 @@ msgid ""
 "\n"
 "@post(\"/users\", dto=UserDTO, return_dto=ReadUserDTO, "
 "sync_to_thread=False)\n"
-"def create_user(data: User) -> User:\n"
+"def create_user(data: JSONBody[User]) -> User:\n"
 "    data.created_at = datetime.min\n"
 "    data.address = Address(street=\"123 Main St\", city=\"Anytown\", "
 "state=\"NY\", zip=\"12345\")\n"
@@ -1326,6 +1329,7 @@ msgid ""
 "\n"
 "from litestar import Litestar, post\n"
 "from litestar.dto import dto_field\n"
+"from litestar.params import JSONBody\n"
 "\n"
 "from .my_lib import Base\n"
 "\n"
@@ -1343,7 +1347,7 @@ msgid ""
 "\n"
 "\n"
 "@post(\"/users\", dto=UserDTO, sync_to_thread=False)\n"
-"def create_user(data: User) -> User:\n"
+"def create_user(data: JSONBody[User]) -> User:\n"
 "    # even though the client did not send the id field,\n"
 "    # since it is a primary key it is autogenerated\n"
 "    assert \"id\" in vars(data)\n"
@@ -1364,8 +1368,8 @@ msgid ""
 "> curl http://127.0.0.1:8000/users -H 'Content-Type: application/json' -d "
 "'{\"name\":\"Litestar User\",\"password\":\"xyz\",\"created_at\":"
 "\"2023-04-24T00:00:00Z\"}'\n"
-"{\"created_at\":\"0001-01-01T00:00:00\",\"id\":\"0a9cac35-eb3a-4926-a818-"
-"bb895f66d851\",\"name\":\"Litestar User\"}"
+"{\"created_at\":\"0001-01-01T00:00:00\",\"id\":\"72ddde50-55cf-4d79-a2a9-"
+"c05d70c8e37a\",\"name\":\"Litestar User\"}"
 msgstr ""
 
 #: ../../../release-notes/whats-new-2.rst:486

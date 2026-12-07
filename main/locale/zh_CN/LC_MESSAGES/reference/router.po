@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Litestar main\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-19 17:13+0000\n"
+"POT-Creation-Date: 2026-11-30 21:40+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -77,8 +77,9 @@ msgstr ""
 #: ../../../../litestar/router.py:docstring of
 #: litestar.router.Router.__init__:14
 msgid ""
-"A string keyed mapping of dependency :class:`Provide <.di.Provide>` "
-"instances."
+"A sequence of :class:`Provider <.di.Provider>` instances, or a mapping of "
+"names or types to providers, :class:`Provide <.di.Provide>` instances or "
+"callables."
 msgstr ""
 
 #: ../../../../litestar/router.py:docstring of
@@ -129,8 +130,9 @@ msgstr ""
 #: ../../../../litestar/router.py:docstring of
 #: litestar.router.Router.__init__:25
 msgid ""
-"A mapping of :func:`Parameter <.params.ParameterKwarg>` definitions "
-"available to all application paths."
+"A sequence of :class:`parameter <.params.ParameterKwarg>` definitions that "
+"each set ``name``, available to all application paths. A mapping of them is "
+"deprecated."
 msgstr ""
 
 #: ../../../../litestar/router.py:docstring of

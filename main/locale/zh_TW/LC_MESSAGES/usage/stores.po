@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Litestar main\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-19 17:13+0000\n"
+"POT-Creation-Date: 2026-11-30 21:40+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -318,10 +318,37 @@ msgid ""
 msgstr ""
 
 #: ../../../usage/stores.rst:126
-msgid "What can be stored"
+msgid "Limiting the size of a memory store"
 msgstr ""
 
 #: ../../../usage/stores.rst:128
+msgid ""
+"Values that do not expire, or that are set faster than they expire, make "
+"a :class:`MemoryStore <.memory.MemoryStore>` grow. To prevent this, it can "
+"be limited by the total size of its keys and values in bytes, by the number "
+"of values, or both. When a limit is exceeded, the oldest values are deleted:"
+msgstr ""
+
+#: ../../../usage/stores.rst:133
+msgid ""
+"from litestar.stores.memory import MemoryStore\n"
+"\n"
+"store = MemoryStore(max_size=50 * 1024 * 1024, max_entries=10_000)"
+msgstr ""
+
+#: ../../../usage/stores.rst:138
+msgid ""
+"No limit is applied by default, since deleting values early is not suitable "
+"for all applications, for example server side sessions. The exception to "
+"this is the store Litestar creates for :doc:`response caching </usage/"
+"caching>`."
+msgstr ""
+
+#: ../../../usage/stores.rst:144
+msgid "What can be stored"
+msgstr ""
+
+#: ../../../usage/stores.rst:146
 msgid ""
 "Stores generally operate on :class:`bytes`; They accept bytes to store, and "
 "will return bytes. For convenience, the :meth:`set <.base.Store.set>` method "
@@ -330,7 +357,7 @@ msgid ""
 "when a string has been passed to :meth:`set <.base.Store.set>`."
 msgstr ""
 
-#: ../../../usage/stores.rst:133
+#: ../../../usage/stores.rst:151
 msgid ""
 "The reason for this limitation is simple: Different backends used to store "
 "the data offer vastly different encoding, storage, and (de)serialization "
@@ -340,11 +367,11 @@ msgid ""
 "store a very wide variety of data."
 msgstr ""
 
-#: ../../../usage/stores.rst:138
+#: ../../../usage/stores.rst:156
 msgid "Technical details"
 msgstr ""
 
-#: ../../../usage/stores.rst:140
+#: ../../../usage/stores.rst:158
 msgid ""
 ":class:`MemoryStore <.memory.MemoryStore>` differs from this, because it "
 "does not do any encoding before storing the value. This means that it's "
@@ -355,11 +382,11 @@ msgid ""
 "<.memory.MemoryStore>` will always behave in this case."
 msgstr ""
 
-#: ../../../usage/stores.rst:148
+#: ../../../usage/stores.rst:166
 msgid "Namespacing"
 msgstr ""
 
-#: ../../../usage/stores.rst:150
+#: ../../../usage/stores.rst:168
 msgid ""
 "When stores are being used for more than one purpose, some extra bookkeeping "
 "is required to safely perform bulk operations such as :class:`delete_all "
@@ -368,7 +395,7 @@ msgid ""
 "commands/flushall/>`_ command might have unforeseen consequences."
 msgstr ""
 
-#: ../../../usage/stores.rst:155
+#: ../../../usage/stores.rst:173
 msgid ""
 "To help with this, some stores offer namespacing capabilities, allowing to "
 "build a simple hierarchy of stores. These come with the "
@@ -378,14 +405,14 @@ msgid ""
 "affect itself and its child namespaces."
 msgstr ""
 
-#: ../../../usage/stores.rst:160
+#: ../../../usage/stores.rst:178
 msgid ""
 "When using the :class:`RedisStore <.redis.RedisStore>`, this allows to reuse "
 "the same underlying :class:`Redis <redis.asyncio.Redis>` instance and "
 "connection, while ensuring isolation."
 msgstr ""
 
-#: ../../../usage/stores.rst:164
+#: ../../../usage/stores.rst:182
 msgid ""
 ":class:`RedisStore <.redis.RedisStore>` uses the ``LITESTAR`` namespace by "
 "default; all keys created by this store, will use the ``LITESTAR`` prefix "
@@ -395,13 +422,13 @@ msgid ""
 "effect free."
 msgstr ""
 
-#: ../../../usage/stores.rst:169
+#: ../../../usage/stores.rst:187
 msgid ""
 "This can be turned off by explicitly passing ``namespace=None`` to the store "
 "when creating a new instance."
 msgstr ""
 
-#: ../../../usage/stores.rst:173
+#: ../../../usage/stores.rst:191
 msgid ""
 "from litestar import Litestar\n"
 "from litestar.stores.redis import RedisStore\n"
@@ -418,25 +445,25 @@ msgid ""
 "app = Litestar(on_shutdown=[on_shutdown])"
 msgstr ""
 
-#: ../../../usage/stores.rst:175
+#: ../../../usage/stores.rst:193
 msgid ""
 "Even though all three stores defined here use the same Redis instance, "
 "calling ``delete_all`` on the ``cache_store`` will not affect data within "
 "the ``session_store``."
 msgstr ""
 
-#: ../../../usage/stores.rst:178
+#: ../../../usage/stores.rst:196
 msgid ""
 "Defining stores hierarchically like this still allows to easily clear "
 "everything, by simply calling :meth:`delete_all <.base.Store.delete_all>` on "
 "the root store."
 msgstr ""
 
-#: ../../../usage/stores.rst:183
+#: ../../../usage/stores.rst:201
 msgid "Managing stores with the registry"
 msgstr ""
 
-#: ../../../usage/stores.rst:185
+#: ../../../usage/stores.rst:203
 msgid ""
 "The :class:`StoreRegistry <litestar.stores.registry.StoreRegistry>` is a "
 "central place through which stores can be configured and managed, and can "
@@ -446,27 +473,27 @@ msgid ""
 "<litestar.app.Litestar>` attribute."
 msgstr ""
 
-#: ../../../usage/stores.rst:190
+#: ../../../usage/stores.rst:208
 msgid "It operates on a few basic principles:"
 msgstr ""
 
-#: ../../../usage/stores.rst:192
+#: ../../../usage/stores.rst:210
 msgid "An initial mapping of stores can be provided to the registry"
 msgstr ""
 
-#: ../../../usage/stores.rst:193
+#: ../../../usage/stores.rst:211
 msgid ""
 "Registered stores can be requested with :meth:`get "
 "<.registry.StoreRegistry.get>`"
 msgstr ""
 
-#: ../../../usage/stores.rst:194
+#: ../../../usage/stores.rst:212
 msgid ""
 "If a store has been requested that has not been registered yet, a store of "
 "that name will be created and registered using the `the default factory`_"
 msgstr ""
 
-#: ../../../usage/stores.rst:199
+#: ../../../usage/stores.rst:217
 msgid ""
 "from litestar import Litestar\n"
 "from litestar.stores.memory import MemoryStore\n"
@@ -483,13 +510,13 @@ msgid ""
 "# but subsequent requests will return the same instance"
 msgstr ""
 
-#: ../../../usage/stores.rst:202
+#: ../../../usage/stores.rst:220
 msgid ""
 "This pattern offers isolation of stores, and an easy way to configure stores "
 "used by middlewares and other Litestar features or third party integrations."
 msgstr ""
 
-#: ../../../usage/stores.rst:205
+#: ../../../usage/stores.rst:223
 msgid ""
 "In the following example, the store set up by "
 "the :class:`RateLimitMiddleware "
@@ -497,27 +524,27 @@ msgid ""
 "registry:"
 msgstr ""
 
-#: ../../../usage/stores.rst:209
+#: ../../../usage/stores.rst:227
 msgid ""
 "from litestar import Litestar\n"
-"from litestar.middleware.rate_limit import RateLimitConfig\n"
+"from litestar.middleware.rate_limit import RateLimitMiddleware\n"
 "\n"
-"app = Litestar(middleware=[RateLimitConfig((\"second\", 1)).middleware])\n"
+"app = Litestar(middleware=[RateLimitMiddleware((\"second\", 1))])\n"
 "rate_limit_store = app.stores.get(\"rate_limit\")"
 msgstr ""
 
-#: ../../../usage/stores.rst:212
+#: ../../../usage/stores.rst:230
 msgid ""
 "This works because :class:`RateLimitMiddleware "
 "<litestar.middleware.rate_limit.RateLimitMiddleware>` will request its store "
 "internally via ``app.stores.get`` as well."
 msgstr ""
 
-#: ../../../usage/stores.rst:217
+#: ../../../usage/stores.rst:235
 msgid "The default factory"
 msgstr ""
 
-#: ../../../usage/stores.rst:219
+#: ../../../usage/stores.rst:237
 msgid ""
 "The pattern above is made possible by using the registry's default factory; "
 "A callable that gets invoked every time a store is requested that hasn't "
@@ -525,7 +552,7 @@ msgid ""
 "to :meth:`dict.get`."
 msgstr ""
 
-#: ../../../usage/stores.rst:223
+#: ../../../usage/stores.rst:241
 msgid ""
 "By default, the default factory is a function that returns a "
 "new :class:`MemoryStore <litestar.stores.memory.MemoryStore>` instance. This "
@@ -533,13 +560,13 @@ msgid ""
 "the registry."
 msgstr ""
 
-#: ../../../usage/stores.rst:227
+#: ../../../usage/stores.rst:245
 msgid ""
 "To make use of this, a registry instance can be passed directly to the "
 "application:"
 msgstr ""
 
-#: ../../../usage/stores.rst:230
+#: ../../../usage/stores.rst:248
 msgid ""
 "from litestar import Litestar\n"
 "from litestar.stores.memory import MemoryStore\n"
@@ -555,24 +582,24 @@ msgid ""
 "app = Litestar([], stores=StoreRegistry(default_factory=default_factory))"
 msgstr ""
 
-#: ../../../usage/stores.rst:232
+#: ../../../usage/stores.rst:250
 msgid ""
 "The registry will now return the same :class:`MemoryStore "
 "<litestar.stores.memory.MemoryStore>` every time an undefined store is being "
 "requested."
 msgstr ""
 
-#: ../../../usage/stores.rst:237
+#: ../../../usage/stores.rst:255
 msgid "Using the registry to configure integrations"
 msgstr ""
 
-#: ../../../usage/stores.rst:239
+#: ../../../usage/stores.rst:257
 msgid ""
 "This mechanism also allows to control the stores used by various "
 "integrations, such as middlewares:"
 msgstr ""
 
-#: ../../../usage/stores.rst:242
+#: ../../../usage/stores.rst:260
 msgid ""
 "from pathlib import Path\n"
 "\n"
@@ -590,7 +617,7 @@ msgid ""
 ")"
 msgstr ""
 
-#: ../../../usage/stores.rst:245
+#: ../../../usage/stores.rst:263
 msgid ""
 "In this example, the registry is being set up with stores using the "
 "``sessions`` and ``response_cache`` keys. These are not magic constants, but "
@@ -599,13 +626,13 @@ msgid ""
 "reuse stores, without the need for a more complex setup:"
 msgstr ""
 
-#: ../../../usage/stores.rst:250
+#: ../../../usage/stores.rst:268
 msgid ""
 "from pathlib import Path\n"
 "\n"
 "from litestar import Litestar\n"
 "from litestar.config.response_cache import ResponseCacheConfig\n"
-"from litestar.middleware.rate_limit import RateLimitConfig\n"
+"from litestar.middleware.rate_limit import RateLimitMiddleware\n"
 "from litestar.middleware.session.server_side import ServerSideSessionConfig\n"
 "from litestar.stores.file import FileStore\n"
 "from litestar.stores.redis import RedisStore\n"
@@ -616,32 +643,31 @@ msgid ""
 "    response_cache_config=ResponseCacheConfig(store=\"redis\"),\n"
 "    middleware=[\n"
 "        ServerSideSessionConfig(store=\"file\").middleware,\n"
-"        RateLimitConfig(rate_limit=(\"second\", 10), "
-"store=\"redis\").middleware,\n"
+"        RateLimitMiddleware(rate_limit=(\"second\", 10), store=\"redis\"),\n"
 "    ],\n"
 ")"
 msgstr ""
 
-#: ../../../usage/stores.rst:252
+#: ../../../usage/stores.rst:270
 msgid ""
 "Now the rate limit middleware and response caching will use the ``redis`` "
 "store, while sessions will be store in the ``file`` store."
 msgstr ""
 
-#: ../../../usage/stores.rst:257
+#: ../../../usage/stores.rst:275
 msgid "Setting up the default factory with namespacing"
 msgstr ""
 
-#: ../../../usage/stores.rst:259
+#: ../../../usage/stores.rst:277
 msgid ""
 "The default factory can be used in conjunction with `namespacing`_ to create "
 "isolated, hierarchically organized stores, with minimal boilerplate:"
 msgstr ""
 
-#: ../../../usage/stores.rst:263
+#: ../../../usage/stores.rst:281
 msgid ""
 "from litestar import Litestar, get\n"
-"from litestar.middleware.rate_limit import RateLimitConfig\n"
+"from litestar.middleware.rate_limit import RateLimitMiddleware\n"
 "from litestar.middleware.session.server_side import ServerSideSessionConfig\n"
 "from litestar.stores.redis import RedisStore\n"
 "from litestar.stores.registry import StoreRegistry\n"
@@ -659,24 +685,24 @@ msgid ""
 "    [cached_handler],\n"
 "    stores=StoreRegistry(default_factory=root_store.with_namespace),\n"
 "    middleware=[\n"
-"        RateLimitConfig((\"second\", 1)).middleware,\n"
+"        RateLimitMiddleware((\"second\", 1)),\n"
 "        ServerSideSessionConfig().middleware,\n"
 "    ],\n"
 ")"
 msgstr ""
 
-#: ../../../usage/stores.rst:266
+#: ../../../usage/stores.rst:284
 msgid ""
 "Without any extra configuration, every call to ``app.stores.get`` with a "
 "unique name will return a namespace for this name only, while re-using the "
 "underlying Redis instance."
 msgstr ""
 
-#: ../../../usage/stores.rst:271
+#: ../../../usage/stores.rst:289
 msgid "Store lifetime"
 msgstr ""
 
-#: ../../../usage/stores.rst:273
+#: ../../../usage/stores.rst:291
 msgid ""
 "Stores may not be automatically closed when the application is shut down. "
 "This is the case in particular for the RedisStore if you are not using the "
