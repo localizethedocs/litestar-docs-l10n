@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Litestar main\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-19 17:13+0000\n"
+"POT-Creation-Date: 2026-11-30 21:40+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -46,16 +46,17 @@ msgid ""
 "By setting :paramref:`~litestar.handlers.HTTPRouteHandler.cache` to "
 "``True``, the response from the handler will be cached. If no "
 "``cache_key_builder`` is set in the route handler, caching for the route "
-"handler will be enabled for the :attr:`~.config.response_cache."
-"ResponseCacheConfig.default_expiration`."
+"handler will be enabled for "
+"the :attr:`~.config.response_cache.ResponseCacheConfig.default_expiration`."
 msgstr ""
 
 #: ../../../usage/caching.rst:18
 msgid ""
-"If the default :paramref:`~litestar.config.response_cache."
-"ResponseCacheConfig.default_expiration` is set to ``None``, setting up the "
-"route handler with :paramref:`~litestar.handlers.HTTPRouteHandler.cache` set "
-"to ``True`` will keep the response in cache indefinitely."
+"If the "
+"default :paramref:`~litestar.config.response_cache.ResponseCacheConfig.default_expiration` "
+"is set to ``None``, setting up the route handler "
+"with :paramref:`~litestar.handlers.HTTPRouteHandler.cache` set to ``True`` "
+"will keep the response in cache indefinitely."
 msgstr ""
 
 #: ../../../usage/caching.rst:22
@@ -66,9 +67,9 @@ msgstr ""
 
 #: ../../../usage/caching.rst:25
 msgid ""
-"Caching the response for 120 seconds by setting the :paramref:`~litestar."
-"handlers.HTTPRouteHandler.cache` parameter to the number of seconds to cache "
-"the response."
+"Caching the response for 120 seconds by setting "
+"the :paramref:`~litestar.handlers.HTTPRouteHandler.cache` parameter to the "
+"number of seconds to cache the response."
 msgstr ""
 
 #: ../../../usage/caching.rst:25
@@ -82,15 +83,15 @@ msgstr ""
 
 #: ../../../usage/caching.rst:31
 msgid ""
-"If you want the response to be cached indefinitely, you can pass the :class:"
-"`~.config.response_cache.CACHE_FOREVER` sentinel instead:"
+"If you want the response to be cached indefinitely, you can pass "
+"the :class:`~.config.response_cache.CACHE_FOREVER` sentinel instead:"
 msgstr ""
 
 #: ../../../usage/caching.rst:35
 msgid ""
-"Caching the response indefinitely by setting the :paramref:`~litestar."
-"handlers.HTTPRouteHandler.cache` parameter to :class:`~litestar.config."
-"response_cache.CACHE_FOREVER`."
+"Caching the response indefinitely by setting "
+"the :paramref:`~litestar.handlers.HTTPRouteHandler.cache` parameter "
+"to :class:`~litestar.config.response_cache.CACHE_FOREVER`."
 msgstr ""
 
 #: ../../../usage/caching.rst:35
@@ -111,8 +112,8 @@ msgstr ""
 #: ../../../usage/caching.rst:44
 msgid ""
 "You can configure caching behaviour on the application level by passing an "
-"instance of :class:`~.config.response_cache.ResponseCacheConfig` to the :"
-"class:`Litestar instance <.app.Litestar>`."
+"instance of :class:`~.config.response_cache.ResponseCacheConfig` to "
+"the :class:`Litestar instance <.app.Litestar>`."
 msgstr ""
 
 #: ../../../usage/caching.rst:48
@@ -121,16 +122,18 @@ msgstr ""
 
 #: ../../../usage/caching.rst:50
 msgid ""
-"By default, caching will use the :class:`~.stores.memory.MemoryStore`, but "
-"it can be configured with any :class:`~.stores.base.Store`, for example :"
-"class:`~.stores.redis.RedisStore`:"
+"By default, caching will use a :class:`~.stores.memory.MemoryStore` limited "
+"to 100 MB of keys and values, and to 100,000 entries; once it is full, the "
+"oldest entries are deleted. It can be configured with "
+"any :class:`~.stores.base.Store`, for example a ``MemoryStore`` with "
+"different limits, or a :class:`~.stores.redis.RedisStore`:"
 msgstr ""
 
-#: ../../../usage/caching.rst:54
+#: ../../../usage/caching.rst:55
 msgid "Using Redis as the cache store."
 msgstr ""
 
-#: ../../../usage/caching.rst:54
+#: ../../../usage/caching.rst:55
 msgid ""
 "import asyncio\n"
 "\n"
@@ -155,22 +158,33 @@ msgid ""
 ")"
 msgstr ""
 
-#: ../../../usage/caching.rst:58
+#: ../../../usage/caching.rst:59
+msgid ""
+"These limits apply to the store Litestar creates under the name set "
+"in :attr:`ResponseCacheConfig.store "
+"<.config.response_cache.ResponseCacheConfig.store>`. If another feature, "
+"such as rate limiting or server side sessions, is configured to use a store "
+"of the same name, it shares this store and its values can be deleted when "
+"the cache is full. Use distinct store names, or register the store "
+"explicitly."
+msgstr ""
+
+#: ../../../usage/caching.rst:65
 msgid "Specifying a cache key builder"
 msgstr ""
 
-#: ../../../usage/caching.rst:60
+#: ../../../usage/caching.rst:67
 msgid ""
 "Litestar uses the request's path + sorted query parameters as the cache key. "
 "This can be adjusted by providing a \"key builder\" function, either at "
 "application or route handler level."
 msgstr ""
 
-#: ../../../usage/caching.rst:64
+#: ../../../usage/caching.rst:71
 msgid "Using a custom cache key builder."
 msgstr ""
 
-#: ../../../usage/caching.rst:64
+#: ../../../usage/caching.rst:71
 msgid ""
 "from litestar import Litestar, Request\n"
 "from litestar.config.response_cache import ResponseCacheConfig\n"
@@ -184,11 +198,11 @@ msgid ""
 "response_cache_config=ResponseCacheConfig(key_builder=key_builder))"
 msgstr ""
 
-#: ../../../usage/caching.rst:68
+#: ../../../usage/caching.rst:75
 msgid "Using a custom cache key builder for a specific route handler."
 msgstr ""
 
-#: ../../../usage/caching.rst:68
+#: ../../../usage/caching.rst:75
 msgid ""
 "from litestar import Litestar, Request, get\n"
 "\n"
@@ -205,23 +219,23 @@ msgid ""
 "app = Litestar([cached_handler])"
 msgstr ""
 
-#: ../../../usage/caching.rst:72
+#: ../../../usage/caching.rst:79
 msgid "Using the cache_response_filter"
 msgstr ""
 
-#: ../../../usage/caching.rst:74
+#: ../../../usage/caching.rst:81
 msgid ""
-"The :attr:`~.config.response_cache.ResponseCacheConfig."
-"cache_response_filter` can be customized to implement any caching logic "
-"based on the application's needs. For example, you might want to cache only "
-"successful responses, or cache responses based on certain headers or content."
+"The :attr:`~.config.response_cache.ResponseCacheConfig.cache_response_filter` "
+"can be customized to implement any caching logic based on the application's "
+"needs. For example, you might want to cache only successful responses, or "
+"cache responses based on certain headers or content."
 msgstr ""
 
-#: ../../../usage/caching.rst:78
+#: ../../../usage/caching.rst:85
 msgid "Using the cache_response_filter to customize caching behavior."
 msgstr ""
 
-#: ../../../usage/caching.rst:78
+#: ../../../usage/caching.rst:85
 msgid ""
 "from litestar import Litestar\n"
 "from litestar.config.response_cache import ResponseCacheConfig\n"
@@ -242,7 +256,7 @@ msgid ""
 ")"
 msgstr ""
 
-#: ../../../usage/caching.rst:81
+#: ../../../usage/caching.rst:88
 msgid ""
 "In this example, the `custom_cache_response_filter` function caches only "
 "successful (2xx) responses."

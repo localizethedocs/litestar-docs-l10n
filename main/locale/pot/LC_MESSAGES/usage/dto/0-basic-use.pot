@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Litestar main\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-19 17:13+0000\n"
+"POT-Creation-Date: 2026-11-30 21:40+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -77,12 +77,13 @@ msgstr ""
 #: ../../../usage/dto/0-basic-use.rst:30
 msgid ""
 "from litestar import post\n"
+"from litestar.params import JSONBody\n"
 "\n"
 "from .models import User, UserDTO\n"
 "\n"
 "\n"
 "@post(dto=UserDTO, sync_to_thread=False)\n"
-"def create_user(data: User) -> User:\n"
+"def create_user(data: JSONBody[User]) -> User:\n"
 "    return data"
 msgstr ""
 
@@ -104,12 +105,13 @@ msgstr ""
 #: ../../../usage/dto/0-basic-use.rst:40
 msgid ""
 "from litestar import post\n"
+"from litestar.params import JSONBody\n"
 "\n"
 "from .models import User, UserDTO, UserReturnDTO\n"
 "\n"
 "\n"
 "@post(dto=UserDTO, return_dto=UserReturnDTO, sync_to_thread=False)\n"
-"def create_user(data: User) -> User:\n"
+"def create_user(data: JSONBody[User]) -> User:\n"
 "    return data"
 msgstr ""
 
@@ -143,6 +145,7 @@ msgid ""
 "\n"
 "from litestar import Litestar, post\n"
 "from litestar.dto import DataclassDTO\n"
+"from litestar.params import JSONBody\n"
 "\n"
 "\n"
 "@dataclass\n"
@@ -157,7 +160,7 @@ msgid ""
 "\n"
 "\n"
 "@post(dto=UserDTO, return_dto=None, sync_to_thread=False)\n"
-"def create_user(data: User) -> bytes:\n"
+"def create_user(data: JSONBody[User]) -> bytes:\n"
 "    return data.name.encode(encoding=\"utf-8\")\n"
 "\n"
 "\n"
@@ -197,7 +200,7 @@ msgid ""
 "from litestar.app import Litestar\n"
 "from litestar.dto import DataclassDTO\n"
 "from litestar.dto.config import DTOConfig\n"
-"from litestar.params import FromPath\n"
+"from litestar.params import FromPath, JSONBody\n"
 "\n"
 "\n"
 "@dataclass\n"
@@ -220,21 +223,21 @@ msgid ""
 "    return_dto = UserReadDTO\n"
 "\n"
 "    @post(\"/\", sync_to_thread=False)\n"
-"    def create_user(self, data: User) -> User:\n"
+"    def create_user(self, data: JSONBody[User]) -> User:\n"
 "        return data\n"
 "\n"
 "    @get(\"/\", sync_to_thread=False)\n"
 "    def get_users(self) -> list[User]:\n"
-"        return [User(name=\"Mr Sunglass\", email=\"mr.sunglass@example."
-"com\", age=30)]\n"
+"        return [User(name=\"Mr Sunglass\", "
+"email=\"mr.sunglass@example.com\", age=30)]\n"
 "\n"
 "    @get(\"/{user_id:uuid}\", sync_to_thread=False)\n"
 "    def get_user(self, user_id: FromPath[UUID]) -> User:\n"
-"        return User(id=user_id, name=\"Mr Sunglass\", email=\"mr."
-"sunglass@example.com\", age=30)\n"
+"        return User(id=user_id, name=\"Mr Sunglass\", "
+"email=\"mr.sunglass@example.com\", age=30)\n"
 "\n"
 "    @put(\"/{user_id:uuid}\", sync_to_thread=False)\n"
-"    def update_user(self, data: User) -> User:\n"
+"    def update_user(self, data: JSONBody[User]) -> User:\n"
 "        return data\n"
 "\n"
 "    @delete(\"/{user_id:uuid}\", return_dto=None, sync_to_thread=False)\n"
@@ -267,11 +270,10 @@ msgstr ""
 msgid ""
 "This feature was introduced in ``2.2.0`` and was hidden behind the "
 "``DTO_CODEGEN`` feature flag. As of ``2.8.0`` it is considered stable and is "
-"enabled by default. It can still be disabled selectively by using the "
-"``DTOConfig(experimental_codegen_backend=False)`` override."
+"enabled by default. As of ``3.0.0`` it is the only DTO backend."
 msgstr ""
 
-#: ../../../usage/dto/0-basic-use.rst:88
+#: ../../../usage/dto/0-basic-use.rst:87
 msgid ""
 "The DTO backend is the part that does the heavy lifting for all the DTO "
 "features. It is responsible for the transforming, validation and parsing. "
@@ -282,153 +284,70 @@ msgid ""
 "operations."
 msgstr ""
 
-#: ../../../usage/dto/0-basic-use.rst:96
-msgid "Disabling the backend"
-msgstr ""
-
-#: ../../../usage/dto/0-basic-use.rst:98
-msgid ""
-"You can use ``experimental_codegen_backend=False`` to disable the codegen "
-"backend selectively:"
-msgstr ""
-
-#: ../../../usage/dto/0-basic-use.rst:102
-#: ../../../usage/dto/0-basic-use.rst:156
-msgid ""
-"from dataclasses import dataclass\n"
-"from litestar.dto import DTOConfig, DataclassDTO\n"
-"\n"
-"\n"
-"@dataclass\n"
-"class Foo:\n"
-"    name: str\n"
-"\n"
-"\n"
-"class FooDTO(DataclassDTO[Foo]):\n"
-"    config = DTOConfig(experimental_codegen_backend=False)"
-msgstr ""
-
-#: ../../../usage/dto/0-basic-use.rst:116
-msgid "Enabling the backend"
-msgstr ""
-
-#: ../../../usage/dto/0-basic-use.rst:118
-msgid ""
-"This is a historical document meant for Litestar versions prior to 2.8.0 "
-"This backend was enabled by default since 2.8.0"
-msgstr ""
-
-#: ../../../usage/dto/0-basic-use.rst:121
-msgid ""
-"``ExperimentalFeatures.DTO_CODEGEN`` is deprecated and will be removed in "
-"3.0.0"
-msgstr ""
-
-#: ../../../usage/dto/0-basic-use.rst:0
-msgid "Enabling DTO codegen backend"
-msgstr ""
-
-#: ../../../usage/dto/0-basic-use.rst:126
-msgid ""
-"You can enable this backend globally for all DTOs by passing the appropriate "
-"feature flag to your Litestar application:"
-msgstr ""
-
-#: ../../../usage/dto/0-basic-use.rst:130
-msgid ""
-"from litestar import Litestar\n"
-"from litestar.config.app import ExperimentalFeatures\n"
-"\n"
-"app = Litestar(experimental_features=[ExperimentalFeatures.DTO_CODEGEN])"
-msgstr ""
-
-#: ../../../usage/dto/0-basic-use.rst:137
-msgid "or selectively for individual DTOs:"
-msgstr ""
-
-#: ../../../usage/dto/0-basic-use.rst:140
-msgid ""
-"from dataclasses import dataclass\n"
-"from litestar.dto import DTOConfig, DataclassDTO\n"
-"\n"
-"\n"
-"@dataclass\n"
-"class Foo:\n"
-"    name: str\n"
-"\n"
-"\n"
-"class FooDTO(DataclassDTO[Foo]):\n"
-"    config = DTOConfig(experimental_codegen_backend=True)"
-msgstr ""
-
-#: ../../../usage/dto/0-basic-use.rst:153
-msgid "The same flag can be used to disable the backend selectively:"
-msgstr ""
-
-#: ../../../usage/dto/0-basic-use.rst:171
+#: ../../../usage/dto/0-basic-use.rst:95
 msgid "Performance improvements"
 msgstr ""
 
-#: ../../../usage/dto/0-basic-use.rst:173
+#: ../../../usage/dto/0-basic-use.rst:97
 msgid ""
 "These are some preliminary numbers showing the performance increase for "
 "certain operations:"
 msgstr ""
 
-#: ../../../usage/dto/0-basic-use.rst:177
+#: ../../../usage/dto/0-basic-use.rst:101
 msgid "operation"
 msgstr ""
 
-#: ../../../usage/dto/0-basic-use.rst:177
+#: ../../../usage/dto/0-basic-use.rst:101
 msgid "improvement"
 msgstr ""
 
-#: ../../../usage/dto/0-basic-use.rst:179
+#: ../../../usage/dto/0-basic-use.rst:103
 msgid "JSON to Python"
 msgstr ""
 
-#: ../../../usage/dto/0-basic-use.rst:179
-#: ../../../usage/dto/0-basic-use.rst:181
+#: ../../../usage/dto/0-basic-use.rst:103
+#: ../../../usage/dto/0-basic-use.rst:105
 msgid "~2.5x"
 msgstr ""
 
-#: ../../../usage/dto/0-basic-use.rst:180
+#: ../../../usage/dto/0-basic-use.rst:104
 msgid "JSON to Python (collection)"
 msgstr ""
 
-#: ../../../usage/dto/0-basic-use.rst:180
+#: ../../../usage/dto/0-basic-use.rst:104
 msgid "~3.5x"
 msgstr ""
 
-#: ../../../usage/dto/0-basic-use.rst:181
+#: ../../../usage/dto/0-basic-use.rst:105
 msgid "Python to Python"
 msgstr ""
 
-#: ../../../usage/dto/0-basic-use.rst:182
+#: ../../../usage/dto/0-basic-use.rst:106
 msgid "Python to Python (collection)"
 msgstr ""
 
-#: ../../../usage/dto/0-basic-use.rst:182
+#: ../../../usage/dto/0-basic-use.rst:106
 msgid "~5x"
 msgstr ""
 
-#: ../../../usage/dto/0-basic-use.rst:183
+#: ../../../usage/dto/0-basic-use.rst:107
 msgid "Python to JSON"
 msgstr ""
 
-#: ../../../usage/dto/0-basic-use.rst:183
+#: ../../../usage/dto/0-basic-use.rst:107
 msgid "~5.3x"
 msgstr ""
 
-#: ../../../usage/dto/0-basic-use.rst:184
+#: ../../../usage/dto/0-basic-use.rst:108
 msgid "Python to JSON (collection)"
 msgstr ""
 
-#: ../../../usage/dto/0-basic-use.rst:184
+#: ../../../usage/dto/0-basic-use.rst:108
 msgid "~5.4x"
 msgstr ""
 
-#: ../../../usage/dto/0-basic-use.rst:189
+#: ../../../usage/dto/0-basic-use.rst:113
 msgid ""
 "If you are interested in technical details, check out https://github.com/"
 "litestar-org/litestar/pull/2388"
