@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Litestar main\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-19 17:13+0000\n"
+"POT-Creation-Date: 2026-12-07 22:08+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -42,11 +42,34 @@ msgstr ""
 
 #: ../../../tutorials/dto-tutorial/03-nested-collection-exclude.rst:14
 msgid ""
+"The index is the position of a type parameter, not of an item in the "
+"collection: for ``children: list[Person]``, ``\"children.0.email\"`` "
+"excludes ``email`` from every item of ``children``."
+msgstr ""
+
+#: ../../../tutorials/dto-tutorial/03-nested-collection-exclude.rst:17
+msgid ""
+"A union is a generic type as well, so a collection of a union needs a second "
+"index, selecting the member of the union in the order they are declared. For "
+"``pets: list[Dog | Cat]``, ``\"pets.0.0.name\"`` refers to ``Dog.name`` and "
+"``\"pets.0.1.name\"`` to ``Cat.name``. The same paths are used by "
+"``include`` and ``rename_fields``."
+msgstr ""
+
+#: ../../../tutorials/dto-tutorial/03-nested-collection-exclude.rst:23
+msgid ""
+"A path that does not match a field is ignored, without an error. If a field "
+"you excluded is still part of the output, check that every generic type and "
+"union along the path has its index."
+msgstr ""
+
+#: ../../../tutorials/dto-tutorial/03-nested-collection-exclude.rst:26
+msgid ""
 "To demonstrate, lets add a self-referencing ``children`` relationship to our "
 "``Person`` model:"
 msgstr ""
 
-#: ../../../tutorials/dto-tutorial/03-nested-collection-exclude.rst:17
+#: ../../../tutorials/dto-tutorial/03-nested-collection-exclude.rst:29
 msgid ""
 "from __future__ import annotations\n"
 "\n"
@@ -74,8 +97,8 @@ msgid ""
 "\n"
 "\n"
 "class ReadDTO(DataclassDTO[Person]):\n"
-"    config = DTOConfig(exclude={\"email\", \"address.street\", \"children.0."
-"email\", \"children.0.address\"})\n"
+"    config = DTOConfig(exclude={\"email\", \"address.street\", "
+"\"children.0.email\", \"children.0.address\"})\n"
 "\n"
 "\n"
 "@get(\"/person/{name:str}\", return_dto=ReadDTO, sync_to_thread=False)\n"
@@ -100,34 +123,34 @@ msgid ""
 "app = Litestar(route_handlers=[get_person])"
 msgstr ""
 
-#: ../../../tutorials/dto-tutorial/03-nested-collection-exclude.rst:21
+#: ../../../tutorials/dto-tutorial/03-nested-collection-exclude.rst:33
 msgid ""
 "Now, a ``Person`` can have one or many ``children``, and each ``child`` can "
 "have one or many ``children``, and so on."
 msgstr ""
 
-#: ../../../tutorials/dto-tutorial/03-nested-collection-exclude.rst:23
+#: ../../../tutorials/dto-tutorial/03-nested-collection-exclude.rst:35
 msgid ""
 "We have explicitly excluded the ``email`` and ``address`` fields of all "
 "represented ``children`` (``\"children.0.email\", \"children.0.address\"``)."
 msgstr ""
 
-#: ../../../tutorials/dto-tutorial/03-nested-collection-exclude.rst:26
+#: ../../../tutorials/dto-tutorial/03-nested-collection-exclude.rst:38
 msgid ""
 "In our handler we add ``children`` to the ``Person``, and each child has no "
 "``children`` of their own."
 msgstr ""
 
-#: ../../../tutorials/dto-tutorial/03-nested-collection-exclude.rst:28
+#: ../../../tutorials/dto-tutorial/03-nested-collection-exclude.rst:40
 msgid "Here's the output:"
 msgstr ""
 
-#: ../../../tutorials/dto-tutorial/03-nested-collection-exclude.rst:33
+#: ../../../tutorials/dto-tutorial/03-nested-collection-exclude.rst:45
 msgid ""
 "Fantastic! Our ``children`` are now represented in the output, and their "
 "emails and addresses are excluded. However, astute readers may have noticed "
 "that we didn't exclude the ``children`` field of ``Person.children`` (e.g., "
 "``children.0.children``), yet that field is not represented in the output. "
-"To understand why, we'll next look at the :attr:`max_nested_depth <litestar."
-"dto.config.DTOConfig.max_nested_depth>` configuration option."
+"To understand why, we'll next look at the :attr:`max_nested_depth "
+"<litestar.dto.config.DTOConfig.max_nested_depth>` configuration option."
 msgstr ""

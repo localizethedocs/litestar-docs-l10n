@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Litestar main\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 21:40+0000\n"
+"POT-Creation-Date: 2026-12-07 22:08+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -62,7 +62,7 @@ msgstr ""
 #: litestar.di.context.DIContext.__init__:10
 msgid ""
 "Values for the seed keys of this scope. If ``registry`` declares seeds, "
-"values for all seeds must be given"
+"values for all seeds must be given, unless ``allow_lazy_seeds=True``"
 msgstr ""
 
 #: ../../../../litestar/di/context.py:docstring of
@@ -70,6 +70,45 @@ msgstr ""
 msgid ""
 "The :class:`PreparedDIContext` of ``registry``, ``scope`` and ``parent``, "
 "which has checked them. If not given, it is created"
+msgstr ""
+
+#: ../../../../litestar/di/context.py:docstring of
+#: litestar.di.context.DIContext.__init__:14
+#: litestar.di.context.DIContext.enter_nested:11
+msgid ""
+"Allowing passing seeds via :meth:`seed` after the context has been created"
+msgstr ""
+
+#: ../../../reference/di.rst:0
+msgid "Raises"
+msgstr ""
+
+#: ../../../../litestar/di/context.py:docstring of
+#: litestar.di.context.DIContext.__init__:16
+#: litestar.di.context.PreparedDIContext.create:11
+msgid "If ``parent`` has a seed without a value"
+msgstr ""
+
+#: ../../../../litestar/di/context.py:docstring of
+#: litestar.di.context.DIContext.seed:1
+msgid "Pass ``seeds`` for seed providers without value."
+msgstr ""
+
+#: ../../../../litestar/di/context.py:docstring of
+#: litestar.di.context.DIContext.seed:3
+msgid "Values for seed keys of this context's scope"
+msgstr ""
+
+#: ../../../../litestar/di/context.py:docstring of
+#: litestar.di.context.DIContext.seed:5
+msgid "If this context is closed"
+msgstr ""
+
+#: ../../../../litestar/di/context.py:docstring of
+#: litestar.di.context.DIContext.seed:6
+msgid ""
+"If the registry does not declare a key of ``seeds`` as a seed at     this "
+"context's scope, or this context has a value for it. No value is set then"
 msgstr ""
 
 #: ../../../../litestar/di/context.py:docstring of
@@ -120,10 +159,6 @@ msgstr ""
 #: ../../../../litestar/di/context.py:docstring of
 #: litestar.di.context.DIContext.inject:16
 msgid "Whether a synchronous ``fn`` runs in a worker thread"
-msgstr ""
-
-#: ../../../reference/di.rst:0
-msgid "Raises"
 msgstr ""
 
 #: ../../../../litestar/di/context.py:docstring of
@@ -253,6 +288,11 @@ msgstr ""
 #: ../../../../litestar/di/context.py:docstring of
 #: litestar.di.context.DIContext.enter_nested:10
 msgid "Values for the seed keys of the nested scope"
+msgstr ""
+
+#: ../../../../litestar/di/context.py:docstring of
+#: litestar.di.context.DIContext.enter_nested:13
+msgid "If this context has a seed without a value"
 msgstr ""
 
 #: ../../../../litestar/di/registry.py:docstring of
@@ -587,7 +627,14 @@ msgstr ""
 #: litestar.di.context.PreparedDIContext.create:6
 msgid ""
 "Values for the seed keys of the scope. If the registry declares seeds, "
-"values for all seeds must be given"
+"values for all seeds must be given, unless ``allow_lazy_seeds`` is set"
+msgstr ""
+
+#: ../../../../litestar/di/context.py:docstring of
+#: litestar.di.context.PreparedDIContext.create:8
+msgid ""
+"Whether seed keys of the scope may get their value after the context is "
+"created, with :meth:`DIContext.seed`, instead of in ``seeds``"
 msgstr ""
 
 #: ../../../../litestar/di/_provide.py:docstring of
@@ -750,11 +797,6 @@ msgstr ""
 #: ../../../../litestar/di/provider.py:docstring of
 #: litestar.di.Provider.request_parameters:1
 msgid "Sub-dependencies of this provider that carry a parameter or body marker"
-msgstr ""
-
-#: ../../../../litestar/di/provider.py:docstring of
-#: litestar.di.Provider.is_seed:1
-msgid "Whether this provider is a seed"
 msgstr ""
 
 #: ../../../../litestar/di/provider.py:docstring of
@@ -991,9 +1033,7 @@ msgstr ""
 
 #: ../../../../litestar/di/exceptions.py:docstring of
 #: litestar.di.exceptions.MissingSeedError:1
-msgid ""
-"A context was built without a value for a seed key its registry declares at "
-"its scope"
+msgid "A context has no value for a seed key a registry declares at its scope"
 msgstr ""
 
 #: ../../../../litestar/di/exceptions.py:docstring of

@@ -37,9 +37,9 @@
     "branch" : "main",
     "commit" : 
     {
-      "date" : "2026-11-30 17:09:54 +0100",
-      "hash" : "eedfc6ba223668cec941403891f6fa90fdd7a0d6",
-      "title" : "fix: run pre-handler checks before serving a cached response (#5217)"
+      "date" : "2026-12-07 23:05:39 +0100",
+      "hash" : "e767d69e085b5b4f8492964d9354603a9f724627",
+      "title" : "ci: Add worklow to check for changelog entry (#5155)"
     }
   },
   "type" : "branch",
