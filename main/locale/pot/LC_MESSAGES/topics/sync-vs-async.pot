@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Litestar main\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-02-24 12:12+0000\n"
+"POT-Creation-Date: 2026-12-07 22:08+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -217,10 +217,49 @@ msgid ""
 msgstr ""
 
 #: ../../../topics/sync-vs-async.rst:124
-msgid "Limitations"
+msgid "Configuring the thread pool"
 msgstr ""
 
 #: ../../../topics/sync-vs-async.rst:126
+msgid ""
+"Functions are run in the default executor of the event loop, "
+"a :class:`~concurrent.futures.ThreadPoolExecutor` created by :mod:`asyncio` "
+"with at most ``min(32, cpu_count + 4)`` threads. To use a different one, for "
+"example to limit the number of threads, set the default executor of the loop "
+"when the application starts:"
+msgstr ""
+
+#: ../../../topics/sync-vs-async.rst:132
+msgid ""
+"import asyncio\n"
+"from concurrent.futures import ThreadPoolExecutor\n"
+"\n"
+"from litestar import Litestar\n"
+"\n"
+"\n"
+"async def configure_thread_pool() -> None:\n"
+"    loop = asyncio.get_running_loop()\n"
+"    loop.set_default_executor(ThreadPoolExecutor(max_workers=16))\n"
+"\n"
+"\n"
+"app = Litestar(route_handlers=[], on_startup=[configure_thread_pool])"
+msgstr ""
+
+#: ../../../topics/sync-vs-async.rst:146
+msgid ""
+":func:`~litestar.concurrency.set_asyncio_executor` sets an executor that is "
+"used for route handlers and dependencies instead of the default executor of "
+"the loop. It has to be called before the event loop is running; it raises "
+"a :exc:`RuntimeError` otherwise. Servers such as uvicorn import the "
+"application from within the running loop, so it can not be called from the "
+"application's module there."
+msgstr ""
+
+#: ../../../topics/sync-vs-async.rst:154
+msgid "Limitations"
+msgstr ""
+
+#: ../../../topics/sync-vs-async.rst:156
 msgid ""
 "While running a CPU bound function in a thread pool does allow it to be run "
 "in a non-blocking way, it does not speed up its execution. Computationally "
@@ -228,16 +267,16 @@ msgid ""
 "different process, to make use of multiple CPU cores."
 msgstr ""
 
-#: ../../../topics/sync-vs-async.rst:131
+#: ../../../topics/sync-vs-async.rst:161
 msgid ""
 "This can for example be achieve by using :func:`anyio.to_process.run_sync`."
 msgstr ""
 
-#: ../../../topics/sync-vs-async.rst:135
+#: ../../../topics/sync-vs-async.rst:165
 msgid "Warnings about the mode of execution"
 msgstr ""
 
-#: ../../../topics/sync-vs-async.rst:137
+#: ../../../topics/sync-vs-async.rst:167
 msgid ""
 "Since a synchronous function might be blocking, Litestar will raise a "
 "warning about its use in places where it might block the main event loop and "
@@ -246,14 +285,14 @@ msgid ""
 "function can be treated as such."
 msgstr ""
 
-#: ../../../topics/sync-vs-async.rst:142
+#: ../../../topics/sync-vs-async.rst:172
 msgid ""
 "This warning was introduced to prevent accidentally using blocking "
 "functions, by having to make a deliberate decision about whether or not to "
 "run the function in a thread pool."
 msgstr ""
 
-#: ../../../topics/sync-vs-async.rst:145
+#: ../../../topics/sync-vs-async.rst:175
 msgid ""
 "The warning can be disabled globally by setting the environment variable "
 "``LITESTAR_WARN_IMPLICIT_SYNC_TO_THREAD=0``."

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Litestar main\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 21:40+0000\n"
+"POT-Creation-Date: 2026-12-07 22:08+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -410,6 +410,13 @@ msgstr ""
 #: ../../../../litestar/params.py:docstring of
 #: litestar.params.KwargDefinition.is_constrained:1
 msgid "Return True if any of the constraints are set."
+msgstr ""
+
+#: ../../../../litestar/params.py:docstring of
+#: litestar.params.KwargDefinition.__init_subclass__:1
+msgid ""
+"Store the inherited ``__repr__`` on the subclass itself, so that "
+"``@dataclass`` on the subclass keeps it instead of generating one."
 msgstr ""
 
 #: ../../../../litestar/params.py:docstring of typing.Annotated:1

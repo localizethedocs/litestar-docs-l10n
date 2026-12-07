@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Litestar main\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-19 17:13+0000\n"
+"POT-Creation-Date: 2026-12-07 22:08+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -63,6 +63,17 @@ msgstr ""
 msgid ""
 "Look for APP in the specified directory, by adding this to the PYTHONPATH. "
 "Defaults to the current working directory."
+msgstr ""
+
+#: ../../../../litestar:1
+msgid ""
+"Load environment variables from this file instead of the default '.env' "
+"file. Can be given multiple times, later files take precedence. Variables "
+"already set in the environment are not overridden. Requires 'python-dotenv'."
+msgstr ""
+
+#: ../../../../litestar:1
+msgid "Do not load environment variables from the default '.env' file."
 msgstr ""
 
 #: ../../../../litestar info:1

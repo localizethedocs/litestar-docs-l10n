@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Litestar main\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 21:40+0000\n"
+"POT-Creation-Date: 2026-12-07 22:08+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -68,11 +68,6 @@ msgstr ""
 #: ../../../../litestar/plugins/prometheus/middleware.py:docstring
 #: litestar.plugins.prometheus.middleware.PrometheusMiddleware.__init__:10
 msgid "A list of http methods to exclude from the metrics."
-msgstr ""
-
-#: ../../../../litestar/plugins/prometheus/config.py:docstring of
-#: litestar.plugins.prometheus.PrometheusConfig.exclude_unhandled_paths:1
-msgid "Whether to ignore requests for unhandled paths from the metrics."
 msgstr ""
 
 #: ../../../../litestar/plugins/prometheus/config.py:docstring of

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Litestar main\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 21:40+0000\n"
+"POT-Creation-Date: 2026-12-07 22:08+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -133,28 +133,59 @@ msgid ""
 msgstr ""
 
 #: ../../../usage/databases/sqlalchemy/models_and_repository.rst:44
-msgid ":class:`BigIntBase <advanced_alchemy.base.BigIntBase>`"
+msgid ":class:`UUIDv6Base <advanced_alchemy.base.UUIDv6Base>`"
 msgstr ""
 
 #: ../../../usage/databases/sqlalchemy/models_and_repository.rst:45
-msgid ":class:`BigIntAuditBase <advanced_alchemy.base.BigIntAuditBase>`"
+msgid ":class:`UUIDv6AuditBase <advanced_alchemy.base.UUIDv6AuditBase>`"
+msgstr ""
+
+#: ../../../usage/databases/sqlalchemy/models_and_repository.rst:46
+msgid ":class:`UUIDv7Base <advanced_alchemy.base.UUIDv7Base>`"
 msgstr ""
 
 #: ../../../usage/databases/sqlalchemy/models_and_repository.rst:47
+msgid ":class:`UUIDv7AuditBase <advanced_alchemy.base.UUIDv7AuditBase>`"
+msgstr ""
+
+#: ../../../usage/databases/sqlalchemy/models_and_repository.rst:49
+msgid ""
+"These work like ``UUIDBase`` and ``UUIDAuditBase``, with a UUID version 6 or "
+"7 primary key. Such UUIDs are sortable by creation time, which tends to suit "
+"database indexes better than the random version 4 UUIDs of ``UUIDBase``."
+msgstr ""
+
+#: ../../../usage/databases/sqlalchemy/models_and_repository.rst:54
+msgid ""
+"Before Python 3.14, generating version 6 and 7 UUIDs needs the `uuid-utils "
+"<https://pypi.org/project/uuid-utils/>`_ package, installed with ``pip "
+"install 'advanced-alchemy[uuid]'``. Without it, these bases fall back to "
+"version 4 UUIDs and log a warning."
+msgstr ""
+
+#: ../../../usage/databases/sqlalchemy/models_and_repository.rst:58
+msgid ":class:`BigIntBase <advanced_alchemy.base.BigIntBase>`"
+msgstr ""
+
+#: ../../../usage/databases/sqlalchemy/models_and_repository.rst:59
+msgid ":class:`BigIntAuditBase <advanced_alchemy.base.BigIntAuditBase>`"
+msgstr ""
+
+#: ../../../usage/databases/sqlalchemy/models_and_repository.rst:61
 msgid ""
 "Both include a ``BigInteger`` based primary key and ``BigIntAuditBase`` "
 "includes ``updated_at`` and ``created_at`` timestamp columns."
 msgstr ""
 
-#: ../../../usage/databases/sqlalchemy/models_and_repository.rst:50
+#: ../../../usage/databases/sqlalchemy/models_and_repository.rst:64
 msgid "Models using these bases also include the following enhancements:"
 msgstr ""
 
-#: ../../../usage/databases/sqlalchemy/models_and_repository.rst:52
+#: ../../../usage/databases/sqlalchemy/models_and_repository.rst:66
 msgid "Auto-generated snake-case table name from class name"
 msgstr ""
 
-#: ../../../usage/databases/sqlalchemy/models_and_repository.rst:53
+#: ../../../usage/databases/sqlalchemy/models_and_repository.rst:67
 msgid ""
 "Pydantic BaseModel and Dict classes map to an optimized JSON type that "
 "is :class:`JSONB <sqlalchemy.dialects.postgresql.JSONB>` for Postgres, "
@@ -162,11 +193,11 @@ msgid ""
 "<sqlalchemy.types.JSON>` for other dialects."
 msgstr ""
 
-#: ../../../usage/databases/sqlalchemy/models_and_repository.rst:59
+#: ../../../usage/databases/sqlalchemy/models_and_repository.rst:73
 msgid "``sqlalchemy_declarative_models.py``"
 msgstr ""
 
-#: ../../../usage/databases/sqlalchemy/models_and_repository.rst:59
+#: ../../../usage/databases/sqlalchemy/models_and_repository.rst:73
 msgid ""
 "from __future__ import annotations\n"
 "\n"
@@ -246,22 +277,22 @@ msgid ""
 ")"
 msgstr ""
 
-#: ../../../usage/databases/sqlalchemy/models_and_repository.rst:63
+#: ../../../usage/databases/sqlalchemy/models_and_repository.rst:77
 msgid "Basic Controller Integration"
 msgstr ""
 
-#: ../../../usage/databases/sqlalchemy/models_and_repository.rst:65
+#: ../../../usage/databases/sqlalchemy/models_and_repository.rst:79
 msgid ""
 "Once you have declared your models, you are ready to use the "
 "``SQLAlchemyAsyncRepository`` class with your controllers and function based "
 "routes."
 msgstr ""
 
-#: ../../../usage/databases/sqlalchemy/models_and_repository.rst:69
+#: ../../../usage/databases/sqlalchemy/models_and_repository.rst:83
 msgid "``sqlalchemy_async_repository.py``"
 msgstr ""
 
-#: ../../../usage/databases/sqlalchemy/models_and_repository.rst:69
+#: ../../../usage/databases/sqlalchemy/models_and_repository.rst:83
 msgid ""
 "from __future__ import annotations\n"
 "\n"
@@ -509,17 +540,17 @@ msgid ""
 ")"
 msgstr ""
 
-#: ../../../usage/databases/sqlalchemy/models_and_repository.rst:72
+#: ../../../usage/databases/sqlalchemy/models_and_repository.rst:86
 msgid ""
 "Alternately, you may use the ``SQLAlchemySyncRepository`` class for your "
 "synchronous database connection."
 msgstr ""
 
-#: ../../../usage/databases/sqlalchemy/models_and_repository.rst:75
+#: ../../../usage/databases/sqlalchemy/models_and_repository.rst:89
 msgid "``sqlalchemy_sync_repository.py``"
 msgstr ""
 
-#: ../../../usage/databases/sqlalchemy/models_and_repository.rst:75
+#: ../../../usage/databases/sqlalchemy/models_and_repository.rst:89
 msgid ""
 "from __future__ import annotations\n"
 "\n"
@@ -766,6 +797,6 @@ msgid ""
 ")"
 msgstr ""
 
-#: ../../../usage/databases/sqlalchemy/models_and_repository.rst:80
+#: ../../../usage/databases/sqlalchemy/models_and_repository.rst:94
 msgid ":doc:`/tutorials/repository-tutorial/index`"
 msgstr ""
