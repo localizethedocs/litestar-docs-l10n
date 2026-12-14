@@ -41,7 +41,7 @@ msgstr ""
 
 #: ../../../../litestar/di.py:docstring of litestar.di.Provide.__init__:1
 msgid "Initialize ``Provide``"
-msgstr "初始化 ``Provide``"
+msgstr ""
 
 #: ../../../reference/di.rst:0
 msgid "Parameters"

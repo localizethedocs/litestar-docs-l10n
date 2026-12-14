@@ -772,7 +772,7 @@ msgstr ""
 
 #: ../../../onboarding/django.rst:0
 msgid "Python 3.8+"
-msgstr ""
+msgstr "Python 3.8+"
 
 #: ../../../onboarding/django.rst:554
 msgid ""
