@@ -133,7 +133,7 @@ msgstr ""
 #: ../../../../litestar/middleware/compression/middleware.py:docstring of
 #: litestar.middleware.compression.middleware.CompressionMiddleware.handle:4
 msgid "The ASGI receive function."
-msgstr ""
+msgstr "ASGI 接收函式。"
 
 #: ../../../../litestar/middleware/compression/middleware.py:docstring of
 #: litestar.middleware.compression.middleware.CompressionMiddleware.create_compression_send_wrapper:3

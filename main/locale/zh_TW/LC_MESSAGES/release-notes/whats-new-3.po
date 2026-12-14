@@ -570,7 +570,7 @@ msgstr ""
 
 #: ../../../release-notes/whats-new-3.rst:0
 msgid "Python 3.8+"
-msgstr ""
+msgstr "Python 3.8+"
 
 #: ../../../release-notes/whats-new-3.rst:272
 msgid ""

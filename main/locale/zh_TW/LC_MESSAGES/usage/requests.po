@@ -798,8 +798,3 @@ msgid ""
 "compatibility with request decompression middleware, where the decompressed "
 "body may legitimately exceed the wire-format ``Content-Length``."
 msgstr ""
-
-#~ msgid ""
-#~ "The body of HTTP requests can be accessed using the special ``data`` "
-#~ "parameter in a handler function."
-#~ msgstr "HTTP 請求的正文可以使用處理器函式中的特殊 ``data`` 參數來存取。"

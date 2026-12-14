@@ -1002,6 +1002,3 @@ msgid ""
 "A provider exists, but its scope is not entered by the requesting context or "
 "any context above it"
 msgstr ""
-
-#~ msgid "Initialize ``Provide``"
-#~ msgstr "初始化 ``Provide``"

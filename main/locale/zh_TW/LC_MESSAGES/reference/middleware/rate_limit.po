@@ -216,7 +216,7 @@ msgstr ""
 #: ../../../../litestar/middleware/rate_limit.py:docstring of
 #: litestar.middleware.rate_limit.RateLimitMiddleware.handle:4
 msgid "The ASGI receive function."
-msgstr ""
+msgstr "ASGI 接收函式。"
 
 #: ../../../../litestar/middleware/rate_limit.py:docstring of
 #: litestar.middleware.rate_limit.RateLimitMiddleware.create_send_wrapper:3
@@ -334,6 +334,3 @@ msgstr ""
 #: litestar.middleware.rate_limit.get_remote_address:5
 msgid "An address, uniquely identifying this client"
 msgstr ""
-
-#~ msgid "Examples"
-#~ msgstr "範例"

@@ -353,7 +353,7 @@ msgstr ""
 
 #: ../../../../CONTRIBUTING.rst:135
 msgid "Benchmarks"
-msgstr ""
+msgstr "基準測試"
 
 #: ../../../../CONTRIBUTING.rst:137
 msgid ""

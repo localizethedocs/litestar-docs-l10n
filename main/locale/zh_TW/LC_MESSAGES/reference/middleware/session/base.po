@@ -340,12 +340,12 @@ msgstr ""
 #: ../../../../litestar/middleware/session/base.py:docstring of
 #: litestar.middleware.session.base.SessionMiddleware.handle:4
 msgid "The ASGI receive function."
-msgstr ""
+msgstr "ASGI 接收函式。"
 
 #: ../../../../litestar/middleware/session/base.py:docstring of
 #: litestar.middleware.session.base.SessionMiddleware.handle:5
 msgid "The ASGI send function."
-msgstr ""
+msgstr "ASGI 發送函式。"
 
 #: ../../../../litestar/middleware/session/base.py:docstring of
 #: litestar.middleware.session.base.SessionMiddleware.handle:6
