@@ -357,7 +357,7 @@ msgstr ""
 
 #: ../../../release-notes/whats-new-2.rst:120
 msgid ":class:`.pagination.AbstractSyncCursorPaginator`"
-msgstr ":class:`.pagination.AbstractSyncCursorPaginator`"
+msgstr ""
 
 #: ../../../release-notes/whats-new-2.rst:122
 msgid "``starlite.AbstractSyncOffsetPaginator``"
@@ -365,7 +365,7 @@ msgstr "``starlite.AbstractSyncOffsetPaginator``"
 
 #: ../../../release-notes/whats-new-2.rst:122
 msgid ":class:`.pagination.AbstractSyncOffsetPaginator`"
-msgstr ":class:`.pagination.AbstractSyncOffsetPaginator`"
+msgstr ""
 
 #: ../../../release-notes/whats-new-2.rst:124
 msgid "``starlite.ClassicPagination``"
@@ -373,7 +373,7 @@ msgstr "``starlite.ClassicPagination``"
 
 #: ../../../release-notes/whats-new-2.rst:124
 msgid ":class:`.pagination.ClassicPagination`"
-msgstr ":class:`.pagination.ClassicPagination`"
+msgstr ""
 
 #: ../../../release-notes/whats-new-2.rst:126
 msgid "``starlite.CursorPagination``"
@@ -381,7 +381,7 @@ msgstr "``starlite.CursorPagination``"
 
 #: ../../../release-notes/whats-new-2.rst:126
 msgid ":class:`.pagination.CursorPagination`"
-msgstr ":class:`.pagination.CursorPagination`"
+msgstr ""
 
 #: ../../../release-notes/whats-new-2.rst:128
 msgid "``starlite.OffsetPagination``"
@@ -389,7 +389,7 @@ msgstr "``starlite.OffsetPagination``"
 
 #: ../../../release-notes/whats-new-2.rst:128
 msgid ":class:`.pagination.OffsetPagination`"
-msgstr ":class:`.pagination.OffsetPagination`"
+msgstr ""
 
 #: ../../../release-notes/whats-new-2.rst:130
 msgid "**Response Containers**"
