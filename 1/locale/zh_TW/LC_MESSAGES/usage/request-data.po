@@ -29,11 +29,11 @@ msgstr ""
 msgid ""
 "The body of HTTP requests can be accessed using the special ``data`` "
 "parameter in a handler function."
-msgstr "HTTP 請求的正文可以使用處理器函式中的特殊 ``data`` 參數來存取。"
+msgstr ""
 
 #: ../../../usage/request-data.rst:0
 msgid "Python 3.8+"
-msgstr ""
+msgstr "Python 3.8+"
 
 #: ../../../usage/request-data.rst:10
 msgid ""

@@ -433,7 +433,7 @@ msgstr ""
 
 #: ../../../usage/dto.rst:0
 msgid "Python 3.8+"
-msgstr ""
+msgstr "Python 3.8+"
 
 #: ../../../usage/dto.rst:186
 msgid "DTO automatic conversion"

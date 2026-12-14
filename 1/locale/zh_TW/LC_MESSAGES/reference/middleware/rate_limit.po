@@ -276,7 +276,7 @@ msgstr ""
 #: ../../../../starlite/middleware/rate_limit.py:docstring of
 #: starlite.middleware.rate_limit.RateLimitConfig.middleware:3
 msgid "Examples"
-msgstr "範例"
+msgstr ""
 
 #: ../../../../starlite/middleware/rate_limit.py:docstring of
 #: starlite.middleware.rate_limit.RateLimitConfig.middleware:21

@@ -35,7 +35,7 @@ msgstr ""
 #: ../../../../starlite/datastructures/provide.py:docstring of
 #: starlite.datastructures.provide.Provide.__init__:1
 msgid "Initialize ``Provide``"
-msgstr "初始化 ``Provide``"
+msgstr ""
 
 #: ../../../../starlite/datastructures/provide.py:docstring of
 #: starlite.datastructures.provide.DependencyCleanupGroup.__init__:0

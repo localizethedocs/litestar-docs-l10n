@@ -236,7 +236,7 @@ msgstr ""
 
 #: ../../../usage/openapi.rst:0
 msgid "Python 3.8+"
-msgstr ""
+msgstr "Python 3.8+"
 
 #: ../../../usage/openapi.rst:118
 msgid ""
