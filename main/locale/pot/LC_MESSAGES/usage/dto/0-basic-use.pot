@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Litestar main\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 21:40+0000\n"
+"POT-Creation-Date: 2026-12-15 05:17+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -23,24 +23,71 @@ msgstr ""
 
 #: ../../../usage/dto/0-basic-use.rst:4
 msgid ""
-"Here we demonstrate how to declare DTO types to your route handlers. For "
-"demonstration purposes, we assume that we are working with a data model "
-"``User``, and already have two DTO types created in our application, "
-"``UserDTO``, and ``UserReturnDTO``."
+"A DTO controls how the data of a request becomes the model that a route "
+"handler receives, and how the model that the handler returns becomes the "
+"response: which fields are accepted from and sent to the client, and under "
+"which names. A DTO type is attached to a route handler with the ``dto`` "
+"parameter, for the data it receives, and the ``return_dto`` parameter, for "
+"the data it returns."
 msgstr ""
 
 #: ../../../usage/dto/0-basic-use.rst:9
+msgid ""
+"This page shows how existing DTO types are attached to route handlers and "
+"layers. Creating and configuring them is covered in :doc:`/usage/dto/1-"
+"abstract-dto`, and the :doc:`/tutorials/dto-tutorial/index` introduces DTOs "
+"step by step."
+msgstr ""
+
+#: ../../../usage/dto/0-basic-use.rst:13
+msgid ""
+"The first two examples on this page import from the following ``models.py`` "
+"module, which defines a ``User`` data model and two DTO types for it, "
+"``UserDTO`` and ``UserReturnDTO``:"
+msgstr ""
+
+#: ../../../usage/dto/0-basic-use.rst:17
+msgid "``models.py``"
+msgstr ""
+
+#: ../../../usage/dto/0-basic-use.rst:17
+msgid ""
+"from dataclasses import dataclass\n"
+"from uuid import UUID\n"
+"\n"
+"from litestar.dto import DataclassDTO\n"
+"\n"
+"\n"
+"@dataclass\n"
+"class User:\n"
+"    id: UUID\n"
+"    name: str\n"
+"\n"
+"\n"
+"UserDTO = DataclassDTO[User]\n"
+"UserReturnDTO = DataclassDTO[User]"
+msgstr ""
+
+#: ../../../usage/dto/0-basic-use.rst:21
+msgid ""
+"Both are created by narrowing :class:`DataclassDTO "
+"<litestar.dto.dataclass_dto.DataclassDTO>` with the ``User`` model. Neither "
+"is configured, so they transfer the data the same way as a handler without a "
+"DTO does."
+msgstr ""
+
+#: ../../../usage/dto/0-basic-use.rst:25
 msgid "DTO layer parameters"
 msgstr ""
 
-#: ../../../usage/dto/0-basic-use.rst:11
+#: ../../../usage/dto/0-basic-use.rst:27
 msgid ""
 "On every :ref:`Layer <layered-architecture>` of the Litestar application "
 "there are two parameters that control the DTOs that will take responsibility "
 "for the data received and returned from handlers:"
 msgstr ""
 
-#: ../../../usage/dto/0-basic-use.rst:14
+#: ../../../usage/dto/0-basic-use.rst:30
 msgid ""
 "``dto``: This parameter describes the DTO that will be used to parse inbound "
 "data to be injected as the ``data`` keyword argument for a handler. "
@@ -48,33 +95,33 @@ msgid ""
 "also be used to encode the return data for the handler."
 msgstr ""
 
-#: ../../../usage/dto/0-basic-use.rst:17
+#: ../../../usage/dto/0-basic-use.rst:33
 msgid ""
 "``return_dto``: This parameter describes the DTO that will be used to encode "
 "data returned from the handler. If not provided, the DTO described by the "
 "``dto`` parameter is used."
 msgstr ""
 
-#: ../../../usage/dto/0-basic-use.rst:20
+#: ../../../usage/dto/0-basic-use.rst:36
 msgid ""
 "The object provided to both of these parameters must be a class that "
 "conforms to the :class:`AbstractDTO <litestar.dto.base_dto.AbstractDTO>` "
 "protocol."
 msgstr ""
 
-#: ../../../usage/dto/0-basic-use.rst:24
+#: ../../../usage/dto/0-basic-use.rst:40
 msgid "Defining DTOs on handlers"
 msgstr ""
 
-#: ../../../usage/dto/0-basic-use.rst:27
+#: ../../../usage/dto/0-basic-use.rst:43
 msgid "The ``dto`` parameter"
 msgstr ""
 
-#: ../../../usage/dto/0-basic-use.rst:30
+#: ../../../usage/dto/0-basic-use.rst:46
 msgid "Using the ``dto`` Parameter"
 msgstr ""
 
-#: ../../../usage/dto/0-basic-use.rst:30
+#: ../../../usage/dto/0-basic-use.rst:46
 msgid ""
 "from litestar import post\n"
 "from litestar.params import JSONBody\n"
@@ -87,22 +134,22 @@ msgid ""
 "    return data"
 msgstr ""
 
-#: ../../../usage/dto/0-basic-use.rst:33
+#: ../../../usage/dto/0-basic-use.rst:49
 msgid ""
 "In this example, ``UserDTO`` performs decoding of client data into the "
 "``User`` type, and encoding of the returned ``User`` instance into a type "
 "that Litestar can encode into bytes."
 msgstr ""
 
-#: ../../../usage/dto/0-basic-use.rst:37
+#: ../../../usage/dto/0-basic-use.rst:53
 msgid "The ``return_dto`` parameter"
 msgstr ""
 
-#: ../../../usage/dto/0-basic-use.rst:40
+#: ../../../usage/dto/0-basic-use.rst:56
 msgid "Using the ``return_dto`` Parameter"
 msgstr ""
 
-#: ../../../usage/dto/0-basic-use.rst:40
+#: ../../../usage/dto/0-basic-use.rst:56
 msgid ""
 "from litestar import post\n"
 "from litestar.params import JSONBody\n"
@@ -115,18 +162,18 @@ msgid ""
 "    return data"
 msgstr ""
 
-#: ../../../usage/dto/0-basic-use.rst:43
+#: ../../../usage/dto/0-basic-use.rst:59
 msgid ""
 "In this example, ``UserDTO`` performs decoding of client data into the "
 "``User`` type, and ``UserReturnDTO`` is responsible for converting the "
 "``User`` instance into a type that Litestar can encode into bytes."
 msgstr ""
 
-#: ../../../usage/dto/0-basic-use.rst:47
+#: ../../../usage/dto/0-basic-use.rst:63
 msgid "Overriding implicit ``return_dto``"
 msgstr ""
 
-#: ../../../usage/dto/0-basic-use.rst:49
+#: ../../../usage/dto/0-basic-use.rst:65
 msgid ""
 "If a ``return_dto`` type is not declared for a handler, the type declared "
 "for the ``dto`` parameter is used for both decoding and encoding request and "
@@ -134,11 +181,11 @@ msgid ""
 "explicitly setting the ``return_dto`` to ``None``."
 msgstr ""
 
-#: ../../../usage/dto/0-basic-use.rst:54
+#: ../../../usage/dto/0-basic-use.rst:70
 msgid "Disable implicit ``return_dto`` behavior"
 msgstr ""
 
-#: ../../../usage/dto/0-basic-use.rst:54
+#: ../../../usage/dto/0-basic-use.rst:70
 msgid ""
 "from dataclasses import dataclass, field\n"
 "from uuid import UUID, uuid4\n"
@@ -167,29 +214,29 @@ msgid ""
 "app = Litestar([create_user])"
 msgstr ""
 
-#: ../../../usage/dto/0-basic-use.rst:57
+#: ../../../usage/dto/0-basic-use.rst:73
 msgid ""
 "In this example, we use ``UserDTO`` to decode request data, and convert it "
 "into the ``User`` type, but we want to manage encoding the response data "
 "ourselves, and so we explicitly declare the ``return_dto`` as ``None``."
 msgstr ""
 
-#: ../../../usage/dto/0-basic-use.rst:61
+#: ../../../usage/dto/0-basic-use.rst:77
 msgid "Defining DTOs on layers"
 msgstr ""
 
-#: ../../../usage/dto/0-basic-use.rst:63
+#: ../../../usage/dto/0-basic-use.rst:79
 msgid ""
 "DTOs can be defined on any :ref:`Layer <layered-architecture>` of the "
 "application. The DTO type applied is the one defined in the ownership chain, "
 "closest to the handler in question."
 msgstr ""
 
-#: ../../../usage/dto/0-basic-use.rst:67
+#: ../../../usage/dto/0-basic-use.rst:83
 msgid "Controller defined DTOs"
 msgstr ""
 
-#: ../../../usage/dto/0-basic-use.rst:67
+#: ../../../usage/dto/0-basic-use.rst:83
 msgid ""
 "from __future__ import annotations\n"
 "\n"
@@ -248,7 +295,7 @@ msgid ""
 "app = Litestar([UserController])"
 msgstr ""
 
-#: ../../../usage/dto/0-basic-use.rst:70
+#: ../../../usage/dto/0-basic-use.rst:86
 msgid ""
 "In this example, the ``User`` instance received by any handler that declares "
 "a ``data`` kwarg, is converted by the ``UserDTO`` type, and all handler "
@@ -256,24 +303,24 @@ msgid ""
 "(except for the ``delete()`` route, which has the ``return_dto`` disabled)."
 msgstr ""
 
-#: ../../../usage/dto/0-basic-use.rst:74
+#: ../../../usage/dto/0-basic-use.rst:90
 msgid ""
 "DTOs can similarly be defined on :class:`Routers <litestar.router.Router>` "
 "and :class:`The application <litestar.app.Litestar>` itself."
 msgstr ""
 
-#: ../../../usage/dto/0-basic-use.rst:79
+#: ../../../usage/dto/0-basic-use.rst:95
 msgid "Improving performance with the codegen backend"
 msgstr ""
 
-#: ../../../usage/dto/0-basic-use.rst:83
+#: ../../../usage/dto/0-basic-use.rst:99
 msgid ""
 "This feature was introduced in ``2.2.0`` and was hidden behind the "
 "``DTO_CODEGEN`` feature flag. As of ``2.8.0`` it is considered stable and is "
 "enabled by default. As of ``3.0.0`` it is the only DTO backend."
 msgstr ""
 
-#: ../../../usage/dto/0-basic-use.rst:87
+#: ../../../usage/dto/0-basic-use.rst:103
 msgid ""
 "The DTO backend is the part that does the heavy lifting for all the DTO "
 "features. It is responsible for the transforming, validation and parsing. "
@@ -284,70 +331,70 @@ msgid ""
 "operations."
 msgstr ""
 
-#: ../../../usage/dto/0-basic-use.rst:95
+#: ../../../usage/dto/0-basic-use.rst:111
 msgid "Performance improvements"
 msgstr ""
 
-#: ../../../usage/dto/0-basic-use.rst:97
+#: ../../../usage/dto/0-basic-use.rst:113
 msgid ""
 "These are some preliminary numbers showing the performance increase for "
 "certain operations:"
 msgstr ""
 
-#: ../../../usage/dto/0-basic-use.rst:101
+#: ../../../usage/dto/0-basic-use.rst:117
 msgid "operation"
 msgstr ""
 
-#: ../../../usage/dto/0-basic-use.rst:101
+#: ../../../usage/dto/0-basic-use.rst:117
 msgid "improvement"
 msgstr ""
 
-#: ../../../usage/dto/0-basic-use.rst:103
+#: ../../../usage/dto/0-basic-use.rst:119
 msgid "JSON to Python"
 msgstr ""
 
-#: ../../../usage/dto/0-basic-use.rst:103
-#: ../../../usage/dto/0-basic-use.rst:105
+#: ../../../usage/dto/0-basic-use.rst:119
+#: ../../../usage/dto/0-basic-use.rst:121
 msgid "~2.5x"
 msgstr ""
 
-#: ../../../usage/dto/0-basic-use.rst:104
+#: ../../../usage/dto/0-basic-use.rst:120
 msgid "JSON to Python (collection)"
 msgstr ""
 
-#: ../../../usage/dto/0-basic-use.rst:104
+#: ../../../usage/dto/0-basic-use.rst:120
 msgid "~3.5x"
 msgstr ""
 
-#: ../../../usage/dto/0-basic-use.rst:105
+#: ../../../usage/dto/0-basic-use.rst:121
 msgid "Python to Python"
 msgstr ""
 
-#: ../../../usage/dto/0-basic-use.rst:106
+#: ../../../usage/dto/0-basic-use.rst:122
 msgid "Python to Python (collection)"
 msgstr ""
 
-#: ../../../usage/dto/0-basic-use.rst:106
+#: ../../../usage/dto/0-basic-use.rst:122
 msgid "~5x"
 msgstr ""
 
-#: ../../../usage/dto/0-basic-use.rst:107
+#: ../../../usage/dto/0-basic-use.rst:123
 msgid "Python to JSON"
 msgstr ""
 
-#: ../../../usage/dto/0-basic-use.rst:107
+#: ../../../usage/dto/0-basic-use.rst:123
 msgid "~5.3x"
 msgstr ""
 
-#: ../../../usage/dto/0-basic-use.rst:108
+#: ../../../usage/dto/0-basic-use.rst:124
 msgid "Python to JSON (collection)"
 msgstr ""
 
-#: ../../../usage/dto/0-basic-use.rst:108
+#: ../../../usage/dto/0-basic-use.rst:124
 msgid "~5.4x"
 msgstr ""
 
-#: ../../../usage/dto/0-basic-use.rst:113
+#: ../../../usage/dto/0-basic-use.rst:129
 msgid ""
 "If you are interested in technical details, check out https://github.com/"
 "litestar-org/litestar/pull/2388"

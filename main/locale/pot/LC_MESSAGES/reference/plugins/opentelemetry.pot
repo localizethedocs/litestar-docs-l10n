@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Litestar main\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 21:40+0000\n"
+"POT-Creation-Date: 2026-12-15 05:17+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -185,8 +185,8 @@ msgstr ""
 #: litestar.plugins.opentelemetry.OpenTelemetryConfig.middleware:1
 #: litestar.plugins.opentelemetry.config.OpenTelemetryConfig.middleware:1
 msgid ""
-"Create an instance of :class:`DefineMiddleware "
-"<litestar.middleware.base.DefineMiddleware>`."
+"Create an instance of :attr:`middleware_class`, configured from this config "
+"instance."
 msgstr ""
 
 #: ../../../reference/plugins/opentelemetry.rst:0
@@ -196,7 +196,7 @@ msgstr ""
 #: ../../../../litestar/plugins/opentelemetry/config.py:docstring of
 #: litestar.plugins.opentelemetry.OpenTelemetryConfig.middleware:3
 #: litestar.plugins.opentelemetry.config.OpenTelemetryConfig.middleware:3
-msgid "An instance of ``DefineMiddleware``."
+msgid "An instance of :attr:`middleware_class`."
 msgstr ""
 
 #: ../../../../litestar/plugins/opentelemetry/middleware.py:docstring of
@@ -215,14 +215,51 @@ msgstr ""
 
 #: ../../../../litestar/plugins/opentelemetry/middleware.py:docstring of
 #: litestar.plugins.opentelemetry.middleware.OpenTelemetryInstrumentationMiddleware.__init__:3
-msgid "The ``next`` ASGI app to call."
-msgstr ""
-
-#: ../../../../litestar/plugins/opentelemetry/middleware.py:docstring of
-#: litestar.plugins.opentelemetry.middleware.OpenTelemetryInstrumentationMiddleware.__init__:4
 msgid ""
 "An instance of :class:`OpenTelemetryConfig "
 "<litestar.plugins.opentelemetry.OpenTelemetryConfig>`."
+msgstr ""
+
+#: ../../../../litestar/plugins/opentelemetry/middleware.py:docstring of
+#: litestar.plugins.opentelemetry.middleware.OpenTelemetryInstrumentationMiddleware.__call__:1
+msgid "Wrap ``app`` in the OpenTelemetry ASGI middleware."
+msgstr ""
+
+#: ../../../../litestar/plugins/opentelemetry/middleware.py:docstring of
+#: litestar.plugins.opentelemetry.middleware.OpenTelemetryInstrumentationMiddleware.__call__:3
+msgid "The next ASGI application in the middleware stack."
+msgstr ""
+
+#: ../../../../litestar/plugins/opentelemetry/middleware.py:docstring of
+#: litestar.plugins.opentelemetry.middleware.OpenTelemetryInstrumentationMiddleware.__call__:5
+msgid "An ASGI application."
+msgstr ""
+
+#: ../../../../litestar/plugins/opentelemetry/middleware.py:docstring of
+#: litestar.plugins.opentelemetry.middleware.OpenTelemetryInstrumentationMiddleware.handle:1
+msgid "Handle ASGI call."
+msgstr ""
+
+#: ../../../../litestar/plugins/opentelemetry/middleware.py:docstring of
+#: litestar.plugins.opentelemetry.middleware.OpenTelemetryInstrumentationMiddleware.handle:3
+msgid "The ASGI connection scope."
+msgstr ""
+
+#: ../../../../litestar/plugins/opentelemetry/middleware.py:docstring of
+#: litestar.plugins.opentelemetry.middleware.OpenTelemetryInstrumentationMiddleware.handle:4
+msgid "The ASGI receive function."
+msgstr ""
+
+#: ../../../../litestar/plugins/opentelemetry/middleware.py:docstring of
+#: litestar.plugins.opentelemetry.middleware.OpenTelemetryInstrumentationMiddleware.handle:5
+msgid "The ASGI send function."
+msgstr ""
+
+#: ../../../../litestar/plugins/opentelemetry/middleware.py:docstring of
+#: litestar.plugins.opentelemetry.middleware.OpenTelemetryInstrumentationMiddleware.handle:6
+msgid ""
+"The next ASGI application in the middleware stack, wrapped in the "
+"OpenTelemetry ASGI middleware."
 msgstr ""
 
 #: ../../../../litestar/plugins/opentelemetry/plugin.py:docstring of

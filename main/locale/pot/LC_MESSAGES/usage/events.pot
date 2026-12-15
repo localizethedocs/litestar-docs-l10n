@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Litestar main\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 21:40+0000\n"
+"POT-Creation-Date: 2026-12-15 05:17+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -82,15 +82,23 @@ msgid ""
 "response cycle."
 msgstr ""
 
-#: ../../../usage/events.rst:53
+#: ../../../usage/events.rst:52
+msgid ""
+"Emitting an event that no listener is registered for does nothing, so the "
+"code emitting an event does not need to know whether anything listens to it. "
+"As a consequence, a misspelled event ID is not reported; defining event IDs "
+"once, for example as constants, catches such typos before runtime."
+msgstr ""
+
+#: ../../../usage/events.rst:57
 msgid "Listening to Multiple Events"
 msgstr ""
 
-#: ../../../usage/events.rst:55
+#: ../../../usage/events.rst:59
 msgid "Event listeners can listen to multiple events:"
 msgstr ""
 
-#: ../../../usage/events.rst:58
+#: ../../../usage/events.rst:62
 msgid ""
 "from litestar.events import listener\n"
 "\n"
@@ -102,15 +110,15 @@ msgid ""
 "    await send_email(email, message)"
 msgstr ""
 
-#: ../../../usage/events.rst:72
+#: ../../../usage/events.rst:76
 msgid "Using Multiple Listeners"
 msgstr ""
 
-#: ../../../usage/events.rst:74
+#: ../../../usage/events.rst:78
 msgid "You can also listen to the same events using multiple listeners:"
 msgstr ""
 
-#: ../../../usage/events.rst:77
+#: ../../../usage/events.rst:81
 msgid ""
 "from dataclasses import dataclass\n"
 "\n"
@@ -148,28 +156,28 @@ msgid ""
 "    request.app.emit(\"user_deleted\", email=data.email, reason=\"deleted\")"
 msgstr ""
 
-#: ../../../usage/events.rst:115
+#: ../../../usage/events.rst:119
 msgid ""
 "In the above example we are performing two side effect for the same event, "
 "one sends the user an email, and the other sending an HTTP request to a "
 "service management system to create an issue."
 msgstr ""
 
-#: ../../../usage/events.rst:119
+#: ../../../usage/events.rst:123
 msgid "Passing Arguments to Listeners"
 msgstr ""
 
-#: ../../../usage/events.rst:121
+#: ../../../usage/events.rst:125
 msgid ""
 "The method :meth:`emit <litestar.events.BaseEventEmitterBackend.emit>` has "
 "the following signature:"
 msgstr ""
 
-#: ../../../usage/events.rst:124
+#: ../../../usage/events.rst:128
 msgid "def emit(self, event_id: str, *args: Any, **kwargs: Any) -> None: ..."
 msgstr ""
 
-#: ../../../usage/events.rst:129
+#: ../../../usage/events.rst:133
 msgid ""
 "This means that it expects a string for ``event_id`` followed by any number "
 "of positional and keyword arguments. While this is highly flexible, it also "
@@ -177,11 +185,11 @@ msgid ""
 "expected args and kwargs."
 msgstr ""
 
-#: ../../../usage/events.rst:133
+#: ../../../usage/events.rst:137
 msgid "For example, the following would raise an exception in python:"
 msgstr ""
 
-#: ../../../usage/events.rst:136
+#: ../../../usage/events.rst:140
 msgid ""
 "@listener(\"user_deleted\")\n"
 "async def send_farewell_email_handler(email: str) -> None:\n"
@@ -207,14 +215,14 @@ msgid ""
 "    request.app.emit(\"user_deleted\", email=data.email, reason=\"deleted\")"
 msgstr ""
 
-#: ../../../usage/events.rst:161
+#: ../../../usage/events.rst:165
 msgid ""
 "The reason for this is that both listeners will receive two kwargs - "
 "``email`` and ``reason``. To avoid this, the previous example had "
 "``**kwargs`` in both:"
 msgstr ""
 
-#: ../../../usage/events.rst:165
+#: ../../../usage/events.rst:169
 msgid ""
 "@listener(\"user_deleted\")\n"
 "async def send_farewell_email_handler(email: str, **kwargs) -> None:\n"
@@ -226,11 +234,11 @@ msgid ""
 "    await client.post(\"some-url\", reason)"
 msgstr ""
 
-#: ../../../usage/events.rst:178
+#: ../../../usage/events.rst:182
 msgid "Creating Event Emitters"
 msgstr ""
 
-#: ../../../usage/events.rst:180
+#: ../../../usage/events.rst:184
 msgid ""
 "An \"event emitter\" is a class that inherits "
 "from :class:`BaseEventEmitterBackend "
@@ -238,26 +246,26 @@ msgid ""
 "from :obj:`contextlib.AbstractAsyncContextManager`."
 msgstr ""
 
-#: ../../../usage/events.rst:184
+#: ../../../usage/events.rst:188
 msgid ""
 ":meth:`emit <litestar.events.BaseEventEmitterBackend.emit>`: This is the "
 "method that performs the actual emitting logic."
 msgstr ""
 
-#: ../../../usage/events.rst:187
+#: ../../../usage/events.rst:191
 msgid ""
 "Additionally, the abstract ``__aenter__`` and ``__aexit__`` methods "
 "from :obj:`contextlib.AbstractAsyncContextManager` must be implemented, "
 "allowing the emitter to be used as an async context manager."
 msgstr ""
 
-#: ../../../usage/events.rst:191
+#: ../../../usage/events.rst:195
 msgid ""
 "By default Litestar uses the :class:`SimpleEventEmitter "
 "<litestar.events.SimpleEventEmitter>`, which offers an in-memory async queue."
 msgstr ""
 
-#: ../../../usage/events.rst:195
+#: ../../../usage/events.rst:199
 msgid ""
 "This solution works well if the system does not need to rely on complex "
 "behaviour, such as a retry mechanism, persistence, or scheduling/cron. For "

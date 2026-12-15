@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Litestar main\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 21:40+0000\n"
+"POT-Creation-Date: 2026-12-15 05:17+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -21,14 +21,112 @@ msgstr ""
 msgid "3.x Changelog"
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:23
+#: ../../../release-notes/changelog.rst:44
+msgid ""
+"The ``litestar routes`` CLI command accepts a new ``--format`` option. With "
+"``--format json`` the routes are printed as a JSON array with one object per "
+"route path and handler, containing the keys ``path``, ``methods``, "
+"``handler`` (the name of the handler function), ``name`` (the name given to "
+"the handler, or ``null``) and ``type`` (``http``, ``websocket`` or "
+"``asgi``), which can be consumed by other tools. The default, ``--format "
+"tree``, is the existing output."
+msgstr ""
+
+#: ../../../release-notes/changelog.rst:98
+msgid ""
+":class:`~litestar.app.Litestar` no longer defines ``__slots__``, so its "
+"instances can be weakly referenced, for example as keys of "
+"a :class:`weakref.WeakKeyDictionary`."
+msgstr ""
+
+#: ../../../release-notes/changelog.rst:140
+msgid ""
+":class:`~litestar.channels.backends.redis.RedisChannelsStreamBackend` "
+"accepts ``stream_ttl=None`` to not set a TTL on its streams, which are then "
+"kept until they are deleted. Their length stays limited by ``history``."
+msgstr ""
+
+#: ../../../release-notes/changelog.rst:144
+msgid ""
+"A ``stream_ttl`` of ``0`` or less now raises "
+"an :exc:`~litestar.exceptions.ImproperlyConfiguredException` when the "
+"backend is created. Such a value was passed to ``PEXPIRE`` as is, which made "
+"Redis delete the stream on every publish."
+msgstr ""
+
+#: ../../../release-notes/changelog.rst:177
+msgid ""
+":meth:`SimpleEventEmitter.emit <litestar.events.SimpleEventEmitter.emit>`, "
+"and with it :meth:`Litestar.emit <litestar.app.Litestar.emit>`, no longer "
+"raises an :exc:`~litestar.exceptions.ImproperlyConfiguredException` if no "
+"listener is registered for the emitted event ID. Such an event is now "
+"ignored, so the code emitting an event does not need to know whether "
+"anything listens to it. As a consequence, a misspelled event ID is no longer "
+"reported."
+msgstr ""
+
+#: ../../../release-notes/changelog.rst:276
+msgid ""
+"Add the ``--env-file`` option to the ``litestar`` command, to load "
+"environment variables from one or more specific files instead of the default "
+"``.env`` file, and the ``--no-env-file`` option, to not load the default "
+"``.env`` file. If several files are given, later ones take precedence. "
+"Variables already set in the environment are never overridden."
+msgstr ""
+
+#: ../../../release-notes/changelog.rst:283
+msgid ":ref:`usage/cli:Loading environment variables from a file`"
+msgstr ""
+
+#: ../../../release-notes/changelog.rst:363
+msgid ""
+"Allow passing seeds to a DI context after it has been created, if "
+"``allow_lazy_seeds=True``. :meth:`DIContext.seed "
+"<litestar.di.DIContext.seed>`, can be used to supply seeds that have been "
+"left out during the context's creation. Trying to resolve a missing seed, or "
+"to nest a context in one with a missing seed, will "
+"raise :exc:`~litestar.di.exceptions.MissingSeedError`."
+msgstr ""
+
+#: ../../../release-notes/changelog.rst:418
+msgid ""
+"The backlog of a channels :class:`~litestar.channels.subscriber.Subscriber` "
+"was unlimited by default, so a recipient that did not consume its events, "
+"such as a WebSocket client that stopped reading, made it grow without bound."
+msgstr ""
+
+#: ../../../release-notes/changelog.rst:422
+msgid ""
+"``subscriber_max_backlog`` "
+"of :class:`~litestar.channels.plugin.ChannelsPlugin` now defaults to "
+"``1000`` events; with the default ``backoff`` strategy, new events are "
+"dropped for a subscriber while its backlog is full. The ``dropleft`` "
+"strategy, which had no effect without a limit, now drops the oldest event "
+"instead. Pass ``subscriber_max_backlog=None`` to remove the limit."
+msgstr ""
+
+#: ../../../release-notes/changelog.rst:428
+msgid ""
+"Events are handed to the subscribers at most ``subscriber_max_backlog`` at a "
+"time, so a subscriber that processes its backlog without waiting, such as "
+"one sending to a WebSocket client that reads, still receives a burst of more "
+"events than the limit. One that has to wait while processing an event "
+"receives about as many events of such a burst as its backlog holds. Of a "
+"history of more entries than the limit, the newest are kept."
+msgstr ""
+
+#: ../../../release-notes/changelog.rst:436
+msgid ":doc:`/usage/channels`"
+msgstr ""
+
+#: ../../../release-notes/changelog.rst:479
 msgid ""
 "``parameters`` on the application, routers, controllers, and route handlers "
 "can now be declared as a sequence, e.g. "
 "``parameters=[QueryParameter(name=\"limit\", annotation=int, gt=0)]``."
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:27
+#: ../../../release-notes/changelog.rst:483
 msgid ""
 "Compared to the old declaration, using the mapping's key to refer to both "
 "the name of the parameter on the request, and to determine if any handler on "
@@ -37,11 +135,11 @@ msgid ""
 "name: That explicit passed to the parameter."
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:33
+#: ../../../release-notes/changelog.rst:489
 msgid "As a consequence:"
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:35
+#: ../../../release-notes/changelog.rst:491
 msgid ""
 "A parameter declared in a handler or dependency provider will match a "
 "parameter with the same ``name``, either by explicitly declaring a ``name`` "
@@ -51,30 +149,30 @@ msgid ""
 "``page_size: Annotated[int, QueryParameter(name=\"limit\")]``"
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:41
+#: ../../../release-notes/changelog.rst:497
 msgid ""
 "A matching parameter declared in a handler or dependency provider will "
 "override a layer parameter if it defines any constraints itself"
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:44
+#: ../../../release-notes/changelog.rst:500
 msgid ""
 "That is to say, layer parameters defined in the new way now behave the same "
 "as any other parameter declaration in Litestar, with the declaration on the "
 "lowest layer always overriding that of layers above it."
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:48
+#: ../../../release-notes/changelog.rst:504
 msgid ""
 "Declaring layer parameters as a mapping is deprecated in 3.0, and will be "
 "removed in 4.0."
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:52
+#: ../../../release-notes/changelog.rst:508
 msgid ":ref:`usage/routing/parameters:layered parameters`"
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:96
+#: ../../../release-notes/changelog.rst:552
 msgid ""
 ":class:`~litestar.stores.memory.MemoryStore` can be limited with the new "
 "``max_size`` (total size of the keys and values in bytes) and "
@@ -82,14 +180,78 @@ msgid ""
 "deleted. No limit is applied by default."
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:125
+#: ../../../release-notes/changelog.rst:584
+msgid ""
+"Remove ``AbstractMiddleware`` and ``MiddlewareProtocol``. "
+"Use :class:`~litestar.middleware.ASGIMiddleware` instead."
+msgstr ""
+
+#: ../../../release-notes/changelog.rst:588
+#: ../../../release-notes/changelog.rst:1309
+#: ../../../release-notes/changelog.rst:1351
+#: ../../../release-notes/changelog.rst:1622
+#: ../../../release-notes/changelog.rst:1659
+msgid ":ref:`asgi-middleware-migration`"
+msgstr ""
+
+#: ../../../release-notes/changelog.rst:596
+msgid ""
+":class:`~litestar.plugins.opentelemetry.OpenTelemetryInstrumentationMiddleware` "
+"has been moved from the legacy ``AbstractMiddleware`` base "
+"to :class:`~litestar.middleware.ASGIMiddleware`, as part of migrating all "
+"built-in middleware off the legacy bases."
+msgstr ""
+
+#: ../../../release-notes/changelog.rst:601
+msgid ""
+"The middleware keeps "
+"its :class:`~litestar.plugins.opentelemetry.OpenTelemetryConfig`-based "
+"constructor, but no longer takes an ``app`` argument, and ``config`` is now "
+"keyword-only. Code that wrapped an ASGI app directly must apply the instance "
+"to it instead:"
+msgstr ""
+
+#: ../../../release-notes/changelog.rst:607
+msgid ""
+"# before\n"
+"asgi_app = OpenTelemetryInstrumentationMiddleware(next_app, config)\n"
+"\n"
+"# after\n"
+"asgi_app = OpenTelemetryInstrumentationMiddleware(config=config)(next_app)"
+msgstr ""
+
+#: ../../../release-notes/changelog.rst:614
+msgid ""
+"``OpenTelemetryConfig.middleware`` and ``OpenTelemetryPlugin.middleware`` "
+"return a middleware instance instead of a ``DefineMiddleware``, and wrapping "
+"the middleware in ``DefineMiddleware`` raises a ``TypeError`` at startup. "
+"``OpenTelemetryPlugin.middleware`` now "
+"uses :attr:`~litestar.plugins.opentelemetry.OpenTelemetryConfig.middleware_class`, "
+"which was ignored when the middleware was registered through "
+"``plugins=[OpenTelemetryPlugin(config)]``."
+msgstr ""
+
+#: ../../../release-notes/changelog.rst:622
+msgid ""
+"Subclasses set "
+"via :attr:`~litestar.plugins.opentelemetry.OpenTelemetryConfig.middleware_class` "
+"must rename ``__call__`` to ``handle``, which receives the OpenTelemetry-"
+"wrapped next ASGI app as an additional ``next_app`` argument, and drop the "
+"``app`` parameter from an overridden ``__init__``. Class-level ``exclude``, "
+"``exclude_opt_key`` and ``scopes`` overrides are no longer read; set them on "
+"the ``OpenTelemetryConfig`` instead. The ``app``, ``exclude_pattern`` and "
+"``open_telemetry_middleware`` attributes have been removed, and ``scopes`` "
+"is now a tuple that also includes ``ScopeType.ASGI``."
+msgstr ""
+
+#: ../../../release-notes/changelog.rst:635
 msgid ""
 "Add a flag ``lifespan`` to :func:`~litestar.handlers.asgi`, defaulting to "
 "``False``. When set to ``True``, the ASGI lifespan protocol will be ran for "
 "the handler, after the host app's ``on_startup`` hooks."
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:132
+#: ../../../release-notes/changelog.rst:642
 msgid ""
 "Add a ``copy_state`` flag to :func:`~litestar.handlers.asgi`, defaulting to "
 "``False``. It works similar to ``copy_scope``, and, if set, the mounted "
@@ -97,63 +259,63 @@ msgid ""
 "it sets there are not seen by the outer application."
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:156
+#: ../../../release-notes/changelog.rst:666
 msgid ""
 "Add :attr:`~litestar.params.ParameterKwarg.documentation_only`. If set, the "
 "constraints of a parameter are included in the OpenAPI schema, but not "
 "applied to the value of a request."
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:185
+#: ../../../release-notes/changelog.rst:695
 msgid ""
 "Deprecate :class:`~litestar.datastructures.Headers`, :data:`~litestar.params.QueryParams`, :data:`~litestar.params.RequestCookies`, "
 "and :data:`~litestar.types.Scope` as request parameters."
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:190
+#: ../../../release-notes/changelog.rst:700
 msgid ""
 ":class:`~litestar.connection.ASGIConnection`\\ 's ``headers``, "
 "``query_params``, ``cookies``, or ``scope`` attributes should be used "
 "instead."
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:224
+#: ../../../release-notes/changelog.rst:752
 msgid ""
 "Drop the special meaning of the \"reserved keyword arguments\" in handlers "
 "and DI providers."
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:227
+#: ../../../release-notes/changelog.rst:755
 msgid ""
 "The parameter names can now freely be used and assigned, as their meaning is "
 "derived from their respective annotation:"
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:230
-#: ../../../release-notes/changelog.rst:628
+#: ../../../release-notes/changelog.rst:758
+#: ../../../release-notes/changelog.rst:1173
 msgid "``data``"
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:231
-#: ../../../release-notes/changelog.rst:624
+#: ../../../release-notes/changelog.rst:759
+#: ../../../release-notes/changelog.rst:1169
 msgid "``body``"
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:232
-#: ../../../release-notes/changelog.rst:635
+#: ../../../release-notes/changelog.rst:760
+#: ../../../release-notes/changelog.rst:1180
 msgid "``request``"
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:233
-#: ../../../release-notes/changelog.rst:640
+#: ../../../release-notes/changelog.rst:761
+#: ../../../release-notes/changelog.rst:1185
 msgid "``socket``"
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:234
+#: ../../../release-notes/changelog.rst:762
 msgid "``state``"
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:236
+#: ../../../release-notes/changelog.rst:764
 msgid ""
 "``litestar.constants.RESERVED_KWARGS``, "
 "``litestar.constants.SKIP_VALIDATION_NAMES``, "
@@ -161,7 +323,7 @@ msgid ""
 "``ParameterKwarg.is_marker`` are removed."
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:399
+#: ../../../release-notes/changelog.rst:935
 msgid ""
 "Trio is no longer supported. ``set_trio_capacity_limiter`` and "
 "``get_trio_capacity_limiter`` are removed from :mod:`litestar.concurrency`, "
@@ -172,14 +334,14 @@ msgid ""
 "dependency."
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:412
+#: ../../../release-notes/changelog.rst:948
 msgid ""
 "The ``ClassicPagination``, ``OffsetPagination`` and ``CursorPagination`` "
 "containers, the six abstract paginator base classes and the internal OpenAPI "
 "schema plugin for the containers have been removed."
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:416
+#: ../../../release-notes/changelog.rst:952
 msgid ""
 "``OffsetPagination`` was re-exported from ``advanced_alchemy.service`` "
 "whenever that package was installed, so import it from there instead, adding "
@@ -191,7 +353,7 @@ msgid ""
 "regenerate any client generated from the document."
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:560
+#: ../../../release-notes/changelog.rst:1096
 msgid ""
 "Every ``asgi`` handler, mounted or not, now receives a copy of the ASGI "
 "``scope``, so the wrapped application can no longer add, replace or remove "
@@ -201,13 +363,13 @@ msgid ""
 "warnings are gone."
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:566
+#: ../../../release-notes/changelog.rst:1102
 msgid ""
 "The copy is shallow, so nested values such as ``scope[\"state\"]`` are still "
 "shared with the outer scope."
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:569
+#: ../../../release-notes/changelog.rst:1105
 msgid ""
 "Set ``copy_scope=False`` where the wrapped application is meant to "
 "communicate with the outer application through the scope, for example by "
@@ -216,7 +378,7 @@ msgid ""
 "silently."
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:579
+#: ../../../release-notes/changelog.rst:1115
 msgid ""
 "Declaring a ``DTOField`` through Pydantic's ``Field.extra``, that is "
 "``Field(**dto_field(\"read-only\"))``, is no longer supported. The mark was "
@@ -225,7 +387,15 @@ msgid ""
 "instead; leaving it in place can make OpenAPI schema generation fail."
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:608
+#: ../../../release-notes/changelog.rst:1126
+msgid ""
+"The ``DTO_CODEGEN`` experimental feature flag has been removed. The DTO "
+"codegen backend has been enabled by default since ``2.8.0``, so the flag was "
+"a no-op that only emitted a warning. Drop it from "
+"``Litestar(experimental_features=...)``."
+msgstr ""
+
+#: ../../../release-notes/changelog.rst:1153
 msgid ""
 "Declaring the \"reserved kwargs\" ``body``, ``cookies``, ``data``, "
 "``headers``, ``query``, ``request``, ``scope`` and ``socket`` without the "
@@ -234,7 +404,7 @@ msgid ""
 "startup."
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:613
+#: ../../../release-notes/changelog.rst:1158
 msgid ""
 "For this, add the "
 "types :data:`~litestar.params.RawBody`, :data:`~litestar.params.QueryParams` "
@@ -243,69 +413,69 @@ msgid ""
 "default media type, ``application/json``."
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:622
+#: ../../../release-notes/changelog.rst:1167
 msgid "Parameter"
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:623
+#: ../../../release-notes/changelog.rst:1168
 msgid "Type"
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:625
+#: ../../../release-notes/changelog.rst:1170
 msgid ":data:`~litestar.params.RawBody`"
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:626
+#: ../../../release-notes/changelog.rst:1171
 msgid "``cookies``"
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:627
+#: ../../../release-notes/changelog.rst:1172
 msgid ":data:`~litestar.params.RequestCookies`"
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:629
+#: ../../../release-notes/changelog.rst:1174
 msgid ""
 "A body marker, e.g. :data:`~litestar.params.JSONBody` "
 "or :data:`~litestar.params.RequestBody`"
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:631
+#: ../../../release-notes/changelog.rst:1176
 msgid "``headers``"
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:632
+#: ../../../release-notes/changelog.rst:1177
 msgid ":class:`~litestar.datastructures.Headers`"
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:633
+#: ../../../release-notes/changelog.rst:1178
 msgid "``query``"
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:634
+#: ../../../release-notes/changelog.rst:1179
 msgid ":data:`~litestar.params.QueryParams`"
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:636
+#: ../../../release-notes/changelog.rst:1181
 msgid ""
 "The request class configured for the handler, or one of its base classes, "
 "e.g. :class:`~litestar.connection.Request`"
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:638
+#: ../../../release-notes/changelog.rst:1183
 msgid "``scope``"
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:639
+#: ../../../release-notes/changelog.rst:1184
 msgid ":data:`~litestar.types.Scope`"
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:641
+#: ../../../release-notes/changelog.rst:1186
 msgid ""
 "The websocket class configured for the handler, or one of its base classes, "
 "e.g. :class:`~litestar.connection.WebSocket`"
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:644
+#: ../../../release-notes/changelog.rst:1189
 msgid ""
 "``headers`` receives the "
 "request's :class:`~litestar.datastructures.Headers`. Before, ``headers: "
@@ -313,86 +483,183 @@ msgid ""
 "validation with a ``400 - Bad Request``."
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:648
+#: ../../../release-notes/changelog.rst:1193
 msgid ""
 "In route handlers, ``cookies``, ``headers``, ``query`` and ``scope`` can "
 "also be accessed through the request, e.g. ``request.headers``."
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:651
+#: ../../../release-notes/changelog.rst:1196
 msgid ":ref:`handler-function-kwargs`"
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:658
+#: ../../../release-notes/changelog.rst:1203
 msgid ""
 "Remove the deprecated implicit request parameter declaration. All request "
 "parameters must now be explicitly marked (e.g. "
 "with :data:`~litestar.params.FromQuery`)."
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:666
+#: ../../../release-notes/changelog.rst:1211
 msgid "Deprecated"
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:667
-#: ../../../release-notes/changelog.rst:1368
+#: ../../../release-notes/changelog.rst:1212
+#: ../../../release-notes/changelog.rst:1989
 msgid "Use instead"
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:668
+#: ../../../release-notes/changelog.rst:1213
 msgid "``def h(name: str)`` *(implicit query parameter)*"
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:669
+#: ../../../release-notes/changelog.rst:1214
 msgid "``def h(name: FromQuery[str])``"
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:670
+#: ../../../release-notes/changelog.rst:1215
 msgid "``def h(user_id: int)`` *(implicit path parameter)*"
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:671
+#: ../../../release-notes/changelog.rst:1216
 msgid "``def h(user_id: FromPath[int])``"
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:672
+#: ../../../release-notes/changelog.rst:1217
 msgid "``Annotated[str, Parameter(query=\"alias\")]``"
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:673
+#: ../../../release-notes/changelog.rst:1218
 msgid "``Annotated[str, QueryParameter(name=\"alias\")]``"
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:674
+#: ../../../release-notes/changelog.rst:1219
 msgid "``Annotated[str, Parameter(header=\"X-API-KEY\")]``"
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:675
+#: ../../../release-notes/changelog.rst:1220
 msgid "``Annotated[str, HeaderParameter(name=\"X-API-KEY\")]``"
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:676
+#: ../../../release-notes/changelog.rst:1221
 msgid "``Annotated[str, Parameter(cookie=\"session\")]``"
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:677
+#: ../../../release-notes/changelog.rst:1222
 msgid "``Annotated[str, CookieParameter(name=\"session\")]``"
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:678
+#: ../../../release-notes/changelog.rst:1223
 msgid "``name: str = Parameter(...)`` *(default-value style)*"
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:679
+#: ../../../release-notes/changelog.rst:1224
 msgid "``name: Annotated[str, QueryParameter(...)]``"
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:682
-#: ../../../release-notes/changelog.rst:1194
+#: ../../../release-notes/changelog.rst:1227
+#: ../../../release-notes/changelog.rst:1815
 msgid ":doc:`/usage/routing/parameters`"
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:704
+#: ../../../release-notes/changelog.rst:1249
+msgid ""
+":class:`~litestar.middleware.authentication.AbstractAuthenticationMiddleware`, "
+"and with it ``JWTAuthenticationMiddleware``, "
+"``JWTCookieAuthenticationMiddleware`` and ``SessionAuthMiddleware``, have "
+"been moved from the legacy ``__call__`` based middleware shape "
+"to :class:`~litestar.middleware.ASGIMiddleware`, as part of migrating all "
+"built-in middleware off the legacy bases."
+msgstr ""
+
+#: ../../../release-notes/changelog.rst:1255
+msgid ""
+"Applications that configure authentication "
+"through :class:`~litestar.security.jwt.JWTAuth`, :class:`~litestar.security.jwt.JWTCookieAuth`, :class:`~litestar.security.jwt.OAuth2PasswordBearerAuth` "
+"or :class:`~litestar.security.session_auth.SessionAuth` are unaffected. "
+"Their ``middleware`` property now returns a middleware instance instead of a "
+"``DefineMiddleware``."
+msgstr ""
+
+#: ../../../release-notes/changelog.rst:1262
+msgid ""
+"Subclasses of ``AbstractAuthenticationMiddleware`` keep implementing "
+"``authenticate_request``, but the ``app`` argument is gone from the "
+"constructor, the remaining arguments are keyword-only, and the middleware is "
+"registered as an instance:"
+msgstr ""
+
+#: ../../../release-notes/changelog.rst:1268
+msgid ""
+"# before\n"
+"middleware = DefineMiddleware(MyAuthenticationMiddleware, "
+"exclude=\"schema\")\n"
+"\n"
+"# after\n"
+"middleware = MyAuthenticationMiddleware(exclude=\"schema\")"
+msgstr ""
+
+#: ../../../release-notes/changelog.rst:1275
+msgid "Changes for excluded routes:"
+msgstr ""
+
+#: ../../../release-notes/changelog.rst:1277
+msgid ""
+"``exclude`` patterns are still matched against the request path. The new "
+"``exclude_path_pattern`` argument, also available on the security "
+"configurations, matches against the handler's path (e.g. ``/user/"
+"{user_id:int}``) instead."
+msgstr ""
+
+#: ../../../release-notes/changelog.rst:1281
+msgid ""
+"Handlers excluded via ``exclude_path_pattern`` or the exclude opt key now "
+"bypass the middleware entirely at startup rather than per request."
+msgstr ""
+
+#: ../../../release-notes/changelog.rst:1283
+msgid ""
+"An empty ``exclude`` (``[]`` or ``\"\"``) now excludes nothing, where it "
+"previously matched every path and disabled authentication entirely."
+msgstr ""
+
+#: ../../../release-notes/changelog.rst:1286
+msgid ""
+"Registering a subclass by passing the class itself in ``middleware=[...]`` "
+"is no longer supported; pass an instance."
+msgstr ""
+
+#: ../../../release-notes/changelog.rst:1289
+msgid ""
+"``SessionAuth`` no longer wraps the session middleware inside its "
+"authentication middleware. ``SessionAuth.on_app_init`` registers the session "
+"middleware and the authentication middleware as two application-level "
+"middleware, and ``SessionAuth.middleware`` returns the authentication "
+"middleware only, so using it on a handler or router requires the session "
+"middleware to be installed on the application. As a side effect, the "
+"``litestar sessions`` CLI commands now also work for applications configured "
+"through ``SessionAuth``."
+msgstr ""
+
+#: ../../../release-notes/changelog.rst:1297
+msgid ""
+"The :class:`~litestar.plugins.flash.FlashPlugin` requires a session "
+"middleware on the application and no longer accepts "
+"``SessionAuth.middleware`` in its place."
+msgstr ""
+
+#: ../../../release-notes/changelog.rst:1300
+msgid ""
+"Since the authentication middleware is now registered as an "
+"instance, :class:`~litestar.middleware.constraints.MiddlewareConstraints` "
+"referencing ``AbstractAuthenticationMiddleware`` now also apply to the "
+"middleware created by these configurations, where they were previously not "
+"matched. Note that ``on_app_init`` registers the authentication middleware "
+"first, so a constraint requiring another middleware to run before it can "
+"only be satisfied by registering the middleware manually."
+msgstr ""
+
+#: ../../../release-notes/changelog.rst:1317
 msgid ""
 ":class:`~litestar.middleware.session.base.SessionMiddleware` has been moved "
 "from the legacy ``AbstractMiddleware`` base "
@@ -400,7 +667,7 @@ msgid ""
 "built-in middleware off the legacy bases."
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:708
+#: ../../../release-notes/changelog.rst:1321
 msgid ""
 "The middleware still takes a session backend, which keeps receiving its "
 "configuration unchanged, but no longer wraps an ``app``. The ``middleware`` "
@@ -414,7 +681,7 @@ msgid ""
 "``DefineMiddleware``, must be updated:"
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:718
+#: ../../../release-notes/changelog.rst:1331
 msgid ""
 "# before\n"
 "middleware = SessionMiddleware(app=next_app, backend=backend)\n"
@@ -426,7 +693,7 @@ msgid ""
 "backend = session_config.middleware.backend"
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:728
+#: ../../../release-notes/changelog.rst:1341
 msgid ""
 "The new ``exclude_path_pattern`` option of the session configurations "
 "matches against the handler's path (e.g. ``/user/{user_id:int}``); handlers "
@@ -434,29 +701,23 @@ msgid ""
 "entirely at startup rather than per request."
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:733
-#: ../../../release-notes/changelog.rst:996
-#: ../../../release-notes/changelog.rst:1033
+#: ../../../release-notes/changelog.rst:1346
+#: ../../../release-notes/changelog.rst:1617
+#: ../../../release-notes/changelog.rst:1654
 msgid ""
 "Since ``ASGIMiddleware.__call__`` returns a closure rather than the "
 "middleware instance, a middleware stack can no longer be introspected by "
 "walking the ``.app`` attribute of each layer."
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:738
-#: ../../../release-notes/changelog.rst:1001
-#: ../../../release-notes/changelog.rst:1038
-msgid ":ref:`asgi-middleware-migration`"
-msgstr ""
-
-#: ../../../release-notes/changelog.rst:746
+#: ../../../release-notes/changelog.rst:1359
 msgid ""
 "``PrometheusMiddleware`` has been moved from the legacy "
 "``AbstractMiddleware`` base to :class:`~litestar.middleware.ASGIMiddleware`, "
 "as part of migrating all built-in middleware off the legacy bases."
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:750
+#: ../../../release-notes/changelog.rst:1363
 msgid ""
 "Since the middleware is now directly constructible, "
 "the :class:`~litestar.plugins.prometheus.PrometheusConfig` configuration "
@@ -465,7 +726,7 @@ msgid ""
 "the middleware list instead:"
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:757
+#: ../../../release-notes/changelog.rst:1370
 msgid ""
 "# before\n"
 "config = PrometheusConfig(app_name=\"my-app\", group_path=True)\n"
@@ -479,7 +740,7 @@ msgid ""
 ")"
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:768
+#: ../../../release-notes/changelog.rst:1381
 msgid ""
 "Subclasses of ``PrometheusMiddleware`` must rename ``__call__`` to "
 "``handle``, which receives the next ASGI app as an additional ``next_app`` "
@@ -487,8 +748,8 @@ msgid ""
 "instance attributes instead of the removed private ``self._config``."
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:773
-#: ../../../release-notes/changelog.rst:811
+#: ../../../release-notes/changelog.rst:1386
+#: ../../../release-notes/changelog.rst:1424
 msgid ""
 "``exclude`` patterns are still matched against the request path. The new "
 "``exclude_path_pattern`` argument matches against the handler's path (e.g. "
@@ -497,7 +758,7 @@ msgid ""
 "per request."
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:779
+#: ../../../release-notes/changelog.rst:1392
 msgid ""
 "Mounted ASGI apps stay wrapped regardless of the configured ``scopes``, with "
 "their connections filtered by scope type at runtime, so restricting the "
@@ -505,14 +766,14 @@ msgid ""
 "mounts."
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:789
+#: ../../../release-notes/changelog.rst:1402
 msgid ""
 "``RateLimitMiddleware`` has been moved from the legacy "
 "``AbstractMiddleware`` base to :class:`~litestar.middleware.ASGIMiddleware`, "
 "as part of migrating all built-in middleware off the legacy bases."
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:793
+#: ../../../release-notes/changelog.rst:1406
 msgid ""
 "Since the middleware is now directly constructible, "
 "the :class:`~litestar.middleware.rate_limit.RateLimitConfig` configuration "
@@ -521,7 +782,7 @@ msgid ""
 "the middleware list instead:"
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:800
+#: ../../../release-notes/changelog.rst:1413
 msgid ""
 "# before\n"
 "config = RateLimitConfig(rate_limit=(\"minute\", 10), exclude=[\"/"
@@ -536,46 +797,46 @@ msgid ""
 ")"
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:823
+#: ../../../release-notes/changelog.rst:1436
 msgid ""
 "Add support for ``leeway`` parameter in JWT security backends, which allows "
 "set a number of potential seconds as a clock error for expired tokens."
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:826
+#: ../../../release-notes/changelog.rst:1439
 msgid ""
 "``Token.decode`` and ``Token.decode_payload`` now take a ``leeway`` "
 "argument. Custom token classes overriding either method must accept it and "
 "forward to ``super()``, otherwise decoding raises ``TypeError``."
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:846
+#: ../../../release-notes/changelog.rst:1467
 msgid ""
 "Exceeding the configured multipart form part limit now returns ``413 Request "
 "Entity Too Large`` instead of ``400 Bad Request``."
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:854
+#: ../../../release-notes/changelog.rst:1475
 msgid ""
 "The ``RapidocRenderPlugin`` has been removed due to lack of upstream "
 "maintenance."
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:856
+#: ../../../release-notes/changelog.rst:1477
 msgid ""
 "Applications using ``RapidocRenderPlugin`` should migrate to another bundled "
 "UI plugin, such as ``ScalarRenderPlugin`` (the default), "
 "``SwaggerRenderPlugin``, ``RedocRenderPlugin`` or ``StoplightRenderPlugin``."
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:866
+#: ../../../release-notes/changelog.rst:1487
 msgid ""
 "``AllowedHostsMiddleware`` has been moved from the legacy "
 "``AbstractMiddleware`` base to :class:`~litestar.middleware.ASGIMiddleware`, "
 "as part of migrating all built-in middleware off the legacy bases."
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:870
+#: ../../../release-notes/changelog.rst:1491
 msgid ""
 "Applications that configure allowed hosts "
 "through :class:`~litestar.config.allowed_hosts.AllowedHostsConfig` or the "
@@ -584,7 +845,7 @@ msgid ""
 "``app`` and an ``AllowedHostsConfig``:"
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:877
+#: ../../../release-notes/changelog.rst:1498
 msgid ""
 "# before\n"
 "middleware = AllowedHostsMiddleware(app=next_app, config=config)\n"
@@ -600,7 +861,7 @@ msgid ""
 "asgi_app = middleware(next_app)"
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:891
+#: ../../../release-notes/changelog.rst:1512
 msgid ""
 ":attr:`~litestar.config.allowed_hosts.AllowedHostsConfig.exclude` patterns "
 "are still matched against the request path. The "
@@ -610,14 +871,14 @@ msgid ""
 "middleware entirely at startup rather than per request."
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:904
+#: ../../../release-notes/changelog.rst:1525
 msgid ""
 "``CompressionMiddleware`` has been moved from the legacy "
 "``AbstractMiddleware`` base to :class:`~litestar.middleware.ASGIMiddleware`, "
 "as part of migrating all built-in middleware off the legacy bases."
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:908
+#: ../../../release-notes/changelog.rst:1529
 msgid ""
 "Applications that configure compression "
 "through :class:`~litestar.config.compression.CompressionConfig` are "
@@ -626,7 +887,7 @@ msgid ""
 "protocol continues to receive unchanged - but no longer wraps an ``app``:"
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:915
+#: ../../../release-notes/changelog.rst:1536
 msgid ""
 "# before\n"
 "middleware = CompressionMiddleware(app=next_app, config=config)\n"
@@ -636,7 +897,7 @@ msgid ""
 "asgi_app = middleware(next_app)"
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:923
+#: ../../../release-notes/changelog.rst:1544
 msgid ""
 "Subclasses set "
 "via :attr:`~litestar.config.compression.CompressionConfig.middleware_class` "
@@ -644,7 +905,7 @@ msgid ""
 "an additional ``next_app`` argument in place of ``self.app``."
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:928
+#: ../../../release-notes/changelog.rst:1549
 msgid ""
 ":attr:`~litestar.config.compression.CompressionConfig.exclude` patterns are "
 "still matched against the request path. The "
@@ -654,7 +915,7 @@ msgid ""
 "middleware entirely at startup rather than per request."
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:941
+#: ../../../release-notes/changelog.rst:1562
 msgid ""
 "``CSRFMiddleware`` has been moved from the legacy ``MiddlewareProtocol`` "
 "base to :class:`~litestar.middleware.ASGIMiddleware`, as part of migrating "
@@ -664,7 +925,7 @@ msgid ""
 "and ``generate_csrf_hash`` helpers, from the public API."
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:947
+#: ../../../release-notes/changelog.rst:1568
 msgid ""
 "Applications that configure CSRF protection "
 "through :class:`~litestar.config.csrf.CSRFConfig` are unaffected, since "
@@ -672,7 +933,7 @@ msgid ""
 "on the middleware."
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:952
+#: ../../../release-notes/changelog.rst:1573
 msgid ""
 ":attr:`~litestar.config.csrf.CSRFConfig.exclude` patterns are still matched "
 "against the request path. The "
@@ -682,7 +943,7 @@ msgid ""
 "entirely at startup rather than per request."
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:965
+#: ../../../release-notes/changelog.rst:1586
 msgid ""
 "``ResponseCacheMiddleware`` has been moved from the legacy "
 "``AbstractMiddleware`` base to :class:`~litestar.middleware.ASGIMiddleware`, "
@@ -690,13 +951,13 @@ msgid ""
 "lives in ``litestar.middleware._internal``, removing it from the public API."
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:971
+#: ../../../release-notes/changelog.rst:1592
 msgid ""
 "The move into ``litestar.middleware._internal`` does not affect usage: the "
 "middleware was only ever applied internally by Litestar to begin with."
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:974
+#: ../../../release-notes/changelog.rst:1595
 msgid ""
 "Applications that configure response caching "
 "through :class:`~litestar.config.response_cache.ResponseCacheConfig` and the "
@@ -704,14 +965,14 @@ msgid ""
 "middleware itself."
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:978
+#: ../../../release-notes/changelog.rst:1599
 msgid ""
 "Code composing the middleware directly into an ASGI stack must drop the "
 "``app`` argument, pass the settings as keyword arguments rather than a "
 "``ResponseCacheConfig``, and apply the instance to the next ASGI app:"
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:983
+#: ../../../release-notes/changelog.rst:1604
 msgid ""
 "# before\n"
 "middleware = ResponseCacheMiddleware(app=next_app, "
@@ -727,28 +988,28 @@ msgid ""
 "asgi_app = middleware(next_app)"
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:1009
+#: ../../../release-notes/changelog.rst:1630
 msgid ""
 "``CORSMiddleware`` has been moved from the legacy ``AbstractMiddleware`` "
 "base to :class:`~litestar.middleware.ASGIMiddleware`, as part of migrating "
 "all built-in middleware off the legacy bases."
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:1013
+#: ../../../release-notes/changelog.rst:1634
 msgid ""
 "Applications that configure CORS "
 "through :class:`~litestar.config.cors.CORSConfig` are unaffected -- Litestar "
 "constructs the middleware itself."
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:1017
+#: ../../../release-notes/changelog.rst:1638
 msgid ""
 "Code instantiating the middleware directly must drop the ``app`` argument, "
 "pass the settings as keyword arguments rather than a ``CORSConfig``, and "
 "apply the instance to the next ASGI app:"
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:1022
+#: ../../../release-notes/changelog.rst:1643
 msgid ""
 "# before\n"
 "middleware = CORSMiddleware(app=next_app, config=cors_config)\n"
@@ -758,20 +1019,20 @@ msgid ""
 "asgi_app = middleware(next_app)"
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:1030
+#: ../../../release-notes/changelog.rst:1651
 msgid ""
 "The settings are copied on construction, so mutating ``CORSConfig`` after "
 "the application has been created no longer affects the middleware."
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:1064
+#: ../../../release-notes/changelog.rst:1685
 msgid ""
 "The ``litestar[testing]`` extra now installs `httpx2 <https://pydantic.dev/"
 "docs/httpx2/>`_, the fork of ``httpx`` maintained by Pydantic, instead of "
 "``httpx``."
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:1067
+#: ../../../release-notes/changelog.rst:1688
 msgid ""
 "``httpx2`` keeps the public API of ``httpx`` 0.28.1, but it is a distinct "
 "module, so every ``httpx`` reference in a test suite has to be renamed, "
@@ -781,20 +1042,20 @@ msgid ""
 "installed for other reasons. Beyond the rename:"
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:1074
+#: ../../../release-notes/changelog.rst:1695
 msgid ""
 "``TestClient`` and ``AsyncTestClient`` now subclass ``httpx2.Client`` and "
 "``httpx2.AsyncClient``, and ``subprocess_sync_client`` / "
 "``subprocess_async_client`` return ``httpx2`` clients."
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:1077
+#: ../../../release-notes/changelog.rst:1698
 msgid ""
 "The logger is named ``httpx2``, which affects logging configuration and "
 "``caplog`` assertions that reference the ``httpx`` logger."
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:1079
+#: ../../../release-notes/changelog.rst:1700
 msgid ""
 "The clients inherit ``httpx2``'s ``sse()``, so ``httpx-sse`` is no longer "
 "needed. The inherited ``websocket()`` does not work against the test "
@@ -802,32 +1063,32 @@ msgid ""
 "instead."
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:1082
+#: ../../../release-notes/changelog.rst:1703
 msgid ""
 "The subprocess clients send ``User-Agent: python-httpx2/<version>``; "
 "``TestClient`` and ``AsyncTestClient`` keep sending ``testclient``."
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:1084
+#: ../../../release-notes/changelog.rst:1705
 msgid ""
 "The extra pulls ``anyio>=4.10`` and ``idna>=3.18``, neither of which can be "
 "satisfied alongside a lower pin, and verifies TLS against the operating "
 "system trust store via ``truststore`` rather than ``certifi``."
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:1088
+#: ../../../release-notes/changelog.rst:1709
 msgid ""
 "``httpx2.alias_httpx()``, which must run before anything imports ``httpx`` "
 "or ``httpcore``, makes ``import httpx`` resolve to ``httpx2`` process-wide "
 "for suites that cannot be renamed yet. Litestar never calls it."
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:1093
-#: ../../../release-notes/changelog.rst:1109
+#: ../../../release-notes/changelog.rst:1714
+#: ../../../release-notes/changelog.rst:1730
 msgid ":doc:`/usage/testing`"
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:1100
+#: ../../../release-notes/changelog.rst:1721
 msgid ""
 "``httpx``, used by the test clients, has been moved from the default "
 "dependencies to the ``litestar[testing]`` extra, which is included in "
@@ -835,13 +1096,13 @@ msgid ""
 "altogether, so 3.0 ships no dependency on ``httpx``."
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:1105
+#: ../../../release-notes/changelog.rst:1726
 msgid ""
 "Importing anything from ``litestar.testing`` without the extra installed now "
 "raises a ``MissingDependencyException`` naming the extra to install."
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:1116
+#: ../../../release-notes/changelog.rst:1737
 msgid ""
 "The ``litestar[cli]`` extra now requires ``rich-click>=1.9``. ``rich-click`` "
 "was previously capped at ``<1.9``, which silently disabled the CLI's ``star-"
@@ -849,7 +1110,7 @@ msgid ""
 "and assigning an unknown setting is ignored rather than raising."
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:1121
+#: ../../../release-notes/changelog.rst:1742
 msgid ""
 "The CLI configuration has been migrated off the options 1.9 deprecates "
 "(``use_markdown`` / ``use_rich_markup`` in favour of ``text_markup``, and "
@@ -857,7 +1118,7 @@ msgid ""
 "``options_table_column_types`` / ``options_table_help_sections``)."
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:1126
+#: ../../../release-notes/changelog.rst:1747
 msgid ""
 "The layout of the help output is preserved: option tables keep the long form "
 "in the first column, the ``*`` marker on required parameters, and the "
@@ -865,52 +1126,52 @@ msgid ""
 "``star-box`` theme now takes effect for the first time."
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:1131
+#: ../../../release-notes/changelog.rst:1752
 msgid ""
 "This only affects applications that additionally pin ``rich-click<1.9`` "
 "themselves."
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:1135
-#: ../../../release-notes/changelog.rst:1151
+#: ../../../release-notes/changelog.rst:1756
+#: ../../../release-notes/changelog.rst:1772
 msgid ":doc:`/usage/cli`"
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:1142
+#: ../../../release-notes/changelog.rst:1763
 msgid ""
 "``click``, ``rich`` and ``rich-click``, which power the CLI, have been moved "
 "from the default dependencies to the ``litestar[cli]`` extra. They remain "
 "included in ``litestar[standard]`` and ``litestar[full]``."
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:1146
+#: ../../../release-notes/changelog.rst:1767
 msgid ""
 "Installing ``litestar`` on its own therefore no longer provides the "
 "``litestar`` command. Invoking it without the extra now raises a "
 "``MissingDependencyException`` naming the extra to install."
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:1158
+#: ../../../release-notes/changelog.rst:1779
 msgid ""
 "Remove the deprecated ``litestar.contrib`` namespace. Integrations "
 "previously available from this namespace have moved to their replacement "
 "modules."
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:1166
+#: ../../../release-notes/changelog.rst:1787
 msgid ""
 "Remove declaring parameter and body metadata through default values and "
 "setting defaults inside markers."
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:1169
+#: ../../../release-notes/changelog.rst:1790
 msgid ""
 "The ``default`` keyword has been removed from ``Parameter`` and ``Body``, "
 "along with the underlying ``KwargDefinition.default`` field. Passing it now "
 "raises a ``TypeError``."
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:1172
+#: ../../../release-notes/changelog.rst:1793
 msgid ""
 "Using a ``QueryParameter`` / ``HeaderParameter`` / ``PathParameter`` / "
 "``CookieParameter`` or ``Body`` marker as a parameter *default value* (for "
@@ -918,29 +1179,29 @@ msgid ""
 "now raises an exception"
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:1177
-#: ../../../release-notes/changelog.rst:1204
+#: ../../../release-notes/changelog.rst:1798
+#: ../../../release-notes/changelog.rst:1825
 msgid "**Migration**"
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:1179
+#: ../../../release-notes/changelog.rst:1800
 msgid ""
 "If metadata is declared on the marker, move the marker into ``Annotated``:"
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:1181
+#: ../../../release-notes/changelog.rst:1802
 msgid ""
 "``data: Foo = Body(min_items=2)`` becomes ``data: Annotated[Foo, "
 "Body(min_items=2)]``"
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:1182
+#: ../../../release-notes/changelog.rst:1803
 msgid ""
 "``param: int = QueryParameter(gt=1)`` becomes ``param: Annotated[int, "
 "QueryParameter(gt=1)]``"
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:1184
+#: ../../../release-notes/changelog.rst:1805
 msgid ""
 "For the unconstrained case the dedicated markers can be used as a shorthand, "
 "e.g. ``JSONBody[Foo]``, ``MsgPackBody[Foo]``, ``MultipartBody[Foo]`` or "
@@ -948,47 +1209,47 @@ msgid ""
 "``FromHeader[int]``, ``FromCookie[int]`` or ``FromPath[int]`` for parameters."
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:1189
+#: ../../../release-notes/changelog.rst:1810
 msgid ""
 "Hoist defaults set inside ``Annotated`` into the parameter default: ``param: "
 "Annotated[int, QueryParameter(default=5)]`` becomes ``param: Annotated[int, "
 "QueryParameter(...)] = 5``."
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:1201
+#: ../../../release-notes/changelog.rst:1822
 msgid ""
 "Remove ``params.Dependency`` and ``params.DependencyKwarg`` that were "
 "deprecated in ``2.23.0``."
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:1206
+#: ../../../release-notes/changelog.rst:1827
 msgid "Replace ``foo: int = Dependency()`` with ``foo: NamedDependency[int]``"
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:1207
+#: ../../../release-notes/changelog.rst:1828
 msgid ""
 "Replace ``foo: Annotated[int, Dependency(default=1)]`` by hoisting the "
 "default into the parameter default: ``foo: NamedDependency[int] = 1``"
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:1209
+#: ../../../release-notes/changelog.rst:1830
 msgid ""
 "Replace ``foo: Annotated[int, Dependency(skip_validation=True)`` with ``foo: "
 "NamedDependency[SkipValidation[int]]``"
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:1233
+#: ../../../release-notes/changelog.rst:1854
 msgid "Drop support for Pydantic 1."
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:1235
+#: ../../../release-notes/changelog.rst:1856
 msgid ""
 "Pydantic 1 is no longer supported or tested against. No changes required for "
 "applications already using Pydantic 2. Applications using Pydantic 1 or a "
 "mix between 1 and 2 should upgrade to Pydantic 2."
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:1244
+#: ../../../release-notes/changelog.rst:1865
 msgid ""
 "Added optional ``ping_interval`` parameter to :class:`ServerSentEvent "
 "<litestar.response.ServerSentEvent>` that sends SSE comment keepalive pings "
@@ -996,45 +1257,45 @@ msgid ""
 "proxies or clients."
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:1254
+#: ../../../release-notes/changelog.rst:1875
 msgid ""
 "Remove Litestar's logging configuration, and related modules. In particular, "
 "the following have been removed:"
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:1257
+#: ../../../release-notes/changelog.rst:1878
 msgid "``Litestar.logging_config`` parameter"
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:1258
+#: ../../../release-notes/changelog.rst:1879
 msgid "``Litestar.logger`` attribute"
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:1259
+#: ../../../release-notes/changelog.rst:1880
 msgid "``Litestar.get_logger`` method"
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:1260
+#: ../../../release-notes/changelog.rst:1881
 msgid "``AppConfig.logging_config`` attribute"
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:1261
+#: ../../../release-notes/changelog.rst:1882
 msgid "``ASGIConnection.logger`` property"
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:1262
+#: ../../../release-notes/changelog.rst:1883
 msgid "``litestar.logging`` module"
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:1263
+#: ../../../release-notes/changelog.rst:1884
 msgid "``litestar.plugins.structlog`` module"
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:1264
+#: ../../../release-notes/changelog.rst:1885
 msgid "``litestar.middleware.lgging.LoggingMiddlewareConfig`` class"
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:1266
+#: ../../../release-notes/changelog.rst:1887
 msgid ""
 "Aside from debugging, there is only one place where Litestar logs, which "
 "is :class:`~litestar.middleware.logging.LoggingMiddleware`, which has been "
@@ -1044,18 +1305,18 @@ msgid ""
 "arguments directly."
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:1272
+#: ../../../release-notes/changelog.rst:1893
 msgid ""
 "Users that have previously relied on Litestar to configure logging, can "
 "simply use the standard logging configuration provided by their logging "
 "library of choice."
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:1277
+#: ../../../release-notes/changelog.rst:1898
 msgid ":doc:`/usage/logging`"
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:1285
+#: ../../../release-notes/changelog.rst:1906
 msgid ""
 "Remove the default exception handler for all unhandled exceptions. Unhandled "
 "exceptions will now be re-raised, for the server to handle. \"Unhandled "
@@ -1064,7 +1325,7 @@ msgid ""
 "from :exc:`LitestarException` or :exc:`HTTPException`."
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:1293
+#: ../../../release-notes/changelog.rst:1914
 msgid ""
 "Your application's runtime behaviour won't change in terms of *if* "
 "exceptions get handled. The main difference will be that, for an unhandled "
@@ -1072,7 +1333,7 @@ msgid ""
 "Error`` response, instead of Litestar"
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:1320
+#: ../../../release-notes/changelog.rst:1941
 msgid ""
 "Remove all SQLAlchemy functionality from Litestar. Both "
 "``litestar.contrib.sqlalchemy`` and ``litestar.plugins.sqlalchemy`` modules "
@@ -1080,7 +1341,7 @@ msgid ""
 "``advanced_alchemy.extensions.litestar``."
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:1324
+#: ../../../release-notes/changelog.rst:1945
 msgid ""
 "Migration: - ``from litestar.contrib.sqlalchemy import X`` → ``from "
 "advanced_alchemy.extensions.litestar import X`` - ``from "
@@ -1088,20 +1349,20 @@ msgid ""
 "advanced_alchemy.extensions.litestar import Y``"
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:1328
+#: ../../../release-notes/changelog.rst:1949
 msgid ""
 "This completes the separation of concerns, with advanced-alchemy being the "
 "sole provider of SQLAlchemy integration for Litestar."
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:1337
+#: ../../../release-notes/changelog.rst:1958
 msgid ""
 "Remove the deprecated ``litestar.contrib.prometheus`` module. Code still "
 "using imports from this module should switch to using "
 "``litestar.plugins.prometheus``."
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:1347
+#: ../../../release-notes/changelog.rst:1968
 msgid ""
 "Re-implement :class:`~litestar.testing.AsyncTestClient` to be async-native, "
 "i.e. use the currently running event loop to run the application, instead of "
@@ -1110,7 +1371,7 @@ msgid ""
 "introduced, providing an async testing utility for WebSockets."
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:1352
+#: ../../../release-notes/changelog.rst:1973
 msgid ""
 "To ensure consisten behaviour across ``TestClient`` and ``AsyncTestClient``, "
 "all testing utilities have been rewritten to be async first, with their "
@@ -1118,54 +1379,54 @@ msgid ""
 "they run internally within a dedicated thread + event loop."
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:1357
+#: ../../../release-notes/changelog.rst:1978
 msgid ""
 ":ref:`usage/testing:Test Clients` :ref:`usage/testing:Deciding which test "
 "client to use`"
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:1365
+#: ../../../release-notes/changelog.rst:1986
 msgid ""
 "Remove deprecated ``<plugin_type>_plugins`` properties "
 "from :class:`Litestar`."
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:1368
+#: ../../../release-notes/changelog.rst:1989
 msgid "Removed"
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:1370
+#: ../../../release-notes/changelog.rst:1991
 msgid "``Litestar.openapi_schema_plugins``"
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:1370
+#: ../../../release-notes/changelog.rst:1991
 msgid "``Litestar.plugins.openapi_schema``"
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:1371
+#: ../../../release-notes/changelog.rst:1992
 msgid "``Litestar.cli_plugins``"
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:1371
+#: ../../../release-notes/changelog.rst:1992
 msgid "``Litestar.plugins.cli``"
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:1372
+#: ../../../release-notes/changelog.rst:1993
 msgid "``Litestar.serialization_plugins``"
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:1372
+#: ../../../release-notes/changelog.rst:1993
 msgid "``Litestar.serialization.cli``"
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:1380
+#: ../../../release-notes/changelog.rst:2001
 msgid ""
 "Remove the deprecated properties ``allow_reserved`` and "
 "``allow_empty_value`` from :class:`~litestar.datastructures.ResponseHeader` "
 "and :class:`~litestar.openapi.spec.OpenAPIHeader`."
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:1388
+#: ../../../release-notes/changelog.rst:2009
 msgid ""
 "The ``traceback_line_limit`` parameter of "
 "``litestar.logging.config.LoggingConfig`` has been removed. This parameter "
@@ -1173,156 +1434,156 @@ msgid ""
 "applications without any change in behaviour."
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:1397
+#: ../../../release-notes/changelog.rst:2018
 msgid ""
 "Remove the deprecated ``litestar.middleware.cors`` module and "
 "``litestar.middleware.cors.CORSMiddleware``. To configure the CORS "
 "middleware, use :class:`~litestar.config.cors.CORSConfig`."
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:1405
+#: ../../../release-notes/changelog.rst:2026
 msgid ""
 "The deprecated ``encoded_headers`` parameter has been removed from the "
 "following clases:"
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:1407
+#: ../../../release-notes/changelog.rst:2028
 msgid ":class:`~litestar.response.base.ASGIResponse`"
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:1408
+#: ../../../release-notes/changelog.rst:2029
 msgid ":meth:`~litestar.response.Response.to_asgi_response`"
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:1409
+#: ../../../release-notes/changelog.rst:2030
 msgid ":class:`~litestar.response.file.ASGIFileResponse`"
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:1410
+#: ../../../release-notes/changelog.rst:2031
 msgid ":meth:`~litestar.response.File.to_asgi_response`"
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:1411
+#: ../../../release-notes/changelog.rst:2032
 msgid ":class:`~litestar.response.redirect.ASGIRedirectResponse`"
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:1412
+#: ../../../release-notes/changelog.rst:2033
 msgid ":meth:`~litestar.response.Redirect.to_asgi_response`"
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:1413
+#: ../../../release-notes/changelog.rst:2034
 msgid ":class:`~litestar.response.streaming.ASGIStreamingResponse`"
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:1414
+#: ../../../release-notes/changelog.rst:2035
 msgid ":meth:`~litestar.response.Stream.to_asgi_response`"
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:1415
+#: ../../../release-notes/changelog.rst:2036
 msgid ":meth:`~litestar.response.Template.to_asgi_response`"
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:1417
+#: ../../../release-notes/changelog.rst:2038
 msgid ""
 "Existing code still using ``encoded_headers`` should be migrated to using "
 "the ``headers`` parameter instead."
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:1425
+#: ../../../release-notes/changelog.rst:2046
 msgid ""
 "Remove the deprecated ``litestar.contrib.htmx`` module. Code still using "
 "imports from this module should switch to using ``litestar_htmx``."
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:1428
+#: ../../../release-notes/changelog.rst:2049
 msgid "Install it via ``litestar[htmx]`` extra."
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:1435
+#: ../../../release-notes/changelog.rst:2056
 msgid ""
 "Remove the deprecated ``litestar.types.internal_types.LitestarType`` type "
 "alias. In its stead, ``type[Litestar]`` can be used."
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:1443
+#: ../../../release-notes/changelog.rst:2064
 msgid ""
 "Remove the deprecated ``litestar.template.base.TemplateContext`` type. Its "
 "usages should be replaced with :class:`collections.abc.Mapping`."
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:1451
+#: ../../../release-notes/changelog.rst:2072
 msgid ""
 "Remove the deprecated ``ASGIResponse.encoded_headers`` property. "
 "Instead, :meth:`~litestar.response.base.ASGIResponse.encode_headers` should "
 "be used."
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:1459
+#: ../../../release-notes/changelog.rst:2080
 msgid ""
 "Remove the deprecated ``pydantic_get_unwrapped_annotation_and_type_hints`` "
 "function."
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:1467
+#: ../../../release-notes/changelog.rst:2088
 msgid ""
 "Remove the deprecated ``litestar.contrib.attrs`` module. Code still using "
 "imports from this module should switch to using ``litestar.plugins.attrs``."
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:1476
+#: ../../../release-notes/changelog.rst:2097
 msgid ""
 "Remove the deprecated ``litestar.contrib.jwt`` module. Code still using "
 "imports from this module should switch to using ``litestar.security.jwt``."
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:1485
+#: ../../../release-notes/changelog.rst:2106
 msgid ""
 "Remove the deprecated ``litestar.contrib.repository`` module. Code still "
 "using imports from this module should switch to using "
 "``litestar.repository``."
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:1494
+#: ../../../release-notes/changelog.rst:2115
 msgid ""
 "Remove the deprecated ``litestar.contrib.pydantic`` module. Code still using "
 "imports from this module should switch to using "
 "``litestar.plugins.pydantic``."
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:1503
+#: ../../../release-notes/changelog.rst:2124
 msgid ""
 "Remove the deprecated module ``litestar.contrib.minijnja``. This module was "
 "created with a typo in its name (`minijnja` instead of `minijinja`). Instead "
 "``litestar.contrib.minijinja`` should be used."
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:1511
+#: ../../../release-notes/changelog.rst:2132
 msgid ""
 "New ``round_trip: bool`` parameter to ``PydanticPlugin`` allows serializing "
 "types like ``pydanctic.Json`` correctly."
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:1521
+#: ../../../release-notes/changelog.rst:2142
 msgid ""
 "Remove the deprecated ``litestar.contrib.minijinja.minijinja_from_state`` "
 "function. Instead use a callable that receives the minijinja ``State`` "
 "object as first argument."
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:1530
+#: ../../../release-notes/changelog.rst:2151
 msgid ""
 "Use ``litestar[piccolo]`` extra installation target and ``litestar_piccolo`` "
 "plugin instead: https://github.com/litestar-org/litestar-piccolo"
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:1540
+#: ../../../release-notes/changelog.rst:2161
 msgid ""
 "Move the OpenTelemetry integration from ``litestar.contrib.opentelemetry`` "
 "to ``litestar.plugins.opentelemetry``. Code still using imports from the old "
 "module should switch to the new path."
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:1544
+#: ../../../release-notes/changelog.rst:2165
 msgid ""
 ":class:`~litestar.plugins.opentelemetry.OpenTelemetryConfig` has been "
 "brought in line with the upstream "
@@ -1335,7 +1596,7 @@ msgid ""
 "``http_capture_headers_sanitize_fields``."
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:1553
+#: ../../../release-notes/changelog.rst:2174
 msgid ""
 "Also fixes a ``KeyError: 'route_handler'`` raised on every request when "
 "``exclude_opt_key`` was set, and corrects the ``OpenTelemetryHookHandler`` "
@@ -1343,7 +1604,7 @@ msgid ""
 "upstream."
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:1570
+#: ../../../release-notes/changelog.rst:2191
 msgid ""
 "Middlewares inheriting "
 "from :class:`~litestar.middleware.base.ASGIMiddleware` will now have zero "
@@ -1351,7 +1612,7 @@ msgid ""
 "``exclude_opt_key`` options."
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:1574
+#: ../../../release-notes/changelog.rst:2195
 msgid ""
 "Previously, the base middleware was always being invoked for every request, "
 "evaluating the exclusion criteria, and then calling the user defined "
@@ -1361,11 +1622,7 @@ msgid ""
 "would then call the user's function."
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:1581
-msgid "This behaviour is still true for the legacy ``AbstractMiddleware``"
-msgstr ""
-
-#: ../../../release-notes/changelog.rst:1583
+#: ../../../release-notes/changelog.rst:2201
 msgid ""
 "With *zero cost exclusion*, the exclusion is being evaluated statically. At "
 "app creation time, when route handlers are registered and their middleware "
@@ -1373,7 +1630,7 @@ msgid ""
 "be included in the stack."
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:1589
+#: ../../../release-notes/changelog.rst:2207
 msgid ""
 "Even though this change is marked as breaking, no runtime behaviour "
 "difference is expected. Some test cases may break though if they relied on "
@@ -1381,11 +1638,11 @@ msgid ""
 "always being called"
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:1599
+#: ../../../release-notes/changelog.rst:2217
 msgid "Support unwrapping ``ReadOnly`` type in schemas like:"
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:1601
+#: ../../../release-notes/changelog.rst:2219
 msgid ""
 "from typing import ReadOnly, TypedDict\n"
 "\n"
@@ -1393,12 +1650,12 @@ msgid ""
 "    id: ReadOnly[int]"
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:1608
+#: ../../../release-notes/changelog.rst:2226
 msgid ""
 "``typing_extensions.ReadOnly`` should be used for python versions <3.13."
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:1615
+#: ../../../release-notes/changelog.rst:2233
 msgid ""
 "Add a new "
 "attribute :attr:`~litestar.middleware.ASGIMiddleware.should_bypass_for_scope`; "
@@ -1408,6 +1665,337 @@ msgstr ""
 
 #: ../../../release-notes/changelog.rst:13
 msgid ""
+"Fix a bug where ``route_handlers`` of :class:`~litestar.routes.HTTPRoute` "
+"contained a route handler serving several HTTP methods once per method, "
+"which also made ``litestar routes`` print such a handler several times."
+msgstr ""
+
+#: ../../../release-notes/changelog.rst:21
+msgid ""
+":class:`~litestar.channels.backends.redis.RedisChannelsStreamBackend` read a "
+"stream from its beginning the first time a channel was subscribed to, and "
+"again every time the channels plugin started reading events, for example "
+"after a restart of the application or of its subscriber worker, so "
+"subscribers received the events still stored in the stream as new events. A "
+"subscription now starts at the last event of the stream; earlier events are "
+"available through the history only. A channel subscribed to again after "
+"being unsubscribed from also no longer receives the events published in "
+"between."
+msgstr ""
+
+#: ../../../release-notes/changelog.rst:34
+msgid ""
+"Fix a bug where the schema of a constrained was set as ``type: array`` if "
+"the field type was not a number, string, or a date, e.g. ``limit: "
+"Annotated[Any, QueryParameter(gt=3)]`` was documented as ``{\"type\": "
+"\"array\", \"exclusiveMinimum\": 3}``."
+msgstr ""
+
+#: ../../../release-notes/changelog.rst:56
+msgid ""
+"Fix a bug where an application created with :meth:`Litestar.from_config "
+"<litestar.app.Litestar.from_config>` raised "
+"an :exc:`~litestar.exceptions.ImproperlyConfiguredException` if it had HTTP "
+"route handlers and ``request_max_body_size`` was not set on any "
+"layer. :attr:`AppConfig.request_max_body_size "
+"<litestar.config.app.AppConfig.request_max_body_size>` now defaults to 10MB, "
+"the same default as :class:`~litestar.app.Litestar`."
+msgstr ""
+
+#: ../../../release-notes/changelog.rst:68
+msgid ""
+"Fix a bug where a route handler annotated as returning "
+"a :obj:`~typing.Literal` of strings, such as ``-> Literal[\"enabled\", "
+"\"disabled\"]``, was inferred to have the ``application/json`` media type, "
+"while the returned string was sent as is, resulting in an invalid JSON "
+"response. Such a handler is now treated like one annotated with ``-> str`` "
+"and its media type is inferred as ``text/plain``, in the response and in the "
+"OpenAPI schema. An explicitly set ``media_type`` is not affected."
+msgstr ""
+
+#: ../../../release-notes/changelog.rst:82
+msgid ""
+"The ``key`` of a validation error message lost the location of the invalid "
+"value if its path started with an index or a dictionary key: an invalid item "
+"in a ``list[int]`` body was reported as ``data``, and in a ``list[int]`` "
+"query parameter as the name of the parameter. The index is now included, as "
+"``[2]`` and ``dataList[2]``. A single invalid value of a list parameter is "
+"therefore reported as ``dataList[0]``."
+msgstr ""
+
+#: ../../../release-notes/changelog.rst:89
+msgid ""
+"Indices in paths reported by Pydantic models are now formatted the same way, "
+"in brackets and without a leading dot: a ``key`` that was "
+"``other_child.val.1`` is now ``other_child.val[1]``."
+msgstr ""
+
+#: ../../../release-notes/changelog.rst:105
+msgid ""
+"With ``arbitrary_channels_allowed=True``, "
+"the :class:`~litestar.channels.plugin.ChannelsPlugin` kept an entry for "
+"every channel name ever subscribed to, and every unsubscribe iterated over "
+"all of them. A channel that was not passed to ``channels`` is now removed "
+"once its last subscriber unsubscribes."
+msgstr ""
+
+#: ../../../release-notes/changelog.rst:111
+msgid ""
+"If subscribing failed, because the backend raised, the history could not be "
+"fetched or one of several channels was unknown, the new subscriber stayed "
+"registered and the channel was never subscribed to on the backend again. The "
+"subscriber is now removed and the error is raised as before; subscribers of "
+"the same channel that were subscribing at the same time are not affected."
+msgstr ""
+
+#: ../../../release-notes/changelog.rst:117
+msgid ""
+"Unsubscribing from a channel that is not known no longer raises a "
+"``KeyError``."
+msgstr ""
+
+#: ../../../release-notes/changelog.rst:125
+msgid ""
+":meth:`Controller.get_route_handlers() "
+"<litestar.controller.Controller.get_route_handlers>` now returns the route "
+"handlers in the order they are defined on the class, handlers inherited from "
+"a base class first, instead of sorting them alphabetically by name. The "
+"paths of a controller are therefore listed in definition order in the "
+"OpenAPI schema, as they already are for route handlers registered on a "
+"router or the application. An overridden handler keeps the position of the "
+"handler it overrides. Generated schemas and the output of ``litestar "
+"routes`` change order accordingly; routing is not affected."
+msgstr ""
+
+#: ../../../release-notes/changelog.rst:154
+msgid ""
+"With ``rich-click`` installed, the ``--help`` output of the CLI commands cut "
+"off long option names such as ``--create-self-signed-cert`` on a terminal 80 "
+"columns wide. The separate column for the type of an option is removed to "
+"make room for the names; the type is still shown after the description of "
+"the option."
+msgstr ""
+
+#: ../../../release-notes/changelog.rst:164
+msgid ""
+"The cookie set "
+"by :class:`~litestar.middleware.session.server_side.ServerSideSessionBackend` "
+"after the session was cleared, for example with ``request.clear_session()``, "
+"still carried the configured ``Max-Age``. As ``Max-Age`` takes precedence "
+"over ``Expires``, browsers kept the ``null`` cookie and sent it with every "
+"request. The cookie is now set with ``Max-Age=0``, so it is removed."
+msgstr ""
+
+#: ../../../release-notes/changelog.rst:188
+msgid ""
+"Fix a bug where a synchronous dependency declared with "
+"``sync_to_thread=True`` always ran in the default executor of the event "
+"loop, ignoring the one set "
+"with :func:`~litestar.concurrency.set_asyncio_executor`, which route "
+"handlers and synchronous generator dependencies use."
+msgstr ""
+
+#: ../../../release-notes/changelog.rst:193
+msgid ""
+"Also fix a ``TypeError`` raised when a synchronous route handler run with "
+"``sync_to_thread=True`` had a parameter named ``fn``."
+msgstr ""
+
+#: ../../../release-notes/changelog.rst:216
+msgid ""
+"Fix a bug where ``litestar run`` ignored uvicorn's ``UVICORN_*`` environment "
+"variables, such as ``UVICORN_LOOP``, unless ``--reload`` or more than one "
+"worker was used. The application, host, port, reload and worker settings are "
+"always controlled by ``litestar run``, and its other options take precedence "
+"over the corresponding variable when given."
+msgstr ""
+
+#: ../../../release-notes/changelog.rst:227
+msgid ""
+"Fix a bug where the ``litestar`` CLI looked for the ``.env`` file to load "
+"starting from the directory Litestar is installed in, instead of the current "
+"working directory. A ``.env`` file in the project directory was only found "
+"if the virtual environment was located inside that directory."
+msgstr ""
+
+#: ../../../release-notes/changelog.rst:232
+msgid ""
+"The file is now taken from the directory given with ``--app-dir`` if it has "
+"one, and otherwise from the current working directory or one of its parents. "
+"A ``.env`` file that is only reachable from the directory Litestar is "
+"installed in is no longer loaded."
+msgstr ""
+
+#: ../../../release-notes/changelog.rst:251
+msgid ""
+"Fix a bug where ``litestar run --debug``, or ``litestar run`` with "
+"``LITESTAR_DEBUG`` set, failed with ``AttributeError: property 'debug' of "
+"'Litestar' object has no setter``."
+msgstr ""
+
+#: ../../../release-notes/changelog.rst:255
+msgid ""
+"``--debug`` and ``--pdb`` are now applied before the application is loaded, "
+"through the new ``LITESTAR_FORCE_DEBUG`` and ``LITESTAR_FORCE_PDB`` "
+"environment variables, instead of being set on the application afterwards. "
+"These variables take precedence over the ``debug`` and ``pdb_on_exception`` "
+"arguments of :class:`~litestar.app.Litestar`."
+msgstr ""
+
+#: ../../../release-notes/changelog.rst:265
+msgid ""
+"Fix a bug where :meth:`RedisStore.get "
+"<litestar.stores.redis.RedisStore.get>` and :meth:`ValkeyStore.get "
+"<litestar.stores.valkey.ValkeyStore.get>` converted "
+"a :class:`~datetime.timedelta` passed as ``renew_for`` with "
+"``timedelta.seconds``, which drops whole days. ``timedelta(days=1)`` became "
+"``0`` seconds and deleted the key instead of renewing it."
+msgstr ""
+
+#: ../../../release-notes/changelog.rst:290
+msgid ""
+"Fix a bug where setting a header that was present more than twice raised "
+"an :exc:`IndexError`, or removed an unrelated header and left a stale "
+"duplicate in place."
+msgstr ""
+
+#: ../../../release-notes/changelog.rst:298
+msgid ""
+"Annotate ``allow_origins``, ``allow_methods``, ``allow_headers`` and "
+"``expose_headers`` of :class:`~litestar.config.cors.CORSConfig` "
+"as :class:`~collections.abc.Sequence` instead of :class:`list`. Since "
+"``list`` is invariant, a ``list[Method]`` passed as ``allow_methods`` was "
+"rejected by type checkers."
+msgstr ""
+
+#: ../../../release-notes/changelog.rst:304
+msgid ""
+"A single string is now treated as one value, so ``allow_methods=\"*\"`` is "
+"equivalent to ``allow_methods=[\"*\"]``. Previously, a string was iterated "
+"character by character, and an ``allow_origins`` string containing a ``*`` "
+"allowed every origin."
+msgstr ""
+
+#: ../../../release-notes/changelog.rst:313
+msgid ""
+"Annotate the ``headers`` parameter "
+"of :class:`~litestar.response.streaming.ASGIStreamingResponse` as accepting "
+"an iterable of ``(name, value)`` tuples, as its base "
+"class :class:`~litestar.response.base.ASGIResponse` already does."
+msgstr ""
+
+#: ../../../release-notes/changelog.rst:323
+msgid ""
+"Fix a bug where a value set with ``expires_in=0`` or "
+"``expires_in=timedelta(0)`` on "
+"a :class:`~litestar.stores.memory.MemoryStore` "
+"or :class:`~litestar.stores.file.FileStore` never expired. Such a value now "
+"expires immediately."
+msgstr ""
+
+#: ../../../release-notes/changelog.rst:328
+msgid ""
+"This also applies to "
+"a :class:`~litestar.config.response_cache.ResponseCacheConfig` with "
+"``default_expiration=0``, which cached responses indefinitely with these "
+"stores. Use ``default_expiration=None`` for that."
+msgstr ""
+
+#: ../../../release-notes/changelog.rst:337
+msgid ""
+"Escape the configured session cookie ``key`` with ``re.escape()`` when "
+"compiling ``ClientSideSessionBackend.cookie_re`` so regex metacharacters in "
+"cookie names match literally instead of acting as wildcards or raising "
+"``re.error``."
+msgstr ""
+
+#: ../../../release-notes/changelog.rst:346
+msgid ""
+"Fix a bug where a request returned a ``500`` (``4500`` for WebSocket "
+"handlers) status code if a layer parameter was declared as "
+"``required=False``, no route handler or dependency declared that parameter, "
+"and the route handler declared and requested a dependency."
+msgstr ""
+
+#: ../../../release-notes/changelog.rst:355
+msgid ""
+"Fix a bug where ``UploadFile`` instances were not closed, if a guard "
+"read :meth:`~litestar.connection.Request.form`, and raised an exception "
+"afterwards."
+msgstr ""
+
+#: ../../../release-notes/changelog.rst:374
+msgid ""
+":class:`~litestar.channels.backends.redis.RedisChannelsStreamBackend` upper-"
+"cased channel names to build its stream keys, so channels whose names "
+"differed only by case shared one stream and one history. The stream key now "
+"contains the channel name as given. The key of a channel whose name is not "
+"all upper case changes: for such channels, instances running an earlier "
+"version do not exchange events with upgraded ones, and the history stored "
+"before the upgrade is not returned."
+msgstr ""
+
+#: ../../../release-notes/changelog.rst:381
+msgid ""
+":class:`~litestar.channels.backends.redis.RedisChannelsPubSubBackend` "
+"ignored ``key_prefix`` and always used the channel name as the Redis "
+"channel, so applications with different prefixes on the same Redis received "
+"each other's events. ``key_prefix`` now defaults to ``None``, which keeps "
+"using the channel name; if a prefix is given, the Redis channel is "
+"``<key_prefix>_<channel>``. Applications that already pass ``key_prefix`` to "
+"this backend therefore change Redis channel: they no longer exchange events "
+"with instances running an earlier version or with other clients using the "
+"channel name. Remove the argument to keep the previous behaviour."
+msgstr ""
+
+#: ../../../release-notes/changelog.rst:395
+msgid ""
+":class:`~litestar.channels.backends.psycopg.PsycoPgChannelsBackend` stopped "
+"and restarted its listener for every ``LISTEN`` and ``UNLISTEN``, one at a "
+"time, each waiting up to 0.1 seconds. With many clients subscribing to and "
+"unsubscribing from channels at the same time, a subscription could wait for "
+"seconds. The listener now applies all pending changes together between two "
+"polls, so a change waits for the current poll and the changes applied with "
+"it instead of one poll for each change requested before it."
+msgstr ""
+
+#: ../../../release-notes/changelog.rst:407
+msgid ""
+"With ``ws_send_mode=\"text\"`` (the default), an event that was not valid "
+"UTF-8 stopped the WebSocket handlers created "
+"by :class:`~litestar.channels.plugin.ChannelsPlugin` from sending any "
+"further event to the clients subscribed to its channel, while their "
+"connections stayed open. Such an event is now skipped and logged."
+msgstr ""
+
+#: ../../../release-notes/changelog.rst:442
+msgid ""
+"PostgreSQL truncates channel names to 63 bytes. "
+"With :class:`~litestar.channels.backends.psycopg.PsycoPgChannelsBackend`, an "
+"event published to a longer name was delivered to the subscribers of the "
+"truncated name, and not to its own; "
+"with :class:`~litestar.channels.backends.asyncpg.AsyncPgChannelsBackend`, "
+"the subscribers of a longer name never received anything. Both backends now "
+"raise a :exc:`~litestar.channels.plugin.ChannelsException` when subscribing "
+"or publishing to a channel name that is longer than 63 bytes or contains a "
+"NUL character, at which psycopg also cut the name. A channel passed to "
+"``channels`` with such a name raises on startup."
+msgstr ""
+
+#: ../../../release-notes/changelog.rst:457
+msgid ""
+"If streaming events from the backend raised, for example because the "
+"connection to Redis was lost, "
+"the :class:`~litestar.channels.plugin.ChannelsPlugin` stopped delivering "
+"events to its subscribers for good and raised the error again on shutdown. "
+"The error is now logged and the stream is started again after one second, so "
+"the Redis backends deliver events again once Redis is reachable. The delay "
+"can be set with the new ``backend_retry_delay`` argument of the plugin. The "
+"PostgreSQL backends do not reconnect their listener connection."
+msgstr ""
+
+#: ../../../release-notes/changelog.rst:469
+msgid ""
 "Fix a bug where a cached response was served before ``before_request`` "
 "hooks, parameter parsing and dependencies ran, so access checks done there "
 "were skipped on a cache hit. The cache is now checked just before the "
@@ -1416,7 +2004,7 @@ msgid ""
 "``before_request`` result or a dependency error, are no longer cached."
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:58
+#: ../../../release-notes/changelog.rst:514
 msgid ""
 "A handler or dependency parameter with a parameter marker, named like the "
 "key of a layer parameter given in a mapping, replaces it for that handler, "
@@ -1425,20 +2013,20 @@ msgid ""
 "Previously:"
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:63
+#: ../../../release-notes/changelog.rst:519
 msgid ""
 "Fix a bug that would cause overrides and merging of layer parameter to not "
 "always occur as expected. In particular:"
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:66
+#: ../../../release-notes/changelog.rst:522
 msgid ""
 "A marker that only set documentation field, (e.g. ``limit: Annotated[int, "
 "QueryParameter(description=\"...\")]``) was ignored in the OpenAPI schema, "
 "which instead only documented the layer parameter"
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:69
+#: ../../../release-notes/changelog.rst:525
 msgid ""
 "A marker of another type, and without arguments declared after a layer "
 "parameter received the value of the layer parameter (e.g. ``limit: "
@@ -1446,13 +2034,13 @@ msgid ""
 "QueryParameter(annotation=int)}`` would make ``limit`` a query parameter)"
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:74
+#: ../../../release-notes/changelog.rst:530
 msgid ""
 "A dependency parameter with the same name as a layer parameter raised an "
 "exception during OpenAPI schema generation"
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:82
+#: ../../../release-notes/changelog.rst:538
 msgid ""
 "The :class:`~litestar.stores.memory.MemoryStore` created by default for the "
 "response cache had no size limit. Since the cache key includes the query "
@@ -1460,7 +2048,7 @@ msgid ""
 "without bound."
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:87
+#: ../../../release-notes/changelog.rst:543
 msgid ""
 "This store is now limited to 100 MB of keys and values, and to 100,000 "
 "entries; once it is full, the oldest entries are deleted. A store registered "
@@ -1468,7 +2056,7 @@ msgid ""
 "supplied :class:`~litestar.stores.registry.StoreRegistry`, is not changed."
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:142
+#: ../../../release-notes/changelog.rst:652
 msgid ""
 "Fix a bug that would cause the constraints of a layer parameter, e.g. "
 "``parameters={\"limit\": QueryParameter(gt=0)}``, to be silently ignored if "
@@ -1477,14 +2065,14 @@ msgid ""
 "in a handler or dependency provider."
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:148
+#: ../../../release-notes/changelog.rst:658
 msgid ""
 "Since these cases are ambiguous (no type declared anywhere means there's no "
 "type to provide in the OpenAPI schema, and no type to validate against), "
 "they will now raise an :exc:`ImproperlyConfiguredException`."
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:175
+#: ../../../release-notes/changelog.rst:685
 msgid ""
 "Fix a bug that occurred when a request body was only declared in a "
 "dependency provider of a handler, with that handler setting a ``dto=``. The "
@@ -1493,31 +2081,42 @@ msgid ""
 "independent of the point the request body is declared."
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:198
+#: ../../../release-notes/changelog.rst:708
+msgid ""
+"Fix the page of :class:`~litestar.openapi.plugins.RedocRenderPlugin`, which "
+"stayed blank since Redoc 3 was released: the plugin loaded the ``latest`` "
+"Redoc bundle as a classic script and called ``Redoc.init``, while the Redoc "
+"3 bundle is an ES module. The page now imports ``init`` from the bundle as a "
+"module, and the default ``version`` is ``\"v3.1.0\"`` instead of "
+"``\"latest\"``. A ``version`` or ``js_url`` must now refer to a Redoc 3 "
+"bundle."
+msgstr ""
+
+#: ../../../release-notes/changelog.rst:726
 msgid ""
 "Fix a bug that would cause the constraints of a layer parameter, e.g. "
 "``parameters={\"limit\": QueryParameter(gt=0)}``, to not be applied for a "
 "corresponding handler or dependency parameter."
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:206
+#: ../../../release-notes/changelog.rst:734
 msgid ""
 "Fix a bug that would leak the type decoder of a request parameter to other "
 "handlers without that decoder."
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:214
+#: ../../../release-notes/changelog.rst:742
 msgid ""
 "Run all code of a synchronous generator dependency in threads. Previously, "
 "code up until the first ``yield`` would run on the main thread."
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:217
+#: ../../../release-notes/changelog.rst:745
 msgid ""
 "All of the generator's code runs in a shared :class:`contextvars.Context`."
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:245
+#: ../../../release-notes/changelog.rst:773
 msgid ""
 "Fix a bug that would overwrite a request parameter in a handler with "
 "dependency of the same name. Request parameters now follow the same rule as "
@@ -1525,25 +2124,25 @@ msgid ""
 "declared last, it will always win against a dependency of the same name."
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:250
+#: ../../../release-notes/changelog.rst:778
 msgid "The OpenAPI schema already documented this correctly."
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:256
+#: ../../../release-notes/changelog.rst:784
 msgid ""
 "Fix a bug that would cause a layer parameter declared with "
 "``include_in_schema=False`` to still be included in the OpenAPI schema, if "
 "it was also consumed by a handler of a dependency of that handler."
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:264
+#: ../../../release-notes/changelog.rst:792
 msgid ""
 "Fix a bug that would cause header parameters declared with different casings "
 "(e.g. ``X-Token`` and ``x-token``) to be documented as two distinct "
 "parameters, if one of them was declared in a dependency and one in a handler."
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:272
+#: ../../../release-notes/changelog.rst:800
 msgid ""
 "Fix a bug that occurred when a request body was only declared in a "
 "dependency provider of a handler, with that handler setting a ``dto=``. The "
@@ -1552,59 +2151,59 @@ msgid ""
 "the request body is declared."
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:282
+#: ../../../release-notes/changelog.rst:810
 msgid ""
 "Fix a bug that would document a handler / DI parameter declared with a "
 "default, *and* corresponding to a layer parameter *without a default*, as "
 "required and without a default."
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:286
+#: ../../../release-notes/changelog.rst:814
 msgid ""
 "The parameter is now correctly documented as not required, and with its "
 "default."
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:292
+#: ../../../release-notes/changelog.rst:820
 msgid ""
 "Raise an exception at startup if a handler or DI provider declares variadic "
 "parameters (``*args`` or ``**kwargs``)."
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:295
+#: ../../../release-notes/changelog.rst:823
 msgid ""
 "Previously, ``*args`` would fail every request with a ``500`` error, and "
 "``**kwargs`` would implicitly declare a query parameter named ``kwargs``."
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:303
+#: ../../../release-notes/changelog.rst:831
 msgid ""
 "Raise an exception if a generator dependency ``yield``\\ s more than once. "
 "Previously, no exception was raised, and the code after the second ``yield`` "
 "never ran."
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:312
+#: ../../../release-notes/changelog.rst:840
 msgid ""
 "A handler parameter without a marker "
 "raises :class:`~litestar.exceptions.ImproperlyConfiguredException` at "
 "startup. Ensure this is also the case if it is named like a layer parameter."
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:321
+#: ../../../release-notes/changelog.rst:849
 msgid ""
 "Raise a startup exception if a ``GET`` HTTP or a WebSocket handler, or any "
 "of their dependencies declare a request body."
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:324
+#: ../../../release-notes/changelog.rst:852
 msgid ""
 "Previously, declaring a body for such handlers in a dependency would work, "
 "and the body would be passed as ``b\"\"``, ignoring a possible default. "
 "Requests to a WebSocket handler with such a declaration would fail."
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:332
+#: ../../../release-notes/changelog.rst:860
 msgid ""
 "Fix a bug where a channel subscription could hang forever, keeping the "
 "subscriber registered: after an error while sending an event (for example to "
@@ -1616,7 +2215,7 @@ msgid ""
 "disconnects."
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:344
+#: ../../../release-notes/changelog.rst:872
 msgid ""
 "Fix a bug that stopped :class:`~litestar.channels.plugin.ChannelsPlugin` "
 "from publishing any further messages after the backend raised an error for "
@@ -1625,14 +2224,14 @@ msgid ""
 "application hung. The error is now logged and publishing continues."
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:354
+#: ../../../release-notes/changelog.rst:882
 msgid ""
 "Fix a bug that kept up to 1024 url-encoded request bodies and their parsed "
 "values in memory, so distinct large form submissions could grow memory until "
 "the process ran out. Url-encoded bodies are no longer cached."
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:363
+#: ../../../release-notes/changelog.rst:891
 msgid ""
 "Fix a bug that decoded multipart form fields with any Python codec named in "
 "the part's ``charset``. Codecs such as ``punycode`` decode in quadratic time "
@@ -1641,7 +2240,7 @@ msgid ""
 "500."
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:368
+#: ../../../release-notes/changelog.rst:896
 msgid ""
 "Only charsets listed in the new ``multipart_form_allowed_charsets`` "
 "parameter of :class:`~litestar.app.Litestar` are accepted now; other "
@@ -1652,14 +2251,21 @@ msgid ""
 "explicitly."
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:379
+#: ../../../release-notes/changelog.rst:907
+msgid ""
+"Fix a bug that removed the ``root_path`` from anywhere in the request path "
+"when routing, instead of only from its start. With a ``root_path`` of ``/"
+"api``, a request to ``/public/api/admin`` was routed to ``/admin``."
+msgstr ""
+
+#: ../../../release-notes/changelog.rst:915
 msgid ""
 "Fix a bug that gave the ``OPTIONS`` handler Litestar adds to a route the "
 "app's ``path`` twice in its ``paths``, e.g. ``/api/api/members`` on an app "
 "with ``path=\"/api\"``. The handler was served under the correct path."
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:387
+#: ../../../release-notes/changelog.rst:923
 msgid ""
 "Fix a bug that, on a route with middleware, an exception that no exception "
 "handler creates a response for, ``after_exception`` hooks and "
@@ -1667,11 +2273,11 @@ msgid ""
 "handling layer of the middleware and once by the application's)."
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:392
+#: ../../../release-notes/changelog.rst:928
 msgid "They are called exactly once per exception instance now."
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:428
+#: ../../../release-notes/changelog.rst:964
 msgid ""
 "Fix a bug, causing a Pydantic model used as a dependency to fail at startup "
 "with ``Missing declaration for parameter`` for each of its fields without a "
@@ -1679,14 +2285,14 @@ msgid ""
 "signature, not in the type hints used by the rest of the machinery."
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:437
+#: ../../../release-notes/changelog.rst:973
 msgid ""
 "Fix a bug that would implicitly give a field of an ``msgspec.Struct`` used "
 "as a dependency a default of ``msgspec.NODEFAULT`` and mark it as optional. "
 "Struct fields without a default are now correctly marked as required."
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:446
+#: ../../../release-notes/changelog.rst:982
 msgid ""
 "Only the first ``cookie`` header was parsed "
 "into :attr:`~litestar.connection.ASGIConnection.cookies`. Over HTTP/2 and "
@@ -1696,7 +2302,7 @@ msgid ""
 "and :rfc:`9114` prescribe."
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:452
+#: ../../../release-notes/changelog.rst:988
 msgid ""
 "A cookie name sent more than once now keeps its first value, where it kept "
 "its last one before, following the :rfc:`6265` ordering that serialises the "
@@ -1708,7 +2314,7 @@ msgid ""
 "the last."
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:464
+#: ../../../release-notes/changelog.rst:1000
 msgid ""
 "A session too large for one cookie is stored across several, named "
 "``session-0``, ``session-1`` and so on. Over HTTP/2 and HTTP/3 only the "
@@ -1719,7 +2325,7 @@ msgid ""
 "read."
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:476
+#: ../../../release-notes/changelog.rst:1012
 msgid ""
 "The test client merged headers of the same name into one comma-joined "
 "header, which is invalid for ``cookie``, and left a request carrying a "
@@ -1729,7 +2335,7 @@ msgid ""
 "but the last of them."
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:482
+#: ../../../release-notes/changelog.rst:1018
 msgid ""
 "A test passing a header of the same name twice is affected: the application "
 "now receives the two values it was given, rather than one comma-joined "
@@ -1737,7 +2343,7 @@ msgid ""
 "where they were decoded and re-encoded as UTF-8 before."
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:492
+#: ../../../release-notes/changelog.rst:1028
 msgid ""
 "Fix a bug that would cause a request parameter typed ``Optional`` or "
 "``Any``, *and* declared without a default *and* annotated as "
@@ -1745,7 +2351,7 @@ msgid ""
 "missing from the request."
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:496
+#: ../../../release-notes/changelog.rst:1032
 msgid ""
 "A parameter annotated ``required=False`` that is consumed by any handler or "
 "dependency, and does not have a default, now "
@@ -1753,41 +2359,41 @@ msgid ""
 "startup."
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:500
+#: ../../../release-notes/changelog.rst:1036
 msgid ""
 "This includes a marker for a parameter also declared as a layer parameter "
 "with ``required=False``. Layer parameters that are *not* consumed are not "
 "affected by this."
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:508
+#: ../../../release-notes/changelog.rst:1044
 msgid ""
 "Fix a bug that would raise :exc:`ModuleNotFoundError` when attrs or Pydantic "
 "were not installed."
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:516
+#: ../../../release-notes/changelog.rst:1052
 msgid ""
 "Fix a bug where ``ServerSideSessionBackend`` would store an empty session "
 "under a new session ID and set a session cookie for every request, even when "
 "that request did not have a session cookie attached."
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:520
+#: ../../../release-notes/changelog.rst:1056
 msgid ""
 "The fixed backend will now only store a session if the client has a session "
 "cookie set. Empty sessions for a request with a session cookie will now also "
 "be deleted reliably."
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:528
+#: ../../../release-notes/changelog.rst:1064
 msgid ""
 "Fix a bug that would resolve symlinks only for the directory path, not the "
 "file path, when ``allow_symlinks_outside_directory=False``. The whole path "
 "is now always resolved."
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:538
+#: ../../../release-notes/changelog.rst:1074
 msgid ""
 "A mount matched any path merely *starting with* its path string, so a mount "
 "on ``/admin`` served ``/administrator``, handing the mounted app ``istrator/"
@@ -1796,7 +2402,7 @@ msgid ""
 "more specific mount claims."
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:544
+#: ../../../release-notes/changelog.rst:1080
 msgid ""
 "Of several mounts matching a path, the longest one now receives the request, "
 "so a mount nested under another, e.g. ``/admin/inner`` under ``/admin``, is "
@@ -1805,7 +2411,7 @@ msgid ""
 "Internal Server Error`` or failed application startup."
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:550
+#: ../../../release-notes/changelog.rst:1086
 msgid ""
 "An application relying on a mount absorbing sibling paths that merely share "
 "its prefix now receives ``404 - Not Found`` for them. Mount the application "
@@ -1813,7 +2419,7 @@ msgid ""
 "the mount, e.g. ``@asgi([\"/admin\", \"/administrator\"], is_mount=True)``."
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:589
+#: ../../../release-notes/changelog.rst:1134
 msgid ""
 "A ``websocket_stream`` handler whose function takes no ``socket`` parameter "
 "adds one to its ``parsed_fn_signature``, but only to its ``parameters``, so "
@@ -1821,14 +2427,14 @@ msgid ""
 "It now declares ``socket`` in both."
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:598
+#: ../../../release-notes/changelog.rst:1143
 msgid ""
 "A ``data`` parameter annotated with metadata, e.g. ``data: Annotated[int, "
 "annotated_types.Gt(0)]``, was interpreted as a request body without a body "
 "marker, which got around the check of ``data`` being missing a marker"
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:689
+#: ../../../release-notes/changelog.rst:1234
 msgid ""
 "A parameter whose name matched a path segment was read from the path even "
 "when it was marked with ``FromQuery``, ``FromHeader``, ``FromCookie`` or the "
@@ -1837,7 +2443,7 @@ msgid ""
 "marked with."
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:694
+#: ../../../release-notes/changelog.rst:1239
 msgid ""
 "A parameter named like a path segment that declares no location, the "
 "deprecated inferred path parameter style, now raises "
@@ -1845,7 +2451,7 @@ msgid ""
 "it with ``FromPath``."
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:834
+#: ../../../release-notes/changelog.rst:1455
 msgid ""
 "Annotating a handler with a union whose members are all enums (e.g. ``Color "
 "| Size``) crashed schema generation with ``TypeError: issubclass() arg 1 "
@@ -1854,7 +2460,7 @@ msgid ""
 "enum."
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:1044
+#: ../../../release-notes/changelog.rst:1665
 msgid ""
 "``ResponseCacheMiddleware`` is applied per route, so a handler that never "
 "set ``cache`` still had its responses written to the store when it shared a "
@@ -1864,11 +2470,11 @@ msgid ""
 "are only served from the cache for handlers that enable it."
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:1051
+#: ../../../release-notes/changelog.rst:1672
 msgid "The middleware now passes such requests through untouched."
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:1055
+#: ../../../release-notes/changelog.rst:1676
 msgid ""
 "Serialize subscription changes and consume notifications in a background "
 "task so dynamic ``LISTEN`` and ``UNLISTEN`` operations no longer contend "
@@ -1876,7 +2482,7 @@ msgid ""
 "and documentation builds."
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:1217
+#: ../../../release-notes/changelog.rst:1838
 msgid ""
 "Fields typed as ``T | None`` (nullable) without a default value are now "
 "correctly included in the OpenAPI schema's ``required`` array. Previously, "
@@ -1885,7 +2491,7 @@ msgid ""
 "OpenAPI 3.1.0 specification."
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:1222
+#: ../../../release-notes/changelog.rst:1843
 msgid ""
 "This affected all model types: dataclasses, msgspec Structs, attrs classes, "
 "and Pydantic models. For example, a field ``name: int | None`` with no "
@@ -1893,20 +2499,20 @@ msgid ""
 "included."
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:1226
+#: ../../../release-notes/changelog.rst:1847
 msgid ""
 "Runtime request validation behavior is unchanged — nullable parameters "
 "without defaults were already enforced as required at the validation layer."
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:1302
+#: ../../../release-notes/changelog.rst:1923
 msgid ""
 "Fix the ``raise_server_exceptions``. This flag has been non-functional (i.e. "
 "did not change the behaviour at all) since version 1. This is now fixed, and "
 "unhandled exceptions will be re-raised by the test client"
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:1310
+#: ../../../release-notes/changelog.rst:1931
 msgid ""
 "Fix a bug that could lead to unhandled exceptions raised within websocket "
 "handlers, and not derived from :exc:`LitestarException` "
@@ -1914,21 +2520,44 @@ msgid ""
 "closing of the WebSocket connection without any indication of an exception"
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:1563
+#: ../../../release-notes/changelog.rst:2184
 msgid ""
 "Now, in the OpenAPI schema, ``pydantic`` fields with ``default_factory`` are "
 "displayed as non-null and not required. Previously, this fields was nullable "
 "and not required."
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:1623
+#: ../../../release-notes/changelog.rst:2241
 msgid ""
 "Fix a bug in :class:`MsgspecDTO` where a KeyError was raised if "
 "a :class:`msgspec.Struct` contained a :class:`~typing.ClassVar`. ClassVars "
 "are now correctly skipped when generating field definitions."
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:106
+#: ../../../release-notes/changelog.rst:201
+msgid ""
+"The ``repr`` of :class:`~litestar.params.KwargDefinition` and its "
+"subclasses, such as :class:`~litestar.params.QueryParameter`, and of the "
+"classes in :mod:`litestar.openapi.spec` no longer includes the fields that "
+"are set to their default value: ``repr(QueryParameter(ge=3))`` is now "
+"``QueryParameter(ge=3)`` instead of a listing of all of its fields. Fields "
+"declared with a ``default_factory`` are always included."
+msgstr ""
+
+#: ../../../release-notes/changelog.rst:208
+msgid ""
+"This also fixes creating an :class:`~litestar.openapi.spec.open_api.OpenAPI` "
+"without ``servers``, which raised a :exc:`TypeError`."
+msgstr ""
+
+#: ../../../release-notes/changelog.rst:243
+msgid ""
+"Remove ``exclude_unhandled_paths`` "
+"from :class:`~litestar.plugins.prometheus.PrometheusConfig`. The option had "
+"no effect: requests that do not match a route are never recorded."
+msgstr ""
+
+#: ../../../release-notes/changelog.rst:562
 msgid ""
 "A route handler keeps the backends of its DTOs, instead of the DTO class "
 "keeping them for every handler. This changes two methods that custom DTOs "
@@ -1939,17 +2568,33 @@ msgid ""
 "the ``route_handler`` instead of a ``handler_id``."
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:118
+#: ../../../release-notes/changelog.rst:574
 msgid ""
 "DTOs always transfer data through the codegen backend, the default since "
 "``2.8.0``. The ``DTOConfig.experimental_codegen_backend`` option and the "
 "private ``DTOCodegenBackend`` class are removed."
 msgstr ""
 
-#: ../../../release-notes/changelog.rst:165
+#: ../../../release-notes/changelog.rst:675
 msgid ""
 "Refactor :meth:`~litestar.dto.base_dto.AbstractDTO.create_for_field_definition` "
 "and :meth:`~litestar.dto.base_dto.AbstractDTO.create_openapi_schema` to "
 "identify request vs. response body by the markers on the parameter itself, "
 "instead of its name (``data``)."
+msgstr ""
+
+#: ../../../release-notes/changelog.rst:718
+msgid ""
+":class:`~litestar.openapi.plugins.SwaggerRenderPlugin` now loads Swagger UI "
+"5.35.0 instead of 5.18.2, "
+"and :class:`~litestar.openapi.plugins.StoplightRenderPlugin` loads Stoplight "
+"Elements 9.0.29 instead of 7.7.18."
+msgstr ""
+
+#: ../../../release-notes/changelog.rst:1447
+msgid ""
+"The CORS middleware builds the values of the ``Access-Control-Allow-"
+"Headers`` and ``Access-Control-Allow-Methods`` response headers once, when "
+"it is created, instead of sorting and joining the configured lists for every "
+"response."
 msgstr ""

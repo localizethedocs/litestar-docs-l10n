@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Litestar main\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 21:40+0000\n"
+"POT-Creation-Date: 2026-12-15 05:17+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -521,11 +521,6 @@ msgid "Optional config."
 msgstr ""
 
 #: ../../../../litestar/config/app.py:docstring of
-#: litestar.config.app.ExperimentalFeatures.DTO_CODEGEN:1
-msgid "Enable DTO codegen."
-msgstr ""
-
-#: ../../../../litestar/config/app.py:docstring of
 #: litestar.config.app.ExperimentalFeatures.FUTURE:1
 msgid "Enable future features that may be considered breaking or changing."
 msgstr ""
@@ -682,7 +677,7 @@ msgstr ""
 
 #: ../../../../litestar/config/cors.py:docstring of
 #: litestar.config.cors.CORSConfig.allow_origins:1
-msgid "List of origins that are allowed."
+msgid "Origins that are allowed. A single string is treated as one origin."
 msgstr ""
 
 #: ../../../../litestar/config/cors.py:docstring of
@@ -694,7 +689,7 @@ msgstr ""
 
 #: ../../../../litestar/config/cors.py:docstring of
 #: litestar.config.cors.CORSConfig.allow_methods:1
-msgid "List of allowed HTTP methods."
+msgid "Allowed HTTP methods, or ``\"*\"`` to allow all of them."
 msgstr ""
 
 #: ../../../../litestar/config/cors.py:docstring of
@@ -704,7 +699,7 @@ msgstr ""
 
 #: ../../../../litestar/config/cors.py:docstring of
 #: litestar.config.cors.CORSConfig.allow_headers:1
-msgid "List of allowed headers."
+msgid "Allowed headers. A single string is treated as one header."
 msgstr ""
 
 #: ../../../../litestar/config/cors.py:docstring of
@@ -727,8 +722,8 @@ msgstr ""
 #: ../../../../litestar/config/cors.py:docstring of
 #: litestar.config.cors.CORSConfig.expose_headers:1
 msgid ""
-"List of headers that are exposed via the 'Access-Control-Expose-Headers' "
-"header."
+"Headers that are exposed via the 'Access-Control-Expose-Headers' header. A "
+"single string is treated as one header."
 msgstr ""
 
 #: ../../../../litestar/config/cors.py:docstring of
