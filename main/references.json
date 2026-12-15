@@ -37,9 +37,9 @@
     "branch" : "main",
     "commit" : 
     {
-      "date" : "2026-11-30 17:09:54 +0100",
-      "hash" : "eedfc6ba223668cec941403891f6fa90fdd7a0d6",
-      "title" : "fix: run pre-handler checks before serving a cached response (#5217)"
+      "date" : "2026-12-14 22:34:00 +0100",
+      "hash" : "015b0aee974a56903c91e0edb4d6a5c37d032095",
+      "title" : "fix(routing): list a multi-method handler once in HTTPRoute.route_handlers (#5369)"
     }
   },
   "type" : "branch",

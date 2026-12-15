@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Litestar main\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-19 17:13+0000\n"
+"POT-Creation-Date: 2026-12-15 05:17+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -65,6 +65,17 @@ msgid ""
 "Defaults to the current working directory."
 msgstr ""
 
+#: ../../../../litestar:1
+msgid ""
+"Load environment variables from this file instead of the default '.env' "
+"file. Can be given multiple times, later files take precedence. Variables "
+"already set in the environment are not overridden. Requires 'python-dotenv'."
+msgstr ""
+
+#: ../../../../litestar:1
+msgid "Do not load environment variables from the default '.env' file."
+msgstr ""
+
 #: ../../../../litestar info:1
 msgid "Show information about the detected Litestar app."
 msgstr ""
@@ -87,6 +98,26 @@ msgstr ""
 
 #: ../../../../litestar routes:1
 msgid "routes to exclude via regex"
+msgstr ""
+
+#: ../../../../litestar routes:1
+msgid "Output format"
+msgstr ""
+
+#: ../../../../litestar routes:0 run:0 schema openapi:0 typescript:0
+msgid "default"
+msgstr ""
+
+#: ../../../../litestar routes:1
+msgid "``'tree'``"
+msgstr ""
+
+#: ../../../../litestar routes:0
+msgid "options"
+msgstr ""
+
+#: ../../../../litestar routes:1
+msgid "tree | json"
 msgstr ""
 
 #: ../../../../litestar run:1
@@ -122,10 +153,6 @@ msgstr ""
 
 #: ../../../../litestar run:1
 msgid "Serve under this port"
-msgstr ""
-
-#: ../../../../litestar run:0 schema openapi:0 typescript:0
-msgid "default"
 msgstr ""
 
 #: ../../../../litestar run:1

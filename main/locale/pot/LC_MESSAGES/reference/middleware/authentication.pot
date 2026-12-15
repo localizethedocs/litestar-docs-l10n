@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Litestar main\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-19 17:13+0000\n"
+"POT-Creation-Date: 2026-12-15 05:17+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -25,8 +25,8 @@ msgstr ""
 #: litestar.middleware.authentication.AbstractAuthenticationMiddleware:1
 msgid ""
 "Abstract AuthenticationMiddleware that allows users to create their own "
-"AuthenticationMiddleware by extending it and overriding :meth:"
-"`AbstractAuthenticationMiddleware.authenticate_request`."
+"AuthenticationMiddleware by extending it and "
+"overriding :meth:`AbstractAuthenticationMiddleware.authenticate_request`."
 msgstr ""
 
 #: ../../../../litestar/middleware/authentication.py:docstring of
@@ -34,57 +34,73 @@ msgstr ""
 msgid "Initialize ``AbstractAuthenticationMiddleware``."
 msgstr ""
 
+#: ../../../../litestar/middleware/authentication.py:docstring of
+#: litestar.middleware.authentication.AbstractAuthenticationMiddleware.__init__:3
+msgid ""
+"Arguments that are not given fall back to the corresponding class attribute."
+msgstr ""
+
 #: ../../../reference/middleware/authentication.rst:0
 msgid "Parameters"
 msgstr ""
 
 #: ../../../../litestar/middleware/authentication.py:docstring of
-#: litestar.middleware.authentication.AbstractAuthenticationMiddleware.__init__:3
-msgid ""
-"An ASGIApp, this value is the next ASGI handler to call in the middleware "
-"stack."
-msgstr ""
-
-#: ../../../../litestar/middleware/authentication.py:docstring of
-#: litestar.middleware.authentication.AbstractAuthenticationMiddleware.__init__:4
-msgid "A pattern or list of patterns to skip in the authentication middleware."
-msgstr ""
-
-#: ../../../../litestar/middleware/authentication.py:docstring of
 #: litestar.middleware.authentication.AbstractAuthenticationMiddleware.__init__:5
+msgid ""
+"A pattern or list of patterns to skip in the authentication middleware, "
+"matched against the request path."
+msgstr ""
+
+#: ../../../../litestar/middleware/authentication.py:docstring of
+#: litestar.middleware.authentication.AbstractAuthenticationMiddleware.__init__:7
+msgid ""
+"A pattern or list of patterns to skip in the authentication middleware, "
+"matched against the handler path at startup. "
+"See :attr:`~litestar.middleware.ASGIMiddleware.exclude_path_pattern`."
+msgstr ""
+
+#: ../../../../litestar/middleware/authentication.py:docstring of
+#: litestar.middleware.authentication.AbstractAuthenticationMiddleware.__init__:10
+#: litestar.middleware.authentication.AbstractAuthenticationMiddleware.exclude_opt_key:1
 msgid ""
 "An identifier to use on routes to disable authentication for a particular "
 "route."
 msgstr ""
 
 #: ../../../../litestar/middleware/authentication.py:docstring of
-#: litestar.middleware.authentication.AbstractAuthenticationMiddleware.__init__:6
+#: litestar.middleware.authentication.AbstractAuthenticationMiddleware.__init__:11
+#: litestar.middleware.authentication.AbstractAuthenticationMiddleware.exclude_http_methods:1
 msgid "A sequence of http methods that do not require authentication."
 msgstr ""
 
 #: ../../../../litestar/middleware/authentication.py:docstring of
-#: litestar.middleware.authentication.AbstractAuthenticationMiddleware.__init__:7
+#: litestar.middleware.authentication.AbstractAuthenticationMiddleware.__init__:12
 msgid "ASGI scopes processed by the authentication middleware."
 msgstr ""
 
 #: ../../../../litestar/middleware/authentication.py:docstring of
-#: litestar.middleware.authentication.AbstractAuthenticationMiddleware.__call__:1
-msgid "ASGI callable."
+#: litestar.middleware.authentication.AbstractAuthenticationMiddleware.handle:1
+msgid "Handle ASGI call."
 msgstr ""
 
 #: ../../../../litestar/middleware/authentication.py:docstring of
-#: litestar.middleware.authentication.AbstractAuthenticationMiddleware.__call__:3
+#: litestar.middleware.authentication.AbstractAuthenticationMiddleware.handle:3
 msgid "The ASGI connection scope."
 msgstr ""
 
 #: ../../../../litestar/middleware/authentication.py:docstring of
-#: litestar.middleware.authentication.AbstractAuthenticationMiddleware.__call__:4
+#: litestar.middleware.authentication.AbstractAuthenticationMiddleware.handle:4
 msgid "The ASGI receive function."
 msgstr ""
 
 #: ../../../../litestar/middleware/authentication.py:docstring of
-#: litestar.middleware.authentication.AbstractAuthenticationMiddleware.__call__:5
+#: litestar.middleware.authentication.AbstractAuthenticationMiddleware.handle:5
 msgid "The ASGI send function."
+msgstr ""
+
+#: ../../../../litestar/middleware/authentication.py:docstring of
+#: litestar.middleware.authentication.AbstractAuthenticationMiddleware.handle:6
+msgid "The next ASGI application in the middleware stack to call."
 msgstr ""
 
 #: ../../../reference/middleware/authentication.rst:0
@@ -92,7 +108,7 @@ msgid "Returns"
 msgstr ""
 
 #: ../../../../litestar/middleware/authentication.py:docstring of
-#: litestar.middleware.authentication.AbstractAuthenticationMiddleware.__call__:7
+#: litestar.middleware.authentication.AbstractAuthenticationMiddleware.handle:8
 msgid "None"
 msgstr ""
 
@@ -130,8 +146,8 @@ msgstr ""
 #: ../../../../litestar/middleware/authentication.py:docstring of
 #: litestar.middleware.authentication.AbstractAuthenticationMiddleware.authenticate_request:11
 msgid ""
-"An instance of :class:`AuthenticationResult <litestar.middleware."
-"authentication.AuthenticationResult>`."
+"An instance of :class:`AuthenticationResult "
+"<litestar.middleware.authentication.AuthenticationResult>`."
 msgstr ""
 
 #: ../../../../litestar/middleware/authentication.py:docstring of

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Litestar main\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 21:40+0000\n"
+"POT-Creation-Date: 2026-12-15 05:17+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -50,7 +50,21 @@ msgstr ""
 
 #: ../../../../litestar/security/base.py:docstring of
 #: litestar.security.AbstractSecurityConfig.exclude:1
-msgid "A pattern or list of patterns to skip in the authentication middleware."
+msgid ""
+"A pattern or list of patterns to skip in the authentication middleware, "
+"matched against the request path."
+msgstr ""
+
+#: ../../../../litestar/security/base.py:docstring of
+#: litestar.security.AbstractSecurityConfig.exclude_path_pattern:1
+msgid ""
+"A pattern or list of patterns to skip in the authentication middleware, "
+"matched against the handler path at startup."
+msgstr ""
+
+#: ../../../../litestar/security/base.py:docstring of
+#: litestar.security.AbstractSecurityConfig.exclude_path_pattern:4
+msgid "See :attr:`~litestar.middleware.ASGIMiddleware.exclude_path_pattern`."
 msgstr ""
 
 #: ../../../../litestar/security/base.py:docstring of
@@ -231,13 +245,10 @@ msgstr ""
 #: litestar.security.AbstractSecurityConfig.middleware:1
 msgid ""
 "Create an instance of the config's ``authentication_middleware_class`` "
-"attribute and any required kwargs, wrapping it in Litestar's "
-"``DefineMiddleware``."
+"attribute with any required kwargs."
 msgstr ""
 
 #: ../../../../litestar/security/base.py:docstring of
-#: litestar.security.AbstractSecurityConfig.middleware:4
-msgid ""
-"An instance of :class:`DefineMiddleware "
-"<litestar.middleware.base.DefineMiddleware>`."
+#: litestar.security.AbstractSecurityConfig.middleware:3
+msgid "An instance of the config's ``authentication_middleware_class``."
 msgstr ""
