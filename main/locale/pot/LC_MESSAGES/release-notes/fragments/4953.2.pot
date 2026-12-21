@@ -1,0 +1,31 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Litestar Organization
+# This file is distributed under the same license as the Litestar package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Litestar main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-21 18:41+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../release-notes/fragments/4953.2.rst:5
+msgid ""
+"``ResponseCacheMiddleware`` is applied per route, so a handler that never "
+"set ``cache`` still had its responses written to the store when it shared a "
+"path with a handler that did -- for example a ``POST`` handler on a path "
+"whose ``GET`` handler sets ``cache=True``. Those entries were written on "
+"every request, without an expiry, and were never read back, since responses "
+"are only served from the cache for handlers that enable it."
+msgstr ""
+
+#: ../../../release-notes/fragments/4953.2.rst:12
+msgid "The middleware now passes such requests through untouched."
+msgstr ""

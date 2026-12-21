@@ -1,0 +1,131 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Litestar Organization
+# This file is distributed under the same license as the Litestar package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Litestar main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-21 18:41+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../release-notes/fragments/5154.rst:6
+msgid ""
+"Declaring the \"reserved kwargs\" ``body``, ``cookies``, ``data``, "
+"``headers``, ``query``, ``request``, ``scope`` and ``socket`` without the "
+"type listed below, or with a different one, "
+"raises :class:`~litestar.exceptions.ImproperlyConfiguredException` at "
+"startup."
+msgstr ""
+
+#: ../../../release-notes/fragments/5154.rst:11
+msgid ""
+"For this, add the "
+"types :data:`~litestar.params.RawBody`, :data:`~litestar.params.QueryParams` "
+"and :data:`~litestar.params.RequestCookies`, and the body "
+"marker :data:`~litestar.params.RequestBody`, which declares a body of the "
+"default media type, ``application/json``."
+msgstr ""
+
+#: ../../../release-notes/fragments/5154.rst:20
+msgid "Parameter"
+msgstr ""
+
+#: ../../../release-notes/fragments/5154.rst:21
+msgid "Type"
+msgstr ""
+
+#: ../../../release-notes/fragments/5154.rst:22
+msgid "``body``"
+msgstr ""
+
+#: ../../../release-notes/fragments/5154.rst:23
+msgid ":data:`~litestar.params.RawBody`"
+msgstr ""
+
+#: ../../../release-notes/fragments/5154.rst:24
+msgid "``cookies``"
+msgstr ""
+
+#: ../../../release-notes/fragments/5154.rst:25
+msgid ":data:`~litestar.params.RequestCookies`"
+msgstr ""
+
+#: ../../../release-notes/fragments/5154.rst:26
+msgid "``data``"
+msgstr ""
+
+#: ../../../release-notes/fragments/5154.rst:27
+msgid ""
+"A body marker, e.g. :data:`~litestar.params.JSONBody` "
+"or :data:`~litestar.params.RequestBody`"
+msgstr ""
+
+#: ../../../release-notes/fragments/5154.rst:29
+msgid "``headers``"
+msgstr ""
+
+#: ../../../release-notes/fragments/5154.rst:30
+msgid ":class:`~litestar.datastructures.Headers`"
+msgstr ""
+
+#: ../../../release-notes/fragments/5154.rst:31
+msgid "``query``"
+msgstr ""
+
+#: ../../../release-notes/fragments/5154.rst:32
+msgid ":data:`~litestar.params.QueryParams`"
+msgstr ""
+
+#: ../../../release-notes/fragments/5154.rst:33
+msgid "``request``"
+msgstr ""
+
+#: ../../../release-notes/fragments/5154.rst:34
+msgid ""
+"The request class configured for the handler, or one of its base classes, "
+"e.g. :class:`~litestar.connection.Request`"
+msgstr ""
+
+#: ../../../release-notes/fragments/5154.rst:36
+msgid "``scope``"
+msgstr ""
+
+#: ../../../release-notes/fragments/5154.rst:37
+msgid ":data:`~litestar.types.Scope`"
+msgstr ""
+
+#: ../../../release-notes/fragments/5154.rst:38
+msgid "``socket``"
+msgstr ""
+
+#: ../../../release-notes/fragments/5154.rst:39
+msgid ""
+"The websocket class configured for the handler, or one of its base classes, "
+"e.g. :class:`~litestar.connection.WebSocket`"
+msgstr ""
+
+#: ../../../release-notes/fragments/5154.rst:42
+msgid ""
+"``headers`` receives the "
+"request's :class:`~litestar.datastructures.Headers`. Before, ``headers: "
+"dict[str, str]`` received a :class:`dict` and ``headers: Headers`` failed "
+"validation with a ``400 - Bad Request``."
+msgstr ""
+
+#: ../../../release-notes/fragments/5154.rst:46
+msgid ""
+"In route handlers, ``cookies``, ``headers``, ``query`` and ``scope`` can "
+"also be accessed through the request, e.g. ``request.headers``."
+msgstr ""
+
+#: ../../../release-notes/fragments/5154.rst:49
+msgid ":ref:`handler-function-kwargs`"
+msgstr ""

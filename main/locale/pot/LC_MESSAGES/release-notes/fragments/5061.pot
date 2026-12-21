@@ -1,0 +1,118 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Litestar Organization
+# This file is distributed under the same license as the Litestar package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Litestar main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-21 18:41+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../release-notes/fragments/5061.rst:7
+msgid ""
+":class:`~litestar.middleware.authentication.AbstractAuthenticationMiddleware`, "
+"and with it ``JWTAuthenticationMiddleware``, "
+"``JWTCookieAuthenticationMiddleware`` and ``SessionAuthMiddleware``, have "
+"been moved from the legacy ``__call__`` based middleware shape "
+"to :class:`~litestar.middleware.ASGIMiddleware`, as part of migrating all "
+"built-in middleware off the legacy bases."
+msgstr ""
+
+#: ../../../release-notes/fragments/5061.rst:13
+msgid ""
+"Applications that configure authentication "
+"through :class:`~litestar.security.jwt.JWTAuth`, :class:`~litestar.security.jwt.JWTCookieAuth`, :class:`~litestar.security.jwt.OAuth2PasswordBearerAuth` "
+"or :class:`~litestar.security.session_auth.SessionAuth` are unaffected. "
+"Their ``middleware`` property now returns a middleware instance instead of a "
+"``DefineMiddleware``."
+msgstr ""
+
+#: ../../../release-notes/fragments/5061.rst:20
+msgid ""
+"Subclasses of ``AbstractAuthenticationMiddleware`` keep implementing "
+"``authenticate_request``, but the ``app`` argument is gone from the "
+"constructor, the remaining arguments are keyword-only, and the middleware is "
+"registered as an instance:"
+msgstr ""
+
+#: ../../../release-notes/fragments/5061.rst:26
+msgid ""
+"# before\n"
+"middleware = DefineMiddleware(MyAuthenticationMiddleware, "
+"exclude=\"schema\")\n"
+"\n"
+"# after\n"
+"middleware = MyAuthenticationMiddleware(exclude=\"schema\")"
+msgstr ""
+
+#: ../../../release-notes/fragments/5061.rst:33
+msgid "Changes for excluded routes:"
+msgstr ""
+
+#: ../../../release-notes/fragments/5061.rst:35
+msgid ""
+"``exclude`` patterns are still matched against the request path. The new "
+"``exclude_path_pattern`` argument, also available on the security "
+"configurations, matches against the handler's path (e.g. ``/user/"
+"{user_id:int}``) instead."
+msgstr ""
+
+#: ../../../release-notes/fragments/5061.rst:39
+msgid ""
+"Handlers excluded via ``exclude_path_pattern`` or the exclude opt key now "
+"bypass the middleware entirely at startup rather than per request."
+msgstr ""
+
+#: ../../../release-notes/fragments/5061.rst:41
+msgid ""
+"An empty ``exclude`` (``[]`` or ``\"\"``) now excludes nothing, where it "
+"previously matched every path and disabled authentication entirely."
+msgstr ""
+
+#: ../../../release-notes/fragments/5061.rst:44
+msgid ""
+"Registering a subclass by passing the class itself in ``middleware=[...]`` "
+"is no longer supported; pass an instance."
+msgstr ""
+
+#: ../../../release-notes/fragments/5061.rst:47
+msgid ""
+"``SessionAuth`` no longer wraps the session middleware inside its "
+"authentication middleware. ``SessionAuth.on_app_init`` registers the session "
+"middleware and the authentication middleware as two application-level "
+"middleware, and ``SessionAuth.middleware`` returns the authentication "
+"middleware only, so using it on a handler or router requires the session "
+"middleware to be installed on the application. As a side effect, the "
+"``litestar sessions`` CLI commands now also work for applications configured "
+"through ``SessionAuth``."
+msgstr ""
+
+#: ../../../release-notes/fragments/5061.rst:55
+msgid ""
+"The :class:`~litestar.plugins.flash.FlashPlugin` requires a session "
+"middleware on the application and no longer accepts "
+"``SessionAuth.middleware`` in its place."
+msgstr ""
+
+#: ../../../release-notes/fragments/5061.rst:58
+msgid ""
+"Since the authentication middleware is now registered as an "
+"instance, :class:`~litestar.middleware.constraints.MiddlewareConstraints` "
+"referencing ``AbstractAuthenticationMiddleware`` now also apply to the "
+"middleware created by these configurations, where they were previously not "
+"matched. Note that ``on_app_init`` registers the authentication middleware "
+"first, so a constraint requiring another middleware to run before it can "
+"only be satisfied by registering the middleware manually."
+msgstr ""
+
+#: ../../../release-notes/fragments/5061.rst:67
+msgid ":ref:`asgi-middleware-migration`"
+msgstr ""

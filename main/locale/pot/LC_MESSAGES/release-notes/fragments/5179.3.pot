@@ -1,0 +1,35 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Litestar Organization
+# This file is distributed under the same license as the Litestar package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Litestar main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-21 18:41+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../release-notes/fragments/5179.3.rst:7
+msgid ""
+"The test client merged headers of the same name into one comma-joined "
+"header, which is invalid for ``cookie``, and left a request carrying a "
+"repeated header impossible to simulate. Repeated headers now reach the "
+"application as they were given, on requests and "
+"on :meth:`~litestar.testing.TestClient.websocket_connect`, which dropped all "
+"but the last of them."
+msgstr ""
+
+#: ../../../release-notes/fragments/5179.3.rst:13
+msgid ""
+"A test passing a header of the same name twice is affected: the application "
+"now receives the two values it was given, rather than one comma-joined "
+"value. Header values are also passed on as the bytes they were given in, "
+"where they were decoded and re-encoded as UTF-8 before."
+msgstr ""

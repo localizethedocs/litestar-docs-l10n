@@ -1,0 +1,45 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Litestar Organization
+# This file is distributed under the same license as the Litestar package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Litestar main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-21 18:41+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../release-notes/fragments/4691.rst:7
+msgid ""
+"Move the OpenTelemetry integration from ``litestar.contrib.opentelemetry`` "
+"to ``litestar.plugins.opentelemetry``. Code still using imports from the old "
+"module should switch to the new path."
+msgstr ""
+
+#: ../../../release-notes/fragments/4691.rst:11
+msgid ""
+":class:`~litestar.plugins.opentelemetry.OpenTelemetryConfig` has been "
+"brought in line with the upstream "
+"``opentelemetry.instrumentation.asgi.OpenTelemetryMiddleware`` "
+"configuration, adding ``client_request_hook_handler``, "
+"``client_response_hook_handler``, ``tracer``, ``exclude``, "
+"``exclude_opt_key``, ``exclude_urls_env_key``, ``exclude_spans``, "
+"``http_capture_headers_server_request``, "
+"``http_capture_headers_server_response``, and "
+"``http_capture_headers_sanitize_fields``."
+msgstr ""
+
+#: ../../../release-notes/fragments/4691.rst:20
+msgid ""
+"Also fixes a ``KeyError: 'route_handler'`` raised on every request when "
+"``exclude_opt_key`` was set, and corrects the ``OpenTelemetryHookHandler`` "
+"signature to accept the span, ASGI scope, and ASGI message as documented by "
+"upstream."
+msgstr ""

@@ -1,0 +1,27 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Litestar Organization
+# This file is distributed under the same license as the Litestar package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Litestar main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-21 18:41+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../release-notes/fragments/5301.rst:5
+msgid ""
+"Allow passing seeds to a DI context after it has been created, if "
+"``allow_lazy_seeds=True``. :meth:`DIContext.seed "
+"<litestar.di.DIContext.seed>`, can be used to supply seeds that have been "
+"left out during the context's creation. Trying to resolve a missing seed, or "
+"to nest a context in one with a missing seed, will "
+"raise :exc:`~litestar.di.exceptions.MissingSeedError`."
+msgstr ""

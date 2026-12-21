@@ -1,0 +1,57 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Litestar Organization
+# This file is distributed under the same license as the Litestar package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Litestar main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-21 18:41+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../release-notes/fragments/5227.4.rst:6
+msgid ""
+"Drop the special meaning of the \"reserved keyword arguments\" in handlers "
+"and DI providers."
+msgstr ""
+
+#: ../../../release-notes/fragments/5227.4.rst:9
+msgid ""
+"The parameter names can now freely be used and assigned, as their meaning is "
+"derived from their respective annotation:"
+msgstr ""
+
+#: ../../../release-notes/fragments/5227.4.rst:12
+msgid "``data``"
+msgstr ""
+
+#: ../../../release-notes/fragments/5227.4.rst:13
+msgid "``body``"
+msgstr ""
+
+#: ../../../release-notes/fragments/5227.4.rst:14
+msgid "``request``"
+msgstr ""
+
+#: ../../../release-notes/fragments/5227.4.rst:15
+msgid "``socket``"
+msgstr ""
+
+#: ../../../release-notes/fragments/5227.4.rst:16
+msgid "``state``"
+msgstr ""
+
+#: ../../../release-notes/fragments/5227.4.rst:18
+msgid ""
+"``litestar.constants.RESERVED_KWARGS``, "
+"``litestar.constants.SKIP_VALIDATION_NAMES``, "
+"``FieldDefinition.is_non_marker_parameter_field`` and "
+"``ParameterKwarg.is_marker`` are removed."
+msgstr ""

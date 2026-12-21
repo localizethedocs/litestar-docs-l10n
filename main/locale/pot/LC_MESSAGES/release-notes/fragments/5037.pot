@@ -1,0 +1,30 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Litestar Organization
+# This file is distributed under the same license as the Litestar package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Litestar main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-21 18:41+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../release-notes/fragments/5037.rst:7
+msgid ""
+"Add support for ``leeway`` parameter in JWT security backends, which allows "
+"set a number of potential seconds as a clock error for expired tokens."
+msgstr ""
+
+#: ../../../release-notes/fragments/5037.rst:10
+msgid ""
+"``Token.decode`` and ``Token.decode_payload`` now take a ``leeway`` "
+"argument. Custom token classes overriding either method must accept it and "
+"forward to ``super()``, otherwise decoding raises ``TypeError``."
+msgstr ""

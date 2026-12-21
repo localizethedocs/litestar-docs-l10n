@@ -1,0 +1,48 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Litestar Organization
+# This file is distributed under the same license as the Litestar package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Litestar main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-21 18:41+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../release-notes/fragments/5285.rst:6
+msgid ""
+"The backlog of a channels :class:`~litestar.channels.subscriber.Subscriber` "
+"was unlimited by default, so a recipient that did not consume its events, "
+"such as a WebSocket client that stopped reading, made it grow without bound."
+msgstr ""
+
+#: ../../../release-notes/fragments/5285.rst:10
+msgid ""
+"``subscriber_max_backlog`` "
+"of :class:`~litestar.channels.plugin.ChannelsPlugin` now defaults to "
+"``1000`` events; with the default ``backoff`` strategy, new events are "
+"dropped for a subscriber while its backlog is full. The ``dropleft`` "
+"strategy, which had no effect without a limit, now drops the oldest event "
+"instead. Pass ``subscriber_max_backlog=None`` to remove the limit."
+msgstr ""
+
+#: ../../../release-notes/fragments/5285.rst:16
+msgid ""
+"Events are handed to the subscribers at most ``subscriber_max_backlog`` at a "
+"time, so a subscriber that processes its backlog without waiting, such as "
+"one sending to a WebSocket client that reads, still receives a burst of more "
+"events than the limit. One that has to wait while processing an event "
+"receives about as many events of such a burst as its backlog holds. Of a "
+"history of more entries than the limit, the newest are kept."
+msgstr ""
+
+#: ../../../release-notes/fragments/5285.rst:24
+msgid ":doc:`/usage/channels`"
+msgstr ""

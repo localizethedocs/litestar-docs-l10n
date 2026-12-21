@@ -1,0 +1,36 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Litestar Organization
+# This file is distributed under the same license as the Litestar package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Litestar main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-21 18:41+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../release-notes/fragments/5199.rst:7
+msgid ""
+"The ``ClassicPagination``, ``OffsetPagination`` and ``CursorPagination`` "
+"containers, the six abstract paginator base classes and the internal OpenAPI "
+"schema plugin for the containers have been removed."
+msgstr ""
+
+#: ../../../release-notes/fragments/5199.rst:11
+msgid ""
+"``OffsetPagination`` was re-exported from ``advanced_alchemy.service`` "
+"whenever that package was installed, so import it from there instead, adding "
+"Advanced Alchemy as a dependency if the application did not already have it. "
+"The other two containers and the paginator bases have no replacement; "
+"declare the container you need as a generic dataclass of your own. Every "
+"paginated handler's OpenAPI schema is now a ``$ref`` component with "
+"``required`` fields and without the plugin's per-field descriptions, so "
+"regenerate any client generated from the document."
+msgstr ""

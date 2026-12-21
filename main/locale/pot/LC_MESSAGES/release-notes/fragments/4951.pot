@@ -1,0 +1,51 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Litestar Organization
+# This file is distributed under the same license as the Litestar package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Litestar main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-21 18:41+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../release-notes/fragments/4951.rst:6
+msgid ""
+"The ``litestar[cli]`` extra now requires ``rich-click>=1.9``. ``rich-click`` "
+"was previously capped at ``<1.9``, which silently disabled the CLI's ``star-"
+"box`` theme: the underlying ``theme`` option only exists from 1.9 onwards, "
+"and assigning an unknown setting is ignored rather than raising."
+msgstr ""
+
+#: ../../../release-notes/fragments/4951.rst:11
+msgid ""
+"The CLI configuration has been migrated off the options 1.9 deprecates "
+"(``use_markdown`` / ``use_rich_markup`` in favour of ``text_markup``, and "
+"``show_metavars_column`` / ``append_metavars_help`` in favour of "
+"``options_table_column_types`` / ``options_table_help_sections``)."
+msgstr ""
+
+#: ../../../release-notes/fragments/4951.rst:16
+msgid ""
+"The layout of the help output is preserved: option tables keep the long form "
+"in the first column, the ``*`` marker on required parameters, and the "
+"metavar appended directly after the help text. Colours do change, as the "
+"``star-box`` theme now takes effect for the first time."
+msgstr ""
+
+#: ../../../release-notes/fragments/4951.rst:21
+msgid ""
+"This only affects applications that additionally pin ``rich-click<1.9`` "
+"themselves."
+msgstr ""
+
+#: ../../../release-notes/fragments/4951.rst:25
+msgid ":doc:`/usage/cli`"
+msgstr ""

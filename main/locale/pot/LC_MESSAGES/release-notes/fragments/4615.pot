@@ -1,0 +1,76 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Litestar Organization
+# This file is distributed under the same license as the Litestar package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Litestar main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-21 18:41+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../release-notes/fragments/4615.rst:7
+msgid ""
+"Remove Litestar's logging configuration, and related modules. In particular, "
+"the following have been removed:"
+msgstr ""
+
+#: ../../../release-notes/fragments/4615.rst:10
+msgid "``Litestar.logging_config`` parameter"
+msgstr ""
+
+#: ../../../release-notes/fragments/4615.rst:11
+msgid "``Litestar.logger`` attribute"
+msgstr ""
+
+#: ../../../release-notes/fragments/4615.rst:12
+msgid "``Litestar.get_logger`` method"
+msgstr ""
+
+#: ../../../release-notes/fragments/4615.rst:13
+msgid "``AppConfig.logging_config`` attribute"
+msgstr ""
+
+#: ../../../release-notes/fragments/4615.rst:14
+msgid "``ASGIConnection.logger`` property"
+msgstr ""
+
+#: ../../../release-notes/fragments/4615.rst:15
+msgid "``litestar.logging`` module"
+msgstr ""
+
+#: ../../../release-notes/fragments/4615.rst:16
+msgid "``litestar.plugins.structlog`` module"
+msgstr ""
+
+#: ../../../release-notes/fragments/4615.rst:17
+msgid "``litestar.middleware.lgging.LoggingMiddlewareConfig`` class"
+msgstr ""
+
+#: ../../../release-notes/fragments/4615.rst:19
+msgid ""
+"Aside from debugging, there is only one place where Litestar logs, which "
+"is :class:`~litestar.middleware.logging.LoggingMiddleware`, which has been "
+"changed to accept a logger directly. "
+"``litestar.middleware.lgging.LoggingMiddlewareConfig`` has also been "
+"removed, with ``LoggingMiddleware`` now accepting all configuration "
+"arguments directly."
+msgstr ""
+
+#: ../../../release-notes/fragments/4615.rst:25
+msgid ""
+"Users that have previously relied on Litestar to configure logging, can "
+"simply use the standard logging configuration provided by their logging "
+"library of choice."
+msgstr ""
+
+#: ../../../release-notes/fragments/4615.rst:30
+msgid ":doc:`/usage/logging`"
+msgstr ""

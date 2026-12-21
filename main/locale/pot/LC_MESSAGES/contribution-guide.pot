@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Litestar main\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 21:40+0000\n"
+"POT-Creation-Date: 2026-12-21 18:41+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -200,23 +200,29 @@ msgstr ""
 
 #: ../../../../CONTRIBUTING.rst:74
 msgid ""
+"If your change is user-facing (``feat`` / ``fix`` / ``perf`` / "
+"``refactor``), add a changelog fragment (see `Changelog fragments`_)"
+msgstr ""
+
+#: ../../../../CONTRIBUTING.rst:76
+msgid ""
 "(Optional) Run ``pre-commit run --all-files`` to run linters and formatters. "
 "This step is optional and will be executed automatically by git before you "
 "make a commit, but you may want to run it manually in order to apply fixes"
 msgstr ""
 
-#: ../../../../CONTRIBUTING.rst:76
+#: ../../../../CONTRIBUTING.rst:78
 msgid ""
 "Commit your changes to git. We follow `conventional commits <https://"
 "www.conventionalcommits.org/>`_ which are enforced using a ``pre-commit`` "
 "hook."
 msgstr ""
 
-#: ../../../../CONTRIBUTING.rst:78
+#: ../../../../CONTRIBUTING.rst:80
 msgid "Push the changes to your fork"
 msgstr ""
 
-#: ../../../../CONTRIBUTING.rst:79
+#: ../../../../CONTRIBUTING.rst:81
 msgid ""
 "Open a `pull request <https://docs.github.com/en/pull-requests>`_. Give the "
 "pull request a descriptive title indicating what it changes. The style of "
@@ -224,35 +230,95 @@ msgid ""
 "www.conventionalcommits.org/>`_, and this is enforced using a GitHub action."
 msgstr ""
 
-#: ../../../../CONTRIBUTING.rst:82
+#: ../../../../CONTRIBUTING.rst:84
 msgid ""
 "Add yourself as a contributor using the `all-contributors bot <https://"
 "allcontributors.org/docs/en/bot/usage>`_"
 msgstr ""
 
-#: ../../../../CONTRIBUTING.rst:85
+#: ../../../../CONTRIBUTING.rst:87
+msgid "Changelog fragments"
+msgstr ""
+
+#: ../../../../CONTRIBUTING.rst:89
+msgid ""
+"Changelog entries are assembled from *news fragments* at release. Every PR "
+"that adds a feature or fixes a bug (conventional-commit ``feat`` / ``fix`` / "
+"``perf`` / ``refactor``) should include a fragment under ``docs/release-"
+"notes/fragments/``."
+msgstr ""
+
+#: ../../../../CONTRIBUTING.rst:93
+msgid ""
+"Create ``docs/release-notes/fragments/<PR_NUMBER>.rst`` with a single ``.. "
+"change::`` directive:"
+msgstr ""
+
+#: ../../../../CONTRIBUTING.rst:96
+msgid ""
+".. change:: Short, imperative summary of the change\n"
+"    :type: bugfix\n"
+"    :issue: 567\n"
+"\n"
+"    A longer description in reStructuredText."
+msgstr ""
+
+#: ../../../../CONTRIBUTING.rst:104
+msgid ""
+"``:type:`` is one of ``feature``, ``bugfix`` or ``misc``. The entry's "
+"``:pr:`` is taken from the file name, and CI fails if that is not the number "
+"of the PR that adds the fragment. To give the number in the fragment "
+"instead, add a ``:pr:`` line under ``:type:``; the file can then have any "
+"name. ``:issue:`` is optional and takes several numbers separated by spaces. "
+"For a breaking change, add a ``:breaking:`` line under ``:type:`` and "
+"explain how to migrate."
+msgstr ""
+
+#: ../../../../CONTRIBUTING.rst:110
+msgid ""
+"If a single PR introduces several entries, add ``<PR_NUMBER>.1.rst``, "
+"``<PR_NUMBER>.2.rst``, and so on."
+msgstr ""
+
+#: ../../../../CONTRIBUTING.rst:113
+msgid "Preview the assembled changelog without writing anything::"
+msgstr ""
+
+#: ../../../../CONTRIBUTING.rst:115
+msgid "python tools/changelog_fragments.py draft 3.0.0"
+msgstr ""
+
+#: ../../../../CONTRIBUTING.rst:117
+msgid ""
+"Docs-only, chore, CI, or other non-user-facing PRs don't need a fragment — "
+"apply the ``no changelog`` label to bypass the check for a missing fragment. "
+"That check is currently *advisory* (warn-only) and will become required at "
+"the 3.0 final release."
+msgstr ""
+
+#: ../../../../CONTRIBUTING.rst:122
 msgid "Guidelines for writing code"
 msgstr ""
 
-#: ../../../../CONTRIBUTING.rst:87
+#: ../../../../CONTRIBUTING.rst:124
 msgid "Code should be `Pythonic and zen <https://peps.python.org/pep-0020/>`_"
 msgstr ""
 
-#: ../../../../CONTRIBUTING.rst:88
+#: ../../../../CONTRIBUTING.rst:125
 msgid ""
 "All code should be fully `typed <https://peps.python.org/pep-0484/>`_. This "
 "is enforced via `mypy <https://mypy.readthedocs.io/en/stable/>`_ and "
 "`Pyright <https://github.com/microsoft/pyright/>`_"
 msgstr ""
 
-#: ../../../../CONTRIBUTING.rst:91
+#: ../../../../CONTRIBUTING.rst:128
 msgid ""
 "When requiring complex types, use a `type alias <https://docs.python.org/3/"
 "library/typing.html#type-aliases>`_. Check :doc:`reference/types` if a type "
 "alias for your use case already exists"
 msgstr ""
 
-#: ../../../../CONTRIBUTING.rst:93
+#: ../../../../CONTRIBUTING.rst:130
 msgid ""
 "If something cannot be typed correctly due to a limitation of the type "
 "checkers, you may use :func:`typing.cast` to rectify the situation. However, "
@@ -262,19 +328,19 @@ msgid ""
 "<https://docs.python.org/3/library/typing.html#typing.TypeGuard>`_."
 msgstr ""
 
-#: ../../../../CONTRIBUTING.rst:97
+#: ../../../../CONTRIBUTING.rst:134
 msgid ""
 "You may use a properly scoped ``type: ignore`` if you ensured that a line is "
 "correct, but mypy / pyright has issues with it."
 msgstr ""
 
-#: ../../../../CONTRIBUTING.rst:100
+#: ../../../../CONTRIBUTING.rst:137
 msgid ""
 "Properly scoped meaning do not use blank ``type: ignore``, instead supply "
 "the specific error code, e.g., ``type: ignore[attr-defined]``"
 msgstr ""
 
-#: ../../../../CONTRIBUTING.rst:103
+#: ../../../../CONTRIBUTING.rst:140
 msgid ""
 "If you are adding or modifying existing code, ensure that it's fully tested. "
 "100% test coverage is mandatory, and will be checked on the PR using "
@@ -282,7 +348,7 @@ msgid ""
 "`Codecov <https://codecov.io/>`_"
 msgstr ""
 
-#: ../../../../CONTRIBUTING.rst:106
+#: ../../../../CONTRIBUTING.rst:143
 msgid ""
 "All functions, methods, classes, and attributes should be documented with a "
 "docstring. We use the `Google docstring style <https://sphinxcontrib-"
@@ -291,7 +357,7 @@ msgid ""
 "as you go"
 msgstr ""
 
-#: ../../../../CONTRIBUTING.rst:109
+#: ../../../../CONTRIBUTING.rst:146
 msgid ""
 "When adding a new public interface, it has to be  included in the reference "
 "documentation located in ``docs/reference``. If applicable, add or modify "
@@ -299,11 +365,11 @@ msgid ""
 "the guidelines established in `Adding examples`_."
 msgstr ""
 
-#: ../../../../CONTRIBUTING.rst:115
+#: ../../../../CONTRIBUTING.rst:152
 msgid "Writing and running tests"
 msgstr ""
 
-#: ../../../../CONTRIBUTING.rst:117
+#: ../../../../CONTRIBUTING.rst:154
 msgid ""
 "Tests are contained within the ``tests`` directory, and follow the same "
 "directory structure as the ``litestar`` module. If you are adding a test "
@@ -311,28 +377,28 @@ msgid ""
 "tests for ``litestar/utils/sync.py`` reside in ``tests/utils/test_sync.py``."
 msgstr ""
 
-#: ../../../../CONTRIBUTING.rst:121
+#: ../../../../CONTRIBUTING.rst:158
 msgid "The ``Makefile`` includes several commands for running tests:"
 msgstr ""
 
-#: ../../../../CONTRIBUTING.rst:123
+#: ../../../../CONTRIBUTING.rst:160
 msgid "``make test`` to run tests located in ``tests``"
 msgstr ""
 
-#: ../../../../CONTRIBUTING.rst:124
+#: ../../../../CONTRIBUTING.rst:161
 msgid "``make test-examples`` to run tests located in ``docs/examples/tests``"
 msgstr ""
 
-#: ../../../../CONTRIBUTING.rst:125
+#: ../../../../CONTRIBUTING.rst:162
 msgid "``make test-all`` to run all tests"
 msgstr ""
 
-#: ../../../../CONTRIBUTING.rst:126
+#: ../../../../CONTRIBUTING.rst:163
 msgid ""
 "``make coverage`` to run tests with coverage and generate an html report"
 msgstr ""
 
-#: ../../../../CONTRIBUTING.rst:128
+#: ../../../../CONTRIBUTING.rst:165
 msgid ""
 "The tests make use of `pytest-xdist <https://pytest-xdist.readthedocs.io>`_ "
 "to speed up test runs. These are enabled by default when running ``make "
@@ -342,18 +408,18 @@ msgid ""
 "an IDE, which will skip ``pytest-xdist``."
 msgstr ""
 
-#: ../../../../CONTRIBUTING.rst:135
+#: ../../../../CONTRIBUTING.rst:172
 msgid "Benchmarks"
 msgstr ""
 
-#: ../../../../CONTRIBUTING.rst:137
+#: ../../../../CONTRIBUTING.rst:174
 msgid ""
 "Benchmarks live in ``tests/benchmarks`` and are measured by `CodSpeed "
 "<https://codspeed.io/litestar-org/litestar>`_ in CI. They are ordinary "
 "pytest tests, so ``make test`` runs each of them once."
 msgstr ""
 
-#: ../../../../CONTRIBUTING.rst:141
+#: ../../../../CONTRIBUTING.rst:178
 msgid ""
 "When adding one, drive the app with ``ASGIRunner`` from ``tests/benchmarks/"
 "helpers.py`` rather than ``TestClient``, and assert on the result so it "
@@ -363,44 +429,44 @@ msgid ""
 "``uri`` or ``marker_options`` collides with it."
 msgstr ""
 
-#: ../../../../CONTRIBUTING.rst:148
+#: ../../../../CONTRIBUTING.rst:185
 msgid "Running type checkers"
 msgstr ""
 
-#: ../../../../CONTRIBUTING.rst:150
+#: ../../../../CONTRIBUTING.rst:187
 msgid ""
 "We use `mypy <https://mypy.readthedocs.io/en/stable/>`_ and `pyright "
 "<https://github.com/microsoft/pyright/>`_ to enforce type safety. You can "
 "run them with:"
 msgstr ""
 
-#: ../../../../CONTRIBUTING.rst:153
+#: ../../../../CONTRIBUTING.rst:190
 msgid "``make mypy``"
 msgstr ""
 
-#: ../../../../CONTRIBUTING.rst:154
+#: ../../../../CONTRIBUTING.rst:191
 msgid "``make pyright``"
 msgstr ""
 
-#: ../../../../CONTRIBUTING.rst:155
+#: ../../../../CONTRIBUTING.rst:192
 msgid "``make type-check`` to run both"
 msgstr ""
 
-#: ../../../../CONTRIBUTING.rst:156
+#: ../../../../CONTRIBUTING.rst:193
 msgid "``make lint`` to run pre-commit hooks and type checkers."
 msgstr ""
 
-#: ../../../../CONTRIBUTING.rst:158
+#: ../../../../CONTRIBUTING.rst:195
 msgid ""
 "Our type checkers are run on Python 3.11 in CI, so you should make sure to "
 "run them on the same version locally as well."
 msgstr ""
 
-#: ../../../../CONTRIBUTING.rst:161
+#: ../../../../CONTRIBUTING.rst:198
 msgid "Project documentation"
 msgstr ""
 
-#: ../../../../CONTRIBUTING.rst:163
+#: ../../../../CONTRIBUTING.rst:200
 msgid ""
 "The documentation is located in the ``/docs`` directory and is written in "
 "`reStructuredText <https://docutils.sourceforge.io/rst.html>`_ with the "
@@ -411,11 +477,11 @@ msgid ""
 "are recommended reads."
 msgstr ""
 
-#: ../../../../CONTRIBUTING.rst:170
+#: ../../../../CONTRIBUTING.rst:207
 msgid "Docs theme and appearance"
 msgstr ""
 
-#: ../../../../CONTRIBUTING.rst:172
+#: ../../../../CONTRIBUTING.rst:209
 msgid ""
 "We welcome contributions that enhance / improve the appearance and usability "
 "of the docs. We use the excellent `PyData Sphinx Theme <https://pydata-"
@@ -424,145 +490,145 @@ msgid ""
 "site generation, you should consult the theme docs as a first step."
 msgstr ""
 
-#: ../../../../CONTRIBUTING.rst:178
+#: ../../../../CONTRIBUTING.rst:215
 msgid "Running the docs locally"
 msgstr ""
 
-#: ../../../../CONTRIBUTING.rst:180
+#: ../../../../CONTRIBUTING.rst:217
 msgid "You can serve the documentation locally with"
 msgstr ""
 
-#: ../../../../CONTRIBUTING.rst:182 ../../../../CONTRIBUTING.rst:189
+#: ../../../../CONTRIBUTING.rst:219 ../../../../CONTRIBUTING.rst:226
 msgid "Serving the documentation locally"
 msgstr ""
 
-#: ../../../../CONTRIBUTING.rst:182
+#: ../../../../CONTRIBUTING.rst:219
 msgid "make docs-serve"
 msgstr ""
 
-#: ../../../../CONTRIBUTING.rst:187
+#: ../../../../CONTRIBUTING.rst:224
 msgid "or build it with"
 msgstr ""
 
-#: ../../../../CONTRIBUTING.rst:189
+#: ../../../../CONTRIBUTING.rst:226
 msgid "make docs"
 msgstr ""
 
-#: ../../../../CONTRIBUTING.rst:196
+#: ../../../../CONTRIBUTING.rst:233
 msgid "Writing and editing docs"
 msgstr ""
 
-#: ../../../../CONTRIBUTING.rst:198
+#: ../../../../CONTRIBUTING.rst:235
 msgid ""
 "We welcome contributions that enhance / improve the content of the docs. "
 "Feel free to add examples, clarify text, restructure the docs, etc., but "
 "make sure to follow these guidelines:"
 msgstr ""
 
-#: ../../../../CONTRIBUTING.rst:201
+#: ../../../../CONTRIBUTING.rst:238
 msgid "Write text in idiomatic English, using simple language"
 msgstr ""
 
-#: ../../../../CONTRIBUTING.rst:202
+#: ../../../../CONTRIBUTING.rst:239
 msgid ""
 "Do not use contractions for ease of reading for non-native English speakers"
 msgstr ""
 
-#: ../../../../CONTRIBUTING.rst:203
+#: ../../../../CONTRIBUTING.rst:240
 msgid ""
 "Opt for `Oxford commas <https://en.wikipedia.org/wiki/Serial_comma>`_ when "
 "listing a series of terms"
 msgstr ""
 
-#: ../../../../CONTRIBUTING.rst:204
+#: ../../../../CONTRIBUTING.rst:241
 msgid ""
 "Keep examples simple and self contained (see `Adding examples`_). This is to "
 "ensure they are tested alongside the rest of the test suite and properly "
 "type checked and linted."
 msgstr ""
 
-#: ../../../../CONTRIBUTING.rst:206
+#: ../../../../CONTRIBUTING.rst:243
 msgid "Provide links where applicable."
 msgstr ""
 
-#: ../../../../CONTRIBUTING.rst:207
+#: ../../../../CONTRIBUTING.rst:244
 msgid ""
 "Use `intersphinx <https://www.sphinx-doc.org/en/master/usage/extensions/"
 "intersphinx.html>`_ wherever possible when referencing external libraries"
 msgstr ""
 
-#: ../../../../CONTRIBUTING.rst:209
+#: ../../../../CONTRIBUTING.rst:246
 msgid ""
 "Provide diagrams using `Mermaid <https://mermaid.js.org/>`_ where applicable "
 "and possible"
 msgstr ""
 
-#: ../../../../CONTRIBUTING.rst:212
+#: ../../../../CONTRIBUTING.rst:249
 msgid "Adding examples"
 msgstr ""
 
-#: ../../../../CONTRIBUTING.rst:214
+#: ../../../../CONTRIBUTING.rst:251
 msgid ""
 "The examples from the docs are located in their own modules inside the ``/"
 "docs/examples`` folder. This makes it easier to test them alongside the rest "
 "of the test suite, ensuring they do not become stale as Litestar evolves."
 msgstr ""
 
-#: ../../../../CONTRIBUTING.rst:217
+#: ../../../../CONTRIBUTING.rst:254
 msgid "Please follow the next guidelines when adding a new example:"
 msgstr ""
 
-#: ../../../../CONTRIBUTING.rst:219
+#: ../../../../CONTRIBUTING.rst:256
 msgid ""
 "Add the example in the corresponding module directory in ``/docs/examples`` "
 "or create a new one if necessary"
 msgstr ""
 
-#: ../../../../CONTRIBUTING.rst:220
+#: ../../../../CONTRIBUTING.rst:257
 msgid ""
 "Create a suite for the module in ``/tests/examples`` that tests the aspects "
 "of the example that it demonstrates"
 msgstr ""
 
-#: ../../../../CONTRIBUTING.rst:221
+#: ../../../../CONTRIBUTING.rst:258
 msgid ""
 "Reference the example in the rst file with an external reference code block, "
 "e.g."
 msgstr ""
 
-#: ../../../../CONTRIBUTING.rst:223
+#: ../../../../CONTRIBUTING.rst:260
 msgid "An example of how to use literal includes of external files"
 msgstr ""
 
-#: ../../../../CONTRIBUTING.rst:223
+#: ../../../../CONTRIBUTING.rst:260
 msgid ""
 ".. literalinclude:: /examples/test_thing.py\n"
 "   :language: python\n"
 "   :caption: All includes should have a descriptive caption"
 msgstr ""
 
-#: ../../../../CONTRIBUTING.rst:231
+#: ../../../../CONTRIBUTING.rst:268
 msgid "Automatically execute examples"
 msgstr ""
 
-#: ../../../../CONTRIBUTING.rst:233
+#: ../../../../CONTRIBUTING.rst:270
 msgid ""
 "Our docs include a Sphinx extension that can automatically run requests "
 "against example apps and include their result in the documentation page when "
 "it's being built. This only requires 2 steps:"
 msgstr ""
 
-#: ../../../../CONTRIBUTING.rst:236
+#: ../../../../CONTRIBUTING.rst:273
 msgid ""
 "Create an example file with an ``app`` object in it, which is an instance of "
 "``Litestar``"
 msgstr ""
 
-#: ../../../../CONTRIBUTING.rst:237
+#: ../../../../CONTRIBUTING.rst:274
 msgid "Add a comment in the form of ``# run: /hello`` to the example file"
 msgstr ""
 
-#: ../../../../CONTRIBUTING.rst:239
+#: ../../../../CONTRIBUTING.rst:276
 msgid ""
 "When building the docs (or serving them locally), a process serving the "
 "``app`` instance will be launched, and the requests specified in the "
@@ -571,22 +637,22 @@ msgid ""
 "code-block."
 msgstr ""
 
-#: ../../../../CONTRIBUTING.rst:244
+#: ../../../../CONTRIBUTING.rst:281
 msgid ""
 "The ``# run:`` syntax is nothing special; everything after the colon will be "
 "passed to the ``curl`` command that's being invoked. The URL is built "
 "automatically, so the specified path can just be a path relative to the app."
 msgstr ""
 
-#: ../../../../CONTRIBUTING.rst:248
+#: ../../../../CONTRIBUTING.rst:285
 msgid "In practice, this looks like the following:"
 msgstr ""
 
-#: ../../../../CONTRIBUTING.rst:250 ../../../../CONTRIBUTING.rst:272
+#: ../../../../CONTRIBUTING.rst:287 ../../../../CONTRIBUTING.rst:309
 msgid "An example of how to use the automatic example runner"
 msgstr ""
 
-#: ../../../../CONTRIBUTING.rst:250
+#: ../../../../CONTRIBUTING.rst:287
 msgid ""
 "from typing import Dict\n"
 "\n"
@@ -604,11 +670,11 @@ msgid ""
 "# run: /"
 msgstr ""
 
-#: ../../../../CONTRIBUTING.rst:269
+#: ../../../../CONTRIBUTING.rst:306
 msgid "This is equivalent to:"
 msgstr ""
 
-#: ../../../../CONTRIBUTING.rst:272
+#: ../../../../CONTRIBUTING.rst:309
 msgid ""
 "   from typing import Dict\n"
 "\n"
@@ -624,148 +690,111 @@ msgid ""
 "   app = Litestar(route_handlers=[hello_world])"
 msgstr ""
 
-#: ../../../../CONTRIBUTING.rst:288
+#: ../../../../CONTRIBUTING.rst:325
 msgid "Run it"
 msgstr ""
 
-#: ../../../../CONTRIBUTING.rst:290
+#: ../../../../CONTRIBUTING.rst:327
 msgid ""
 "> curl http://127.0.0.1:8000/\n"
 "{\"hello\": \"world\"}"
 msgstr ""
 
-#: ../../../../CONTRIBUTING.rst:297
+#: ../../../../CONTRIBUTING.rst:334
 msgid "Creating a New Release"
 msgstr ""
 
-#: ../../../../CONTRIBUTING.rst:299
-msgid "Checkout the ``main`` branch:"
-msgstr ""
-
-#: ../../../../CONTRIBUTING.rst:301
-msgid "Checking out the main branch of the ``litestar`` repository"
-msgstr ""
-
-#: ../../../../CONTRIBUTING.rst:301
-msgid "git checkout main"
-msgstr ""
-
-#: ../../../../CONTRIBUTING.rst:306
-msgid "Run the release preparation script:"
-msgstr ""
-
-#: ../../../../CONTRIBUTING.rst:308
-msgid "Preparing  a new release"
-msgstr ""
-
-#: ../../../../CONTRIBUTING.rst:308
+#: ../../../../CONTRIBUTING.rst:336
 msgid ""
-"python tools/prepare_release.py <new version number> --update-version --"
-"create-draft-release"
-msgstr ""
-
-#: ../../../../CONTRIBUTING.rst:313
-msgid ""
-"Replace ``<new version number>`` with the desired version number following "
-"the `versioning scheme <https://litestar.dev/about/litestar-releases#version-"
-"numbering>`_."
-msgstr ""
-
-#: ../../../../CONTRIBUTING.rst:316
-msgid "This script will:"
-msgstr ""
-
-#: ../../../../CONTRIBUTING.rst:318
-msgid "Update the version in ``pyproject.toml``"
-msgstr ""
-
-#: ../../../../CONTRIBUTING.rst:319
-msgid "Generate a changelog entry in :doc:`/release-notes/changelog`"
-msgstr ""
-
-#: ../../../../CONTRIBUTING.rst:320
-msgid "Create a draft release on GitHub"
-msgstr ""
-
-#: ../../../../CONTRIBUTING.rst:322
-msgid ""
-"Review the generated changelog entry in :doc:`/release-notes/changelog` to "
-"ensure it looks correct."
-msgstr ""
-
-#: ../../../../CONTRIBUTING.rst:324
-msgid "Commit the changes to ``main``:"
-msgstr ""
-
-#: ../../../../CONTRIBUTING.rst:326
-msgid "Committing the changes to the main branch"
-msgstr ""
-
-#: ../../../../CONTRIBUTING.rst:326
-msgid "git commit -am \"chore(release): prepare release vX.Y.Z\""
-msgstr ""
-
-#: ../../../../CONTRIBUTING.rst:331
-msgid "Replace ``vX.Y.Z`` with the actual version number."
-msgstr ""
-
-#: ../../../../CONTRIBUTING.rst:333
-msgid "Create a new branch for the release:"
-msgstr ""
-
-#: ../../../../CONTRIBUTING.rst:335
-msgid "Creating a new branch for the release"
-msgstr ""
-
-#: ../../../../CONTRIBUTING.rst:335
-msgid "git checkout -b vX.Y.Z"
+"A release is cut by a maintainer from their own machine, so no workflow "
+"needs write access to the repository. ``BUMP`` is one of ``patch``, "
+"``minor``, ``major``, ``stable``, ``alpha``, ``beta`` or ``rc``; pass "
+"``VERSION=4.0.0b1`` instead for an explicit version."
 msgstr ""
 
 #: ../../../../CONTRIBUTING.rst:340
-msgid "Push the changes to a ``vX.Y.Z`` branch:"
+msgid ""
+"Run ``make release-preview BUMP=minor``, or the read-only `Release preview "
+"workflow <https://github.com/litestar-org/litestar/actions/workflows/"
+"release.yml>`_ from the Actions tab. Nothing is written — it reports "
+"readiness and previews the changelog entry and the GitHub release notes."
 msgstr ""
 
-#: ../../../../CONTRIBUTING.rst:342
-msgid "Pushing the changes to the ``vX.Y.Z`` branch"
-msgstr ""
-
-#: ../../../../CONTRIBUTING.rst:342
-msgid "git push origin vX.Y.Z"
+#: ../../../../CONTRIBUTING.rst:344
+msgid ""
+"On an up-to-date ``main``, run ``make release-prepare BUMP=minor``. It bumps "
+"the version and assembles the changelog in a single commit on a new "
+"``vX.Y.Z`` branch. Each pre-release keeps its own changelog section."
 msgstr ""
 
 #: ../../../../CONTRIBUTING.rst:347
-msgid "Open a pull request from the ``vX.Y.Z`` branch to ``main``."
-msgstr ""
-
-#: ../../../../CONTRIBUTING.rst:348
 msgid ""
-"Once the pull request is approved, go to the draft release on GitHub (the "
-"release preparation script will provide a link)."
+"Push that branch and open a pull request against ``main``; the command "
+"prints the exact ``git push`` and ``gh pr create`` lines. Review and merge "
+"it."
 msgstr ""
 
-#: ../../../../CONTRIBUTING.rst:350
+#: ../../../../CONTRIBUTING.rst:349
 msgid ""
-"Review the release notes in the draft release to ensure they look correct."
+"Pull ``main`` and run ``make release-draft``. It creates a **draft** GitHub "
+"release whose notes link to the version's changelog in the docs, using your "
+"GitHub CLI login or ``GH_TOKEN``. The release points at the commit that set "
+"the version, so anything merged after the release PR is left out."
 msgstr ""
 
-#: ../../../../CONTRIBUTING.rst:351
+#: ../../../../CONTRIBUTING.rst:353
 msgid ""
-"If everything looks good, click \"Publish release\" to make the release "
-"official."
-msgstr ""
-
-#: ../../../../CONTRIBUTING.rst:352
-msgid ""
-"Go to the `Release Action <https://github.com/litestar-org/litestar/actions/"
-"workflows/publish.yml>`_ and approve the release workflow if necessary."
-msgstr ""
-
-#: ../../../../CONTRIBUTING.rst:354
-msgid "Check that the release workflow runs successfully."
+"Open the draft release, edit the notes if needed, and click \"Publish "
+"release\". That triggers ``publish.yml``; approve it if prompted and check "
+"that it succeeds."
 msgstr ""
 
 #: ../../../../CONTRIBUTING.rst:356
 msgid ""
-"The version number should follow `semantic versioning <https://semver.org/"
-">`_ and `PEP 440 <https://peps.python.org/pep-0440/>`_."
+"To open the release notes with a hand-written section (news, highlights, "
+"upgrade notes), add ``docs/release-notes/highlights/<version>.md``, for "
+"example ``3.0.0.md``, before cutting the release. Its Markdown content is "
+"placed above the link to the changelog, and the preview shows it. The file "
+"is read for that exact version only, so a pre-release needs its own file."
+msgstr ""
+
+#: ../../../../CONTRIBUTING.rst:361
+msgid ""
+"The release notes end with the current sponsors on GitHub, OpenCollective "
+"and Polar. The GitHub login or ``GH_TOKEN`` needs the ``read:org`` scope, "
+"and Polar needs ``POLAR_TOKEN``, an organization access token with "
+"``subscriptions:read``. A platform that cannot be read is named in the "
+"command's output; add its sponsors to the draft by hand."
+msgstr ""
+
+#: ../../../../CONTRIBUTING.rst:366
+msgid ""
+"While a pre-release is pending, a bump may only continue that line "
+"(``alpha`` / ``beta`` / ``rc``) or finish it (``stable``). Pass an explicit "
+"``version`` to override. Versions follow `semantic versioning <https://"
+"semver.org/>`_, `PEP 440 <https://peps.python.org/pep-0440/>`_ and the "
+"`versioning scheme <https://litestar.dev/about/litestar-releases#version-"
+"numbering>`_."
+msgstr ""
+
+#: ../../../../CONTRIBUTING.rst:372
+msgid "Locally"
+msgstr ""
+
+#: ../../../../CONTRIBUTING.rst:374
+msgid "The same two steps, without touching GitHub:"
+msgstr ""
+
+#: ../../../../CONTRIBUTING.rst:376
+msgid ""
+"make release-preview BUMP=patch        # writes nothing; VERSION=3.0.0rc1 "
+"also works\n"
+"make release-prepare BUMP=patch        # branch + bump + changelog + commit, "
+"no push"
+msgstr ""
+
+#: ../../../../CONTRIBUTING.rst:381
+msgid ""
+"Then push the branch and open the PR; merging it creates the draft release "
+"as above."
 msgstr ""

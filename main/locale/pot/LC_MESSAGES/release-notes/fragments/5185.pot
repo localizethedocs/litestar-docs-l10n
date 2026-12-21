@@ -1,0 +1,40 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Litestar Organization
+# This file is distributed under the same license as the Litestar package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Litestar main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-21 18:41+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../release-notes/fragments/5185.rst:6
+msgid ""
+"Fix a bug that would cause a request parameter typed ``Optional`` or "
+"``Any``, *and* declared without a default *and* annotated as "
+"``required=False`` to receive the ``Empty`` sentinel when that parameter was "
+"missing from the request."
+msgstr ""
+
+#: ../../../release-notes/fragments/5185.rst:10
+msgid ""
+"A parameter annotated ``required=False`` that is consumed by any handler or "
+"dependency, and does not have a default, now "
+"raises :class:`~litestar.exceptions.ImproperlyConfiguredException` at "
+"startup."
+msgstr ""
+
+#: ../../../release-notes/fragments/5185.rst:14
+msgid ""
+"This includes a marker for a parameter also declared as a layer parameter "
+"with ``required=False``. Layer parameters that are *not* consumed are not "
+"affected by this."
+msgstr ""

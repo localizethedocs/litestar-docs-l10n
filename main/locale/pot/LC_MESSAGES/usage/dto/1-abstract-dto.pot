@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Litestar main\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 21:40+0000\n"
+"POT-Creation-Date: 2026-12-21 18:41+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -104,7 +104,7 @@ msgid ""
 "> curl http://127.0.0.1:8000/users -H 'Content-Type: application/json' -d "
 "'{\"name\":\"Litestar User\",\"password\":\"xyz\",\"created_at\":"
 "\"2023-04-24T00:00:00Z\"}'\n"
-"{\"id\":\"a8f219cf-104d-4ada-af92-6502ffa62b9b\",\"name\":\"Litestar User\","
+"{\"id\":\"325f98b9-de98-43e9-ae4c-7f6ff9231179\",\"name\":\"Litestar User\","
 "\"password\":\"xyz\",\"created_at\":\"2023-04-24T00:00:00Z\"}"
 msgstr ""
 
@@ -194,8 +194,8 @@ msgid ""
 "> curl http://127.0.0.1:8000/users -H 'Content-Type: application/json' -d "
 "'{\"name\":\"Litestar User\",\"password\":\"xyz\",\"created_at\":"
 "\"2023-04-24T00:00:00Z\"}'\n"
-"{\"created_at\":\"0001-01-01T00:00:00\",\"id\":\"3378218f-2ceb-4124-92c9-"
-"e4f48ae91b21\",\"name\":\"Litestar User\"}"
+"{\"created_at\":\"0001-01-01T00:00:00\",\"id\":\"9cf8f482-"
+"a080-4744-96fe-28be36abd246\",\"name\":\"Litestar User\"}"
 msgstr ""
 
 #: ../../../usage/dto/1-abstract-dto.rst:53
@@ -390,8 +390,8 @@ msgid ""
 "> curl http://127.0.0.1:8000/users -H 'Content-Type: application/json' -d "
 "'{\"userName\":\"Litestar User\",\"password\":\"xyz\",\"created_at\":"
 "\"2023-04-24T00:00:00Z\"}'\n"
-"{\"created_at\":\"0001-01-01T00:00:00\",\"id\":\"63d8f326-1561-4201-"
-"be48-8b046b1c24ab\",\"userName\":\"Litestar User\"}"
+"{\"created_at\":\"0001-01-01T00:00:00\",\"id\":"
+"\"c11bc4d3-7d24-4d3f-9b56-570a47fac980\",\"userName\":\"Litestar User\"}"
 msgstr ""
 
 #: ../../../usage/dto/1-abstract-dto.rst:113
@@ -444,8 +444,8 @@ msgid ""
 "> curl http://127.0.0.1:8000/users -H 'Content-Type: application/json' -d "
 "'{\"firstName\":\"Litestar User\",\"password\":\"xyz\",\"createdAt\":"
 "\"2023-04-24T00:00:00Z\"}'\n"
-"{\"createdAt\":\"0001-01-01T00:00:00\",\"id\":\"a3c88607-27c9-4270-"
-"af4e-3f4abf6177c7\",\"firstName\":\"Litestar User\"}"
+"{\"createdAt\":\"0001-01-01T00:00:00\",\"id\":\"750d6f59-"
+"e071-44a3-9c69-2c7ca17a0b2f\",\"firstName\":\"Litestar User\"}"
 msgstr ""
 
 #: ../../../usage/dto/1-abstract-dto.rst:121
@@ -739,7 +739,7 @@ msgid ""
 "> curl http://127.0.0.1:8000/users -H 'Content-Type: application/json' -d "
 "'{\"name\":\"Peter\",\"email\": \"peter@example.com\", \"age\":41}'\n"
 "{\"name\":\"Peter\",\"email\":\"peter@example.com\",\"age\":41,\"id\":"
-"\"498e1f0d-1d68-451d-baa2-a5252c74b270\"}"
+"\"b16eda04-5d9b-433b-8695-ea04ebc84f90\"}"
 msgstr ""
 
 #: ../../../usage/dto/1-abstract-dto.rst:198
@@ -808,7 +808,7 @@ msgid ""
 "> curl http://127.0.0.1:8000/users -H 'Content-Type: application/json' -d "
 "'{\"name\":\"Peter\", \"email\": \"peter@example.com\", \"age\":41}'\n"
 "{\"name\":\"Peter\",\"email\":\"peter@example.com\",\"age\":41,\"id\":"
-"\"a42e91bf-0de3-4ce9-a1ad-9274d5f931f8\"}"
+"\"6422bcb0-f1fb-4549-b3cc-62c671e013a1\"}"
 msgstr ""
 
 #: ../../../usage/dto/1-abstract-dto.rst:216
@@ -1426,4 +1426,82 @@ msgid ""
 "The ``Response`` object encapsulates the ``User`` object in its ``content`` "
 "attribute and allows us to configure the response received by the client. In "
 "this case, we add a custom header."
+msgstr ""
+
+#: ../../../usage/dto/1-abstract-dto.rst:413
+msgid "OpenAPI schema names"
+msgstr ""
+
+#: ../../../usage/dto/1-abstract-dto.rst:415
+msgid ""
+"Handlers using the same DTO share its schema, with the name of the schema "
+"depending on how the DTO is declared:"
+msgstr ""
+
+#: ../../../usage/dto/1-abstract-dto.rst:421
+msgid "DTO"
+msgstr ""
+
+#: ../../../usage/dto/1-abstract-dto.rst:422
+msgid "Schema"
+msgstr ""
+
+#: ../../../usage/dto/1-abstract-dto.rst:423
+msgid "``class UserReadDTO(DataclassDTO[User])``"
+msgstr ""
+
+#: ../../../usage/dto/1-abstract-dto.rst:424
+msgid "``UserReadDTOResponseBody``"
+msgstr ""
+
+#: ../../../usage/dto/1-abstract-dto.rst:425
+msgid "``DataclassDTO[User]``"
+msgstr ""
+
+#: ../../../usage/dto/1-abstract-dto.rst:426
+msgid "``UserResponseBody``"
+msgstr ""
+
+#: ../../../usage/dto/1-abstract-dto.rst:427
+msgid "``DataclassDTO[Annotated[User, DTOConfig(exclude={\"password\"})]]``"
+msgstr ""
+
+#: ../../../usage/dto/1-abstract-dto.rst:428
+msgid "``get_user_UserResponseBody``"
+msgstr ""
+
+#: ../../../usage/dto/1-abstract-dto.rst:430
+msgid ""
+"The last one only differs in its config, so its name includes the first "
+"handler it is used on to make it unique. That name changes when the handler "
+"is renamed, or when another handler using the DTO is registered before it."
+msgstr ""
+
+#: ../../../usage/dto/1-abstract-dto.rst:434
+msgid ""
+"When schema names must stay fixed, for example for generated clients, create "
+"an explicit DTO subclass with a distinct name, or with a ``__schema_name__``:"
+msgstr ""
+
+#: ../../../usage/dto/1-abstract-dto.rst:438
+msgid ""
+"class UserReadDTO(DataclassDTO[User]):\n"
+"    __schema_name__ = \"UserRead\"\n"
+"    config = DTOConfig(exclude={\"password\"})"
+msgstr ""
+
+#: ../../../usage/dto/1-abstract-dto.rst:443
+msgid ""
+"``RequestBody`` and ``ResponseBody`` are only added to a ``__schema_name__`` "
+"if the model has fields that are only read or only written. "
+"``__schema_name__``\\ s must be unique: reusing one for two DTOs raises an "
+"exception when the OpenAPI schema is generated."
+msgstr ""
+
+#: ../../../usage/dto/1-abstract-dto.rst:448
+msgid ""
+"Schemas of nested models add the name of their corresponding field, e.g. "
+"``UserResponseBody.address``. DTO classes with the same name are "
+"differentiated by their module name, and additionally a sequence number if "
+"defined in the same module."
 msgstr ""

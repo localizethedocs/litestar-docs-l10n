@@ -1,0 +1,65 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Litestar Organization
+# This file is distributed under the same license as the Litestar package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Litestar main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-21 18:41+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../release-notes/fragments/4311.rst:6
+msgid ""
+"The deprecated ``encoded_headers`` parameter has been removed from the "
+"following classes:"
+msgstr ""
+
+#: ../../../release-notes/fragments/4311.rst:8
+msgid ":class:`~litestar.response.base.ASGIResponse`"
+msgstr ""
+
+#: ../../../release-notes/fragments/4311.rst:9
+msgid ":meth:`~litestar.response.Response.to_asgi_response`"
+msgstr ""
+
+#: ../../../release-notes/fragments/4311.rst:10
+msgid ":class:`~litestar.response.file.ASGIFileResponse`"
+msgstr ""
+
+#: ../../../release-notes/fragments/4311.rst:11
+msgid ":meth:`~litestar.response.File.to_asgi_response`"
+msgstr ""
+
+#: ../../../release-notes/fragments/4311.rst:12
+msgid ":class:`~litestar.response.redirect.ASGIRedirectResponse`"
+msgstr ""
+
+#: ../../../release-notes/fragments/4311.rst:13
+msgid ":meth:`~litestar.response.Redirect.to_asgi_response`"
+msgstr ""
+
+#: ../../../release-notes/fragments/4311.rst:14
+msgid ":class:`~litestar.response.streaming.ASGIStreamingResponse`"
+msgstr ""
+
+#: ../../../release-notes/fragments/4311.rst:15
+msgid ":meth:`~litestar.response.Stream.to_asgi_response`"
+msgstr ""
+
+#: ../../../release-notes/fragments/4311.rst:16
+msgid ":meth:`~litestar.response.Template.to_asgi_response`"
+msgstr ""
+
+#: ../../../release-notes/fragments/4311.rst:18
+msgid ""
+"Existing code still using ``encoded_headers`` should be migrated to using "
+"the ``headers`` parameter instead."
+msgstr ""

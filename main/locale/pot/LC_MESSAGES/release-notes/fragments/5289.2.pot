@@ -1,0 +1,53 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Litestar Organization
+# This file is distributed under the same license as the Litestar package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Litestar main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-21 18:41+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../release-notes/fragments/5289.2.rst:6
+msgid ""
+"A handler or dependency parameter with a parameter marker, named like the "
+"key of a layer parameter given in a mapping, replaces it for that handler, "
+"unless its marker is of the layer parameter's kind and has no arguments "
+"(e.g. ``limit: FromQuery[int]``), which uses the layer's declaration. "
+"Previously:"
+msgstr ""
+
+#: ../../../release-notes/fragments/5289.2.rst:11
+msgid ""
+"Fix a bug that would cause overrides and merging of layer parameter to not "
+"always occur as expected. In particular:"
+msgstr ""
+
+#: ../../../release-notes/fragments/5289.2.rst:14
+msgid ""
+"A marker that only set documentation field, (e.g. ``limit: Annotated[int, "
+"QueryParameter(description=\"...\")]``) was ignored in the OpenAPI schema, "
+"which instead only documented the layer parameter"
+msgstr ""
+
+#: ../../../release-notes/fragments/5289.2.rst:17
+msgid ""
+"A marker of another type, and without arguments declared after a layer "
+"parameter received the value of the layer parameter (e.g. ``limit: "
+"FromHeader[int]`` on a handler with ``parameters={\"limit\": "
+"QueryParameter(annotation=int)}`` would make ``limit`` a query parameter)"
+msgstr ""
+
+#: ../../../release-notes/fragments/5289.2.rst:22
+msgid ""
+"A dependency parameter with the same name as a layer parameter raised an "
+"exception during OpenAPI schema generation"
+msgstr ""

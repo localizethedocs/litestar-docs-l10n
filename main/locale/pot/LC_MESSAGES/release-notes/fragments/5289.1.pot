@@ -1,0 +1,70 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Litestar Organization
+# This file is distributed under the same license as the Litestar package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Litestar main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-21 18:41+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../release-notes/fragments/5289.1.rst:5
+msgid ""
+"``parameters`` on the application, routers, controllers, and route handlers "
+"can now be declared as a sequence, e.g. "
+"``parameters=[QueryParameter(name=\"limit\", annotation=int, gt=0)]``."
+msgstr ""
+
+#: ../../../release-notes/fragments/5289.1.rst:9
+msgid ""
+"Compared to the old declaration, using the mapping's key to refer to both "
+"the name of the parameter on the request, and to determine if any handler on "
+"the layer refers to the same layer parameter via the handler's function "
+"parameter name, the sequence declaration only matches via one canonical "
+"name: That explicit passed to the parameter."
+msgstr ""
+
+#: ../../../release-notes/fragments/5289.1.rst:15
+msgid "As a consequence:"
+msgstr ""
+
+#: ../../../release-notes/fragments/5289.1.rst:17
+msgid ""
+"A parameter declared in a handler or dependency provider will match a "
+"parameter with the same ``name``, either by explicitly declaring a ``name`` "
+"argument, or by using a marker on a function parameter with the same name. "
+"For a layer parameter ``QueryParameter(name=\"limit\"; annotation=int, "
+"gt=0)``, both of these will match it: ``limit: FromQuery[int]``, "
+"``page_size: Annotated[int, QueryParameter(name=\"limit\")]``"
+msgstr ""
+
+#: ../../../release-notes/fragments/5289.1.rst:23
+msgid ""
+"A matching parameter declared in a handler or dependency provider will "
+"override a layer parameter if it defines any constraints itself"
+msgstr ""
+
+#: ../../../release-notes/fragments/5289.1.rst:26
+msgid ""
+"That is to say, layer parameters defined in the new way now behave the same "
+"as any other parameter declaration in Litestar, with the declaration on the "
+"lowest layer always overriding that of layers above it."
+msgstr ""
+
+#: ../../../release-notes/fragments/5289.1.rst:30
+msgid ""
+"Declaring layer parameters as a mapping is deprecated in 3.0, and will be "
+"removed in 4.0."
+msgstr ""
+
+#: ../../../release-notes/fragments/5289.1.rst:34
+msgid ":ref:`usage/routing/parameters:layered parameters`"
+msgstr ""

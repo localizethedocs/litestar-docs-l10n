@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Litestar main\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 21:40+0000\n"
+"POT-Creation-Date: 2026-12-21 18:41+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -212,8 +212,8 @@ msgstr ""
 #: litestar.security.jwt.JWTCookieAuth.verify_expiry:1
 #: litestar.security.jwt.OAuth2PasswordBearerAuth.verify_expiry:1
 #: ../../../../litestar/security/jwt/middleware.py:docstring
-#: litestar.security.jwt.middleware.JWTAuthenticationMiddleware.__init__:23
-#: litestar.security.jwt.middleware.JWTCookieAuthenticationMiddleware.__init__:24
+#: litestar.security.jwt.middleware.JWTAuthenticationMiddleware.__init__:24
+#: litestar.security.jwt.middleware.JWTCookieAuthenticationMiddleware.__init__:25
 #: ../../../../litestar/security/jwt/token.py:docstring
 #: litestar.security.jwt.token.Token.decode:13
 msgid ""
@@ -226,8 +226,8 @@ msgstr ""
 #: litestar.security.jwt.JWTCookieAuth.verify_not_before:1
 #: litestar.security.jwt.OAuth2PasswordBearerAuth.verify_not_before:1
 #: ../../../../litestar/security/jwt/middleware.py:docstring
-#: litestar.security.jwt.middleware.JWTAuthenticationMiddleware.__init__:24
-#: litestar.security.jwt.middleware.JWTCookieAuthenticationMiddleware.__init__:25
+#: litestar.security.jwt.middleware.JWTAuthenticationMiddleware.__init__:25
+#: litestar.security.jwt.middleware.JWTCookieAuthenticationMiddleware.__init__:26
 #: ../../../../litestar/security/jwt/token.py:docstring
 #: litestar.security.jwt.token.Token.decode:15
 msgid ""
@@ -240,8 +240,8 @@ msgstr ""
 #: litestar.security.jwt.JWTCookieAuth.strict_audience:1
 #: litestar.security.jwt.OAuth2PasswordBearerAuth.strict_audience:1
 #: ../../../../litestar/security/jwt/middleware.py:docstring
-#: litestar.security.jwt.middleware.JWTAuthenticationMiddleware.__init__:25
-#: litestar.security.jwt.middleware.JWTCookieAuthenticationMiddleware.__init__:26
+#: litestar.security.jwt.middleware.JWTAuthenticationMiddleware.__init__:26
+#: litestar.security.jwt.middleware.JWTCookieAuthenticationMiddleware.__init__:27
 msgid ""
 "Verify that the value of the ``aud`` (*audience*) claim is a single value, "
 "and not a list of values, and matches ``audience`` exactly. Requires that "
@@ -284,17 +284,12 @@ msgstr ""
 
 #: ../../../../litestar/security/jwt/auth.py:docstring of
 #: litestar.security.jwt.BaseJWTAuth.middleware:1
-msgid ""
-"Create :class:`JWTAuthenticationMiddleware` wrapped "
-"in :class:`DefineMiddleware <.middleware.base.DefineMiddleware>`."
+msgid "Create :class:`JWTAuthenticationMiddleware`."
 msgstr ""
 
 #: ../../../../litestar/security/jwt/auth.py:docstring of
-#: litestar.security.jwt.BaseJWTAuth.middleware:4
-#: litestar.security.jwt.JWTCookieAuth.middleware:8
-#: litestar.security.jwt.OAuth2PasswordBearerAuth.middleware:8
-msgid ""
-"An instance of :class:`DefineMiddleware <.middleware.base.DefineMiddleware>`."
+#: litestar.security.jwt.BaseJWTAuth.middleware:3
+msgid "An instance of :class:`JWTAuthenticationMiddleware`."
 msgstr ""
 
 #: ../../../../litestar/security/jwt/auth.py:docstring of
@@ -451,7 +446,25 @@ msgstr ""
 #: litestar.security.jwt.JWTAuth.exclude:1
 #: litestar.security.jwt.JWTCookieAuth.exclude:1
 #: litestar.security.jwt.OAuth2PasswordBearerAuth.exclude:1
-msgid "A pattern or list of patterns to skip in the authentication middleware."
+msgid ""
+"A pattern or list of patterns to skip in the authentication middleware, "
+"matched against the request path."
+msgstr ""
+
+#: ../../../../litestar/security/jwt/auth.py:docstring of
+#: litestar.security.jwt.JWTAuth.exclude_path_pattern:1
+#: litestar.security.jwt.JWTCookieAuth.exclude_path_pattern:1
+#: litestar.security.jwt.OAuth2PasswordBearerAuth.exclude_path_pattern:1
+msgid ""
+"A pattern or list of patterns to skip in the authentication middleware, "
+"matched against the handler path at startup."
+msgstr ""
+
+#: ../../../../litestar/security/jwt/auth.py:docstring of
+#: litestar.security.jwt.JWTAuth.exclude_path_pattern:4
+#: litestar.security.jwt.JWTCookieAuth.exclude_path_pattern:4
+#: litestar.security.jwt.OAuth2PasswordBearerAuth.exclude_path_pattern:4
+msgid "See :attr:`~litestar.middleware.ASGIMiddleware.exclude_path_pattern`."
 msgstr ""
 
 #: ../../../../litestar/security/jwt/auth.py:docstring of
@@ -524,71 +537,72 @@ msgstr ""
 
 #: ../../../../litestar/security/jwt/middleware.py:docstring of
 #: litestar.security.jwt.middleware.JWTAuthenticationMiddleware.__init__:5
-#: litestar.security.jwt.middleware.JWTCookieAuthenticationMiddleware.__init__:5
-msgid ""
-"An ASGIApp, this value is the next ASGI handler to call in the middleware "
-"stack."
-msgstr ""
-
-#: ../../../../litestar/security/jwt/middleware.py:docstring of
-#: litestar.security.jwt.middleware.JWTAuthenticationMiddleware.__init__:6
-#: litestar.security.jwt.middleware.JWTCookieAuthenticationMiddleware.__init__:7
+#: litestar.security.jwt.middleware.JWTCookieAuthenticationMiddleware.__init__:6
 msgid ""
 "Request header key from which to retrieve the token. E.g. ``Authorization`` "
 "or ``X-Api-Key``."
 msgstr ""
 
 #: ../../../../litestar/security/jwt/middleware.py:docstring of
-#: litestar.security.jwt.middleware.JWTAuthenticationMiddleware.__init__:7
-#: litestar.security.jwt.middleware.JWTCookieAuthenticationMiddleware.__init__:8
-msgid "A pattern or list of patterns to skip."
+#: litestar.security.jwt.middleware.JWTAuthenticationMiddleware.__init__:6
+#: litestar.security.jwt.middleware.JWTCookieAuthenticationMiddleware.__init__:7
+msgid ""
+"A pattern or list of patterns to skip, matched against the request path."
 msgstr ""
 
 #: ../../../../litestar/security/jwt/middleware.py:docstring of
-#: litestar.security.jwt.middleware.JWTAuthenticationMiddleware.__init__:8
-#: litestar.security.jwt.middleware.JWTCookieAuthenticationMiddleware.__init__:9
+#: litestar.security.jwt.middleware.JWTAuthenticationMiddleware.__init__:7
+#: litestar.security.jwt.middleware.JWTCookieAuthenticationMiddleware.__init__:8
+msgid ""
+"A pattern or list of patterns to skip, matched against the handler path at "
+"startup."
+msgstr ""
+
+#: ../../../../litestar/security/jwt/middleware.py:docstring of
+#: litestar.security.jwt.middleware.JWTAuthenticationMiddleware.__init__:9
+#: litestar.security.jwt.middleware.JWTCookieAuthenticationMiddleware.__init__:10
 msgid ""
 "An identifier to use on routes to disable authentication for a particular "
 "route."
 msgstr ""
 
 #: ../../../../litestar/security/jwt/middleware.py:docstring of
-#: litestar.security.jwt.middleware.JWTAuthenticationMiddleware.__init__:9
-#: litestar.security.jwt.middleware.JWTCookieAuthenticationMiddleware.__init__:10
+#: litestar.security.jwt.middleware.JWTAuthenticationMiddleware.__init__:10
+#: litestar.security.jwt.middleware.JWTCookieAuthenticationMiddleware.__init__:11
 msgid "A sequence of http methods that do not require authentication."
 msgstr ""
 
 #: ../../../../litestar/security/jwt/middleware.py:docstring of
-#: litestar.security.jwt.middleware.JWTAuthenticationMiddleware.__init__:10
-#: litestar.security.jwt.middleware.JWTCookieAuthenticationMiddleware.__init__:11
+#: litestar.security.jwt.middleware.JWTAuthenticationMiddleware.__init__:11
+#: litestar.security.jwt.middleware.JWTCookieAuthenticationMiddleware.__init__:12
 msgid ""
 "A function that receives a :class:`Token <.security.jwt.Token>` and returns "
 "a user, which can be any arbitrary value."
 msgstr ""
 
 #: ../../../../litestar/security/jwt/middleware.py:docstring of
-#: litestar.security.jwt.middleware.JWTAuthenticationMiddleware.__init__:12
-#: litestar.security.jwt.middleware.JWTCookieAuthenticationMiddleware.__init__:13
+#: litestar.security.jwt.middleware.JWTAuthenticationMiddleware.__init__:13
+#: litestar.security.jwt.middleware.JWTCookieAuthenticationMiddleware.__init__:14
 msgid "ASGI scopes processed by the authentication middleware."
 msgstr ""
 
 #: ../../../../litestar/security/jwt/middleware.py:docstring of
-#: litestar.security.jwt.middleware.JWTAuthenticationMiddleware.__init__:13
-#: litestar.security.jwt.middleware.JWTCookieAuthenticationMiddleware.__init__:14
+#: litestar.security.jwt.middleware.JWTAuthenticationMiddleware.__init__:14
+#: litestar.security.jwt.middleware.JWTCookieAuthenticationMiddleware.__init__:15
 msgid ""
 "Secret for decoding the JWT. This value should be equivalent to the secret "
 "used to encode it."
 msgstr ""
 
 #: ../../../../litestar/security/jwt/middleware.py:docstring of
-#: litestar.security.jwt.middleware.JWTAuthenticationMiddleware.__init__:15
-#: litestar.security.jwt.middleware.JWTCookieAuthenticationMiddleware.__init__:16
+#: litestar.security.jwt.middleware.JWTAuthenticationMiddleware.__init__:16
+#: litestar.security.jwt.middleware.JWTCookieAuthenticationMiddleware.__init__:17
 msgid "Token class used when encoding / decoding JWTs"
 msgstr ""
 
 #: ../../../../litestar/security/jwt/middleware.py:docstring of
-#: litestar.security.jwt.middleware.JWTAuthenticationMiddleware.__init__:16
-#: litestar.security.jwt.middleware.JWTCookieAuthenticationMiddleware.__init__:17
+#: litestar.security.jwt.middleware.JWTAuthenticationMiddleware.__init__:17
+#: litestar.security.jwt.middleware.JWTCookieAuthenticationMiddleware.__init__:18
 #: ../../../../litestar/security/jwt/token.py:docstring
 #: litestar.security.jwt.token.Token.decode:6
 msgid ""
@@ -597,8 +611,8 @@ msgid ""
 msgstr ""
 
 #: ../../../../litestar/security/jwt/middleware.py:docstring of
-#: litestar.security.jwt.middleware.JWTAuthenticationMiddleware.__init__:19
-#: litestar.security.jwt.middleware.JWTCookieAuthenticationMiddleware.__init__:20
+#: litestar.security.jwt.middleware.JWTAuthenticationMiddleware.__init__:20
+#: litestar.security.jwt.middleware.JWTCookieAuthenticationMiddleware.__init__:21
 #: ../../../../litestar/security/jwt/token.py:docstring
 #: litestar.security.jwt.token.Token.decode:9
 msgid ""
@@ -607,22 +621,22 @@ msgid ""
 msgstr ""
 
 #: ../../../../litestar/security/jwt/middleware.py:docstring of
-#: litestar.security.jwt.middleware.JWTAuthenticationMiddleware.__init__:22
-#: litestar.security.jwt.middleware.JWTCookieAuthenticationMiddleware.__init__:23
+#: litestar.security.jwt.middleware.JWTAuthenticationMiddleware.__init__:23
+#: litestar.security.jwt.middleware.JWTCookieAuthenticationMiddleware.__init__:24
 msgid "Require these claims to be present in the JWT payload"
 msgstr ""
 
 #: ../../../../litestar/security/jwt/middleware.py:docstring of
-#: litestar.security.jwt.middleware.JWTAuthenticationMiddleware.__init__:28
-#: litestar.security.jwt.middleware.JWTCookieAuthenticationMiddleware.__init__:29
+#: litestar.security.jwt.middleware.JWTAuthenticationMiddleware.__init__:29
+#: litestar.security.jwt.middleware.JWTCookieAuthenticationMiddleware.__init__:30
 msgid ""
 "A function that receives a :class:`Token <.security.jwt.Token>` and returns "
 "a boolean indicating whether the token has been revoked."
 msgstr ""
 
 #: ../../../../litestar/security/jwt/middleware.py:docstring of
-#: litestar.security.jwt.middleware.JWTAuthenticationMiddleware.__init__:30
-#: litestar.security.jwt.middleware.JWTCookieAuthenticationMiddleware.__init__:31
+#: litestar.security.jwt.middleware.JWTAuthenticationMiddleware.__init__:31
+#: litestar.security.jwt.middleware.JWTCookieAuthenticationMiddleware.__init__:32
 msgid "A number of potential seconds as a clock error for expired tokens."
 msgstr ""
 
@@ -738,14 +752,15 @@ msgid ""
 msgstr ""
 
 #: ../../../../litestar/security/jwt/auth.py:docstring of
-#: litestar.security.jwt.JWTCookieAuth.middleware:5
-msgid "Create :class:`JWTCookieAuthenticationMiddleware` wrapped in"
+#: litestar.security.jwt.JWTCookieAuth.middleware:1
+#: litestar.security.jwt.OAuth2PasswordBearerAuth.middleware:1
+msgid "Create :class:`JWTCookieAuthenticationMiddleware`."
 msgstr ""
 
 #: ../../../../litestar/security/jwt/auth.py:docstring of
-#: litestar.security.jwt.JWTCookieAuth.middleware:6
-#: litestar.security.jwt.OAuth2PasswordBearerAuth.middleware:6
-msgid ":class:`DefineMiddleware <.middleware.base.DefineMiddleware>`."
+#: litestar.security.jwt.JWTCookieAuth.middleware:3
+#: litestar.security.jwt.OAuth2PasswordBearerAuth.middleware:3
+msgid "An instance of :class:`JWTCookieAuthenticationMiddleware`."
 msgstr ""
 
 #: ../../../../litestar/security/jwt/auth.py:docstring of
@@ -772,7 +787,7 @@ msgid ""
 msgstr ""
 
 #: ../../../../litestar/security/jwt/middleware.py:docstring of
-#: litestar.security.jwt.middleware.JWTCookieAuthenticationMiddleware.__init__:6
+#: litestar.security.jwt.middleware.JWTCookieAuthenticationMiddleware.__init__:5
 msgid ""
 "Cookie name from which to retrieve the token. E.g. ``token`` or "
 "``accessToken``."
@@ -836,11 +851,6 @@ msgstr ""
 #: ../../../../litestar/security/jwt/auth.py:docstring of
 #: litestar.security.jwt.OAuth2PasswordBearerAuth.oauth_scopes:1
 msgid "Oauth Scopes available for the token."
-msgstr ""
-
-#: ../../../../litestar/security/jwt/auth.py:docstring of
-#: litestar.security.jwt.OAuth2PasswordBearerAuth.middleware:5
-msgid "Create ``JWTCookieAuthenticationMiddleware`` wrapped in"
 msgstr ""
 
 #: ../../../../litestar/security/jwt/auth.py:docstring of
