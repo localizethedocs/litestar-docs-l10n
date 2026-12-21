@@ -1,0 +1,39 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Litestar Organization
+# This file is distributed under the same license as the Litestar package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Litestar main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-21 18:41+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../release-notes/fragments/5179.1.rst:7
+msgid ""
+"Only the first ``cookie`` header was parsed "
+"into :attr:`~litestar.connection.ASGIConnection.cookies`. Over HTTP/2 and "
+"HTTP/3 the header may repeat, and browsers send one per cookie, so every "
+"cookie but those in the first header went missing. All ``cookie`` headers "
+"are now parsed, joined with the ``\"; \"`` delimiter :rfc:`9113` "
+"and :rfc:`9114` prescribe."
+msgstr ""
+
+#: ../../../release-notes/fragments/5179.1.rst:13
+msgid ""
+"A cookie name sent more than once now keeps its first value, where it kept "
+"its last one before, following the :rfc:`6265` ordering that serialises the "
+"cookie of the longer path first. Scope a cookie holding a session or a CSRF "
+"token with the ``__Host-`` prefix so that a cookie of the same name, set "
+"under a longer path, cannot take precedence over it. ``cookies`` "
+"of :class:`~litestar.middleware.logging.LoggingMiddleware`'s response log "
+"likewise holds the first of several ``set-cookie`` headers of one name, not "
+"the last."
+msgstr ""

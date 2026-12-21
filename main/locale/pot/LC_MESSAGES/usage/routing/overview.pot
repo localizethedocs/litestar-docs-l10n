@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Litestar main\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 21:40+0000\n"
+"POT-Creation-Date: 2026-12-21 18:41+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -469,10 +469,26 @@ msgid ""
 "If we are sending a request to the above with the url ``/some/sub-path``, "
 "the handler will be invoked and the value of ``scope[\"path\"]`` will equal "
 "``\"/\"``. If we send a request to ``/some/sub-path/abc``, it will also be "
-"invoked,and ``scope[\"path\"]`` will equal ``\"/abc/\"``."
+"invoked,and ``scope[\"path\"]`` will equal ``\"/abc/\"``. For an application "
+"mounted at ``/``, ``scope[\"path\"]`` is the path of the request with a "
+"trailing slash."
 msgstr ""
 
-#: ../../../usage/routing/overview.rst:270
+#: ../../../usage/routing/overview.rst:271
+msgid ""
+"Route handlers can be registered below the path of a mounted application, "
+"including the root path ``/``, and take precedence over it: a request for a "
+"path that is registered for a route handler is handled by Litestar, which "
+"includes responding with a ``404 - Not Found`` if the value of a path "
+"parameter is not of the declared type, and with a ``405 - Method Not "
+"Allowed`` if there is no route handler for the method of the request. All "
+"other requests below the mount path are passed to the mounted application. A "
+"route handler whose path is the mount path followed by a single path "
+"parameter, such as ``/{value:int}`` with an application mounted at ``/``, "
+"cannot be registered."
+msgstr ""
+
+#: ../../../usage/routing/overview.rst:278
 msgid ""
 "The mounted application receives a copy of the ASGI ``scope``, so it cannot "
 "add, replace or remove top-level scope keys seen by the outer application - "
@@ -484,14 +500,14 @@ msgid ""
 "middleware to read."
 msgstr ""
 
-#: ../../../usage/routing/overview.rst:276
+#: ../../../usage/routing/overview.rst:284
 msgid ""
 "Pass ``copy_state=True`` to give the mounted application a shallow copy of "
 "``scope[\"state\"]`` as well, so the host application does not see the "
 "values set by the mounted application."
 msgstr ""
 
-#: ../../../usage/routing/overview.rst:279
+#: ../../../usage/routing/overview.rst:287
 msgid ""
 "Mounting is especially useful when you need to combine components of other "
 "ASGI applications - for example, for third party libraries. The following "
@@ -503,11 +519,11 @@ msgstr ""
 msgid "Click to see an example of mounting a Starlette app"
 msgstr ""
 
-#: ../../../usage/routing/overview.rst:286
+#: ../../../usage/routing/overview.rst:294
 msgid "Mounting a Starlette App"
 msgstr ""
 
-#: ../../../usage/routing/overview.rst:286
+#: ../../../usage/routing/overview.rst:294
 msgid ""
 "from typing import TYPE_CHECKING\n"
 "\n"
@@ -540,21 +556,21 @@ msgid ""
 "app = Litestar(route_handlers=[starlette_app])"
 msgstr ""
 
-#: ../../../usage/routing/overview.rst:290
+#: ../../../usage/routing/overview.rst:298
 msgid "Running the lifespan of a mounted app"
 msgstr ""
 
-#: ../../../usage/routing/overview.rst:292
+#: ../../../usage/routing/overview.rst:300
 msgid ""
 "Setting ``lifespan=True`` on the handler will run the ASGI lifespan protocol "
 "for the mounted application, as part of the host application's lifespan."
 msgstr ""
 
-#: ../../../usage/routing/overview.rst:296
+#: ../../../usage/routing/overview.rst:304
 msgid "Mounting a Litestar app"
 msgstr ""
 
-#: ../../../usage/routing/overview.rst:296
+#: ../../../usage/routing/overview.rst:304
 msgid ""
 "from litestar import Litestar, asgi, get\n"
 "\n"
@@ -570,32 +586,32 @@ msgid ""
 "lifespan=True)(mounted_app)])"
 msgstr ""
 
-#: ../../../usage/routing/overview.rst:299
+#: ../../../usage/routing/overview.rst:307
 msgid ""
 "The mounted application starts after "
 "the :paramref:`~litestar.app.Litestar.on_startup` hooks of the outer "
 "application and shuts down before the outer application does."
 msgstr ""
 
-#: ../../../usage/routing/overview.rst:302
+#: ../../../usage/routing/overview.rst:310
 msgid ""
 "Startup and shutdown failures of the mounted applications will be passed "
 "through, reporting as regular ``lifespan.startup.failed`` / "
 "``lifespan.shutdown.failed`` events to the server."
 msgstr ""
 
-#: ../../../usage/routing/overview.rst:305
+#: ../../../usage/routing/overview.rst:313
 msgid ""
 "Litestar will merge the ``state`` of the ``lifespan`` scope into the outer "
 "application's state. To isolate state of mounted apps, set "
 "``copy_state=True``, which will pass state as a shallow copy."
 msgstr ""
 
-#: ../../../usage/routing/overview.rst:309
+#: ../../../usage/routing/overview.rst:317
 msgid "Why Litestar uses radix based routing"
 msgstr ""
 
-#: ../../../usage/routing/overview.rst:311
+#: ../../../usage/routing/overview.rst:319
 msgid ""
 "The regex matching used by popular frameworks such as Starlette, FastAPI or "
 "Flask is very good at resolving path parameters fast, giving it an advantage "
@@ -609,13 +625,13 @@ msgid ""
 "expense of somewhat slower resolution of path parameters."
 msgstr ""
 
-#: ../../../usage/routing/overview.rst:319
+#: ../../../usage/routing/overview.rst:327
 msgid ""
 "Litestar implements its routing solution that is based on the concept of a "
 "`radix tree <https://en.wikipedia.org/wiki/Radix_tree>`_ or *trie*."
 msgstr ""
 
-#: ../../../usage/routing/overview.rst:322
+#: ../../../usage/routing/overview.rst:330
 msgid ""
 "If you are interested in the technical aspects of the implementation, refer "
 "to `this GitHub issue <https://github.com/litestar-org/litestar/issues/"

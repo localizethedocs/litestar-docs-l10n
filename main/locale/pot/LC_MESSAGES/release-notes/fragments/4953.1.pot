@@ -1,0 +1,73 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Litestar Organization
+# This file is distributed under the same license as the Litestar package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Litestar main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-21 18:41+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../release-notes/fragments/4953.1.rst:7
+msgid ""
+"``ResponseCacheMiddleware`` has been moved from the legacy "
+"``AbstractMiddleware`` base to :class:`~litestar.middleware.ASGIMiddleware`, "
+"as part of migrating all built-in middleware off the legacy bases. It now "
+"lives in ``litestar.middleware._internal``, removing it from the public API."
+msgstr ""
+
+#: ../../../release-notes/fragments/4953.1.rst:13
+msgid ""
+"The move into ``litestar.middleware._internal`` does not affect usage: the "
+"middleware was only ever applied internally by Litestar to begin with."
+msgstr ""
+
+#: ../../../release-notes/fragments/4953.1.rst:16
+msgid ""
+"Applications that configure response caching "
+"through :class:`~litestar.config.response_cache.ResponseCacheConfig` and the "
+"handler-level ``cache`` argument are unaffected -- Litestar constructs the "
+"middleware itself."
+msgstr ""
+
+#: ../../../release-notes/fragments/4953.1.rst:20
+msgid ""
+"Code composing the middleware directly into an ASGI stack must drop the "
+"``app`` argument, pass the settings as keyword arguments rather than a "
+"``ResponseCacheConfig``, and apply the instance to the next ASGI app:"
+msgstr ""
+
+#: ../../../release-notes/fragments/4953.1.rst:25
+msgid ""
+"# before\n"
+"middleware = ResponseCacheMiddleware(app=next_app, "
+"config=response_cache_config)\n"
+"\n"
+"# after\n"
+"middleware = ResponseCacheMiddleware(\n"
+"    default_expiration=response_cache_config.default_expiration,\n"
+"    key_builder=response_cache_config.key_builder,\n"
+"    store=response_cache_config.store,\n"
+"    cache_response_filter=response_cache_config.cache_response_filter,\n"
+")\n"
+"asgi_app = middleware(next_app)"
+msgstr ""
+
+#: ../../../release-notes/fragments/4953.1.rst:38
+msgid ""
+"Since ``ASGIMiddleware.__call__`` returns a closure rather than the "
+"middleware instance, a middleware stack can no longer be introspected by "
+"walking the ``.app`` attribute of each layer."
+msgstr ""
+
+#: ../../../release-notes/fragments/4953.1.rst:43
+msgid ":ref:`asgi-middleware-migration`"
+msgstr ""

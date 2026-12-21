@@ -1,0 +1,40 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Litestar Organization
+# This file is distributed under the same license as the Litestar package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Litestar main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-21 18:41+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../release-notes/fragments/4687.rst:6
+msgid ""
+"Fields typed as ``T | None`` (nullable) without a default value are now "
+"correctly included in the OpenAPI schema's ``required`` array. Previously, "
+"Litestar conflated nullability (the type can be ``None``) with optionality "
+"(having a default value), causing the generated schema to diverge from the "
+"OpenAPI 3.1.0 specification."
+msgstr ""
+
+#: ../../../release-notes/fragments/4687.rst:11
+msgid ""
+"This affected all model types: dataclasses, msgspec Structs, attrs classes, "
+"and Pydantic models. For example, a field ``name: int | None`` with no "
+"default was previously excluded from ``required``; it is now correctly "
+"included."
+msgstr ""
+
+#: ../../../release-notes/fragments/4687.rst:15
+msgid ""
+"Runtime request validation behavior is unchanged — nullable parameters "
+"without defaults were already enforced as required at the validation layer."
+msgstr ""

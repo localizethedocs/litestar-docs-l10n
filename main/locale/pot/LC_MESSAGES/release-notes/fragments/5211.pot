@@ -1,0 +1,37 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Litestar Organization
+# This file is distributed under the same license as the Litestar package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Litestar main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-21 18:41+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../release-notes/fragments/5211.rst:6
+msgid ""
+"Fix a bug that decoded multipart form fields with any Python codec named in "
+"the part's ``charset``. Codecs such as ``punycode`` decode in quadratic time "
+"and blocked the event loop, every unknown charset name was cached for the "
+"lifetime of the process, and an unknown charset or undecodable data caused a "
+"500."
+msgstr ""
+
+#: ../../../release-notes/fragments/5211.rst:11
+msgid ""
+"Only charsets listed in the new ``multipart_form_allowed_charsets`` "
+"parameter of :class:`~litestar.app.Litestar` are accepted now; other "
+"charsets and invalid data return a 400. The default, "
+"``litestar.constants.DEFAULT_MULTIPART_FORM_ALLOWED_CHARSETS``, accepts "
+"UTF-8, ASCII and ISO-8859-1, and any alias Python knows for them. Other "
+"charsets, such as ``windows-1252`` or ``shift_jis``, must now be added "
+"explicitly."
+msgstr ""

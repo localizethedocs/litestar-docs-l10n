@@ -1,0 +1,60 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Litestar Organization
+# This file is distributed under the same license as the Litestar package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Litestar main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-21 18:41+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../release-notes/fragments/5366.1.rst:5
+msgid ""
+"Fix the handling of multipart forms that have a missing or empty file input, "
+"or other fields next to the files:"
+msgstr ""
+
+#: ../../../release-notes/fragments/5366.1.rst:8
+msgid ""
+"Fix ``data: MultipartBody[UploadFile | None] = None`` returning a ``500`` "
+"response for every non-empty form. The route handler now either receives the "
+"file, or the ``None`` default for a missing file."
+msgstr ""
+
+#: ../../../release-notes/fragments/5366.1.rst:11
+msgid ""
+"Fix ``data: MultipartBody[UploadFile]`` returning a ``500`` response if the "
+"form had an empty file input or other fields, but no file, or an empty form "
+"was. All of these now result in a validation error"
+msgstr ""
+
+#: ../../../release-notes/fragments/5366.1.rst:14
+msgid ""
+"Fix ``data: MultipartBody[list[UploadFile]]`` and ``data: "
+"MultipartBody[list[UploadFile] | None] = None`` returning a ``500`` response "
+"if the request had no body or the form was empty. The route handler now "
+"receives the files, and other fields are ignored. If the form or all its "
+"file inputs are empty, an ``list[UploadFile] | None`` will receive ``None``, "
+"and a required list will return the appropriate validation error"
+msgstr ""
+
+#: ../../../release-notes/fragments/5366.1.rst:20
+msgid ""
+"Fix optional file uploads with DTOs returning a ``500`` response. A field "
+"declared as ``UploadFile | None`` or ``list[UploadFile] | None`` now both "
+"receive ``None`` for empty file uploads or forms."
+msgstr ""
+
+#: ../../../release-notes/fragments/5366.1.rst:26
+msgid ""
+":meth:`Request.form() <litestar.connection.Request.form>` now returns "
+"``None`` for empty file inputs, instead of ``\"\"``"
+msgstr ""

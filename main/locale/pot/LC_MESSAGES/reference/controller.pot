@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Litestar main\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 21:40+0000\n"
+"POT-Creation-Date: 2026-12-21 18:41+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -184,6 +184,13 @@ msgstr ""
 msgid ""
 "A mapping of types to callables that transform them into types supported for "
 "serialization."
+msgstr ""
+
+#: ../../../../litestar/controller.py:docstring of
+#: litestar.controller.Controller.upload_file_class:1
+msgid ""
+"A custom subclass of :class:`UploadFile <.datastructures.UploadFile>` to use "
+"in multipart form uploads"
 msgstr ""
 
 #: ../../../../litestar/controller.py:docstring of

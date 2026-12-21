@@ -1,0 +1,84 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Litestar Organization
+# This file is distributed under the same license as the Litestar package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Litestar main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-21 18:41+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../release-notes/fragments/4799.rst:6
+msgid ""
+"Remove the deprecated implicit request parameter declaration. All request "
+"parameters must now be explicitly marked (e.g. "
+"with :data:`~litestar.params.FromQuery`)."
+msgstr ""
+
+#: ../../../release-notes/fragments/4799.rst:14
+msgid "Deprecated"
+msgstr ""
+
+#: ../../../release-notes/fragments/4799.rst:15
+msgid "Use instead"
+msgstr ""
+
+#: ../../../release-notes/fragments/4799.rst:16
+msgid "``def h(name: str)`` *(implicit query parameter)*"
+msgstr ""
+
+#: ../../../release-notes/fragments/4799.rst:17
+msgid "``def h(name: FromQuery[str])``"
+msgstr ""
+
+#: ../../../release-notes/fragments/4799.rst:18
+msgid "``def h(user_id: int)`` *(implicit path parameter)*"
+msgstr ""
+
+#: ../../../release-notes/fragments/4799.rst:19
+msgid "``def h(user_id: FromPath[int])``"
+msgstr ""
+
+#: ../../../release-notes/fragments/4799.rst:20
+msgid "``Annotated[str, Parameter(query=\"alias\")]``"
+msgstr ""
+
+#: ../../../release-notes/fragments/4799.rst:21
+msgid "``Annotated[str, QueryParameter(name=\"alias\")]``"
+msgstr ""
+
+#: ../../../release-notes/fragments/4799.rst:22
+msgid "``Annotated[str, Parameter(header=\"X-API-KEY\")]``"
+msgstr ""
+
+#: ../../../release-notes/fragments/4799.rst:23
+msgid "``Annotated[str, HeaderParameter(name=\"X-API-KEY\")]``"
+msgstr ""
+
+#: ../../../release-notes/fragments/4799.rst:24
+msgid "``Annotated[str, Parameter(cookie=\"session\")]``"
+msgstr ""
+
+#: ../../../release-notes/fragments/4799.rst:25
+msgid "``Annotated[str, CookieParameter(name=\"session\")]``"
+msgstr ""
+
+#: ../../../release-notes/fragments/4799.rst:26
+msgid "``name: str = Parameter(...)`` *(default-value style)*"
+msgstr ""
+
+#: ../../../release-notes/fragments/4799.rst:27
+msgid "``name: Annotated[str, QueryParameter(...)]``"
+msgstr ""
+
+#: ../../../release-notes/fragments/4799.rst:30
+msgid ":doc:`/usage/routing/parameters`"
+msgstr ""

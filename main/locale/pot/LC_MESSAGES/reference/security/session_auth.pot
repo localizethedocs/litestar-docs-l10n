@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Litestar main\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 21:40+0000\n"
+"POT-Creation-Date: 2026-12-21 18:41+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -75,14 +75,30 @@ msgstr ""
 #: ../../../../litestar/security/session_auth/auth.py:docstring of
 #: litestar.security.session_auth.SessionAuth.exclude:1
 #: ../../../../litestar/security/session_auth/middleware.py:docstring
-#: litestar.security.session_auth.middleware.SessionAuthMiddleware.__init__:4
-msgid "A pattern or list of patterns to skip in the authentication middleware."
+#: litestar.security.session_auth.middleware.SessionAuthMiddleware.__init__:3
+msgid ""
+"A pattern or list of patterns to skip in the authentication middleware, "
+"matched against the request path."
+msgstr ""
+
+#: ../../../../litestar/security/session_auth/auth.py:docstring of
+#: litestar.security.session_auth.SessionAuth.exclude_path_pattern:1
+#: ../../../../litestar/security/session_auth/middleware.py:docstring
+#: litestar.security.session_auth.middleware.SessionAuthMiddleware.__init__:5
+msgid ""
+"A pattern or list of patterns to skip in the authentication middleware, "
+"matched against the handler path at startup."
+msgstr ""
+
+#: ../../../../litestar/security/session_auth/auth.py:docstring of
+#: litestar.security.session_auth.SessionAuth.exclude_path_pattern:4
+msgid "See :attr:`~litestar.middleware.ASGIMiddleware.exclude_path_pattern`."
 msgstr ""
 
 #: ../../../../litestar/security/session_auth/auth.py:docstring of
 #: litestar.security.session_auth.SessionAuth.exclude_opt_key:1
 #: ../../../../litestar/security/session_auth/middleware.py:docstring
-#: litestar.security.session_auth.middleware.SessionAuthMiddleware.__init__:6
+#: litestar.security.session_auth.middleware.SessionAuthMiddleware.__init__:8
 msgid ""
 "An identifier to use on routes to disable authentication and authorization "
 "checks for a particular route."
@@ -116,6 +132,31 @@ msgid ""
 msgstr ""
 
 #: ../../../../litestar/security/session_auth/auth.py:docstring of
+#: litestar.security.session_auth.auth.SessionAuth.on_app_init:1
+msgid ""
+"Handle app init by injecting the session middleware, the authentication "
+"middleware, guards etc. into the app."
+msgstr ""
+
+#: ../../../reference/security/session_auth.rst:0
+msgid "Parameters"
+msgstr ""
+
+#: ../../../../litestar/security/session_auth/auth.py:docstring of
+#: litestar.security.session_auth.auth.SessionAuth.on_app_init:3
+msgid "An instance of :class:`AppConfig <.config.app.AppConfig>`"
+msgstr ""
+
+#: ../../../reference/security/session_auth.rst:0
+msgid "Returns"
+msgstr ""
+
+#: ../../../../litestar/security/session_auth/auth.py:docstring of
+#: litestar.security.session_auth.auth.SessionAuth.on_app_init:5
+msgid "The :class:`AppConfig <.config.app.AppConfig>`."
+msgstr ""
+
+#: ../../../../litestar/security/session_auth/auth.py:docstring of
 #: litestar.security.session_auth.SessionAuth.middleware:1
 msgid ""
 "Use this property to insert the config into a middleware list on one of the "
@@ -124,27 +165,39 @@ msgstr ""
 
 #: ../../../../litestar/security/session_auth/auth.py:docstring of
 #: litestar.security.session_auth.SessionAuth.middleware:3
-msgid "Examples"
+msgid ""
+"The session middleware itself is not included: it has to be installed on the "
+"application, before this middleware, which :meth:`on_app_init` does."
 msgstr ""
 
 #: ../../../../litestar/security/session_auth/auth.py:docstring of
 #: litestar.security.session_auth.SessionAuth.middleware:6
+msgid "Examples"
+msgstr ""
+
+#: ../../../../litestar/security/session_auth/auth.py:docstring of
+#: litestar.security.session_auth.SessionAuth.middleware:9
 msgid ""
 "from typing import Any\n"
-"from os import urandom\n"
 "\n"
 "from litestar import Litestar, Request, get\n"
-"from litestar_session import SessionAuth\n"
+"from litestar.connection import ASGIConnection\n"
+"from litestar.middleware.session.server_side import ServerSideSessionConfig\n"
+"from litestar.security.session_auth import SessionAuth\n"
 "\n"
 "\n"
-"async def retrieve_user_from_session(session: dict[str, Any]) -> Any:\n"
+"async def retrieve_user_from_session(\n"
+"    session: dict[str, Any], connection: ASGIConnection\n"
+") -> Any:\n"
 "    # implement logic here to retrieve a ``user`` datum given the session "
 "dictionary\n"
 "    ...\n"
 "\n"
 "\n"
-"session_auth_config = SessionAuth(\n"
-"    secret=urandom(16), retrieve_user_handler=retrieve_user_from_session\n"
+"session_config = ServerSideSessionConfig()\n"
+"session_auth = SessionAuth(\n"
+"    session_backend_config=session_config,\n"
+"    retrieve_user_handler=retrieve_user_from_session,\n"
 ")\n"
 "\n"
 "\n"
@@ -152,18 +205,15 @@ msgid ""
 "def my_handler(request: Request) -> None: ...\n"
 "\n"
 "\n"
-"app = Litestar(route_handlers=[my_handler], "
-"middleware=[session_auth_config.middleware])"
-msgstr ""
-
-#: ../../../reference/security/session_auth.rst:0
-msgid "Returns"
+"app = Litestar(\n"
+"    route_handlers=[my_handler],\n"
+"    middleware=[session_config.middleware, session_auth.middleware],\n"
+")"
 msgstr ""
 
 #: ../../../../litestar/security/session_auth/auth.py:docstring of
-#: litestar.security.session_auth.SessionAuth.middleware:30
-msgid ""
-"An instance of DefineMiddleware including ``self`` as the config kwarg value."
+#: litestar.security.session_auth.SessionAuth.middleware:41
+msgid "An instance of the config's ``authentication_middleware_class``."
 msgstr ""
 
 #: ../../../../litestar/security/session_auth/auth.py:docstring of
@@ -220,32 +270,39 @@ msgstr ""
 msgid "Session based authentication middleware."
 msgstr ""
 
-#: ../../../reference/security/session_auth.rst:0
-msgid "Parameters"
-msgstr ""
-
 #: ../../../../litestar/security/session_auth/middleware.py:docstring of
-#: litestar.security.session_auth.middleware.SessionAuthMiddleware.__init__:3
-msgid ""
-"An ASGIApp, this value is the next ASGI handler to call in the middleware "
-"stack."
-msgstr ""
-
-#: ../../../../litestar/security/session_auth/middleware.py:docstring of
-#: litestar.security.session_auth.middleware.SessionAuthMiddleware.__init__:5
+#: litestar.security.session_auth.middleware.SessionAuthMiddleware.__init__:7
 msgid "A sequence of http methods that do not require authentication."
 msgstr ""
 
 #: ../../../../litestar/security/session_auth/middleware.py:docstring of
-#: litestar.security.session_auth.middleware.SessionAuthMiddleware.__init__:7
+#: litestar.security.session_auth.middleware.SessionAuthMiddleware.__init__:9
 msgid "ASGI scopes processed by the authentication middleware."
 msgstr ""
 
 #: ../../../../litestar/security/session_auth/middleware.py:docstring of
-#: litestar.security.session_auth.middleware.SessionAuthMiddleware.__init__:8
+#: litestar.security.session_auth.middleware.SessionAuthMiddleware.__init__:10
 msgid ""
 "Callable that receives the ``session`` value from the authentication "
 "middleware and returns a ``user`` value."
+msgstr ""
+
+#: ../../../../litestar/security/session_auth/middleware.py:docstring of
+#: litestar.security.session_auth.middleware.SessionAuthMiddleware.__call__:1
+msgid ""
+"Wrap the authentication middleware in an exception handler, so that a failed "
+"authentication is turned into a response by the session middleware's send "
+"wrapper and the session gets cleared."
+msgstr ""
+
+#: ../../../../litestar/security/session_auth/middleware.py:docstring of
+#: litestar.security.session_auth.middleware.SessionAuthMiddleware.__call__:4
+msgid "The next ASGI application in the middleware stack."
+msgstr ""
+
+#: ../../../../litestar/security/session_auth/middleware.py:docstring of
+#: litestar.security.session_auth.middleware.SessionAuthMiddleware.__call__:6
+msgid "The wrapped ASGI application."
 msgstr ""
 
 #: ../../../../litestar/security/session_auth/middleware.py:docstring of

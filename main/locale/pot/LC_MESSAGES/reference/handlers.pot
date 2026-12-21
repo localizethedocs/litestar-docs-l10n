@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Litestar main\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 21:40+0000\n"
+"POT-Creation-Date: 2026-12-21 18:41+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -51,6 +51,45 @@ msgstr ""
 
 #: ../../../../litestar/handlers/__init__.py:docstring of
 #: litestar.handlers.asgi_handlers.asgi:5
+#: ../../../../litestar/handlers/asgi_handlers.py:docstring
+#: litestar.handlers.asgi_handlers.ASGIRouteHandler.__init__:8
+msgid ""
+"A sequence of :class:`Provider <.di.Provider>` instances, or a mapping of "
+"names or types to providers, :class:`Provide <.di.Provide>` instances or "
+"callables.  .. versionadded:: 3.0"
+msgstr ""
+
+#: ../../../../litestar/handlers/__init__.py:docstring of
+#: litestar.handlers.asgi_handlers.asgi:5
+#: litestar.handlers.http_handlers.decorators.delete:24
+#: litestar.handlers.http_handlers.decorators.get:22
+#: litestar.handlers.http_handlers.decorators.head:27
+#: litestar.handlers.http_handlers.decorators.patch:22
+#: litestar.handlers.http_handlers.decorators.post:22
+#: litestar.handlers.http_handlers.decorators.put:22
+#: litestar.handlers.http_handlers.decorators.route:22
+#: litestar.handlers.websocket_handlers.listener.websocket_listener:10
+#: litestar.handlers.websocket_handlers.route_handler.websocket:5
+#: litestar.handlers.websocket_handlers.stream.websocket_stream:18
+#: ../../../../litestar/handlers/asgi_handlers.py:docstring
+#: litestar.handlers.asgi_handlers.ASGIRouteHandler.__init__:8
+#: ../../../../litestar/handlers/base.py:docstring
+#: litestar.handlers.base.BaseRouteHandler.__init__:8
+#: ../../../../litestar/handlers/http_handlers/base.py:docstring
+#: litestar.handlers.http_handlers.base.HTTPRouteHandler.__init__:23
+#: ../../../../litestar/handlers/websocket_handlers/listener.py:docstring
+#: litestar.handlers.WebsocketListener.dependencies:1
+#: litestar.handlers.websocket_handlers.listener.WebsocketListenerRouteHandler.__init__:11
+#: ../../../../litestar/handlers/websocket_handlers/route_handler.py:docstring
+#: litestar.handlers.websocket_handlers.route_handler.WebsocketRouteHandler.__init__:8
+msgid ""
+"A sequence of :class:`Provider <.di.Provider>` instances, or a mapping of "
+"names or types to providers, :class:`Provide <.di.Provide>` instances or "
+"callables."
+msgstr ""
+
+#: ../../../../litestar/handlers/__init__.py:docstring of
+#: litestar.handlers.asgi_handlers.asgi:8
 #: litestar.handlers.http_handlers.decorators.delete:26
 #: litestar.handlers.http_handlers.decorators.get:26
 #: litestar.handlers.http_handlers.decorators.head:31
@@ -62,7 +101,7 @@ msgstr ""
 #: litestar.handlers.websocket_handlers.route_handler.websocket:6
 #: litestar.handlers.websocket_handlers.stream.websocket_stream:19
 #: ../../../../litestar/handlers/asgi_handlers.py:docstring
-#: litestar.handlers.asgi_handlers.ASGIRouteHandler.__init__:8
+#: litestar.handlers.asgi_handlers.ASGIRouteHandler.__init__:11
 #: ../../../../litestar/handlers/base.py:docstring
 #: litestar.handlers.base.BaseRouteHandler.__init__:11
 #: ../../../../litestar/handlers/http_handlers/base.py:docstring
@@ -76,7 +115,7 @@ msgid "A mapping of status codes and/or exception types to handler functions."
 msgstr ""
 
 #: ../../../../litestar/handlers/__init__.py:docstring of
-#: litestar.handlers.asgi_handlers.asgi:6
+#: litestar.handlers.asgi_handlers.asgi:9
 #: litestar.handlers.http_handlers.decorators.delete:27
 #: litestar.handlers.http_handlers.decorators.get:27
 #: litestar.handlers.http_handlers.decorators.head:32
@@ -88,7 +127,7 @@ msgstr ""
 #: litestar.handlers.websocket_handlers.route_handler.websocket:7
 #: litestar.handlers.websocket_handlers.stream.websocket_stream:20
 #: ../../../../litestar/handlers/asgi_handlers.py:docstring
-#: litestar.handlers.asgi_handlers.ASGIRouteHandler.__init__:9
+#: litestar.handlers.asgi_handlers.ASGIRouteHandler.__init__:12
 #: ../../../../litestar/handlers/base.py:docstring
 #: litestar.handlers.base.BaseRouteHandler.__init__:12
 #: ../../../../litestar/handlers/http_handlers/base.py:docstring
@@ -102,7 +141,7 @@ msgid "A sequence of :class:`Guard <.types.Guard>` callables."
 msgstr ""
 
 #: ../../../../litestar/handlers/__init__.py:docstring of
-#: litestar.handlers.asgi_handlers.asgi:7
+#: litestar.handlers.asgi_handlers.asgi:10
 #: litestar.handlers.http_handlers.decorators.delete:31
 #: litestar.handlers.http_handlers.decorators.get:31
 #: litestar.handlers.http_handlers.decorators.head:36
@@ -114,7 +153,7 @@ msgstr ""
 #: litestar.handlers.websocket_handlers.route_handler.websocket:9
 #: litestar.handlers.websocket_handlers.stream.websocket_stream:22
 #: ../../../../litestar/handlers/asgi_handlers.py:docstring
-#: litestar.handlers.asgi_handlers.ASGIRouteHandler.__init__:10
+#: litestar.handlers.asgi_handlers.ASGIRouteHandler.__init__:13
 #: ../../../../litestar/handlers/base.py:docstring
 #: litestar.handlers.base.BaseRouteHandler.__init__:14
 #: ../../../../litestar/handlers/http_handlers/base.py:docstring
@@ -128,7 +167,7 @@ msgid "A string identifying the route handler."
 msgstr ""
 
 #: ../../../../litestar/handlers/asgi_handlers.py:docstring of
-#: litestar.handlers.asgi_handlers.ASGIRouteHandler.__init__:11
+#: litestar.handlers.asgi_handlers.ASGIRouteHandler.__init__:14
 msgid ""
 "A string key mapping of arbitrary values that can be accessed "
 "in :class:`Guards <.types.Guard>` or wherever you have access "
@@ -137,9 +176,9 @@ msgid ""
 msgstr ""
 
 #: ../../../../litestar/handlers/__init__.py:docstring of
-#: litestar.handlers.asgi_handlers.asgi:13
+#: litestar.handlers.asgi_handlers.asgi:16
 #: ../../../../litestar/handlers/asgi_handlers.py:docstring
-#: litestar.handlers.asgi_handlers.ASGIRouteHandler.__init__:14
+#: litestar.handlers.asgi_handlers.ASGIRouteHandler.__init__:17
 msgid ""
 "A boolean dictating whether the handler's paths should be regarded as mount "
 "paths. A mount path accepts its own path and any sub path under it. For "
@@ -149,7 +188,7 @@ msgid ""
 msgstr ""
 
 #: ../../../../litestar/handlers/__init__.py:docstring of
-#: litestar.handlers.asgi_handlers.asgi:11
+#: litestar.handlers.asgi_handlers.asgi:14
 #: litestar.handlers.http_handlers.decorators.delete:45
 #: litestar.handlers.http_handlers.decorators.get:45
 #: litestar.handlers.http_handlers.decorators.head:50
@@ -161,7 +200,7 @@ msgstr ""
 #: litestar.handlers.websocket_handlers.route_handler.websocket:13
 #: litestar.handlers.websocket_handlers.stream.websocket_stream:26
 #: ../../../../litestar/handlers/asgi_handlers.py:docstring
-#: litestar.handlers.asgi_handlers.ASGIRouteHandler.__init__:18
+#: litestar.handlers.asgi_handlers.ASGIRouteHandler.__init__:21
 #: ../../../../litestar/handlers/base.py:docstring
 #: litestar.handlers.base.BaseRouteHandler.__init__:20
 #: ../../../../litestar/handlers/http_handlers/base.py:docstring
@@ -187,7 +226,7 @@ msgstr ""
 #: litestar.handlers.websocket_handlers.listener.websocket_listener:32
 #: litestar.handlers.websocket_handlers.stream.websocket_stream:31
 #: ../../../../litestar/handlers/asgi_handlers.py:docstring
-#: litestar.handlers.asgi_handlers.ASGIRouteHandler.__init__:19
+#: litestar.handlers.asgi_handlers.ASGIRouteHandler.__init__:22
 #: ../../../../litestar/handlers/base.py:docstring
 #: litestar.handlers.base.BaseRouteHandler.__init__:25
 #: ../../../../litestar/handlers/http_handlers/base.py:docstring
@@ -203,9 +242,9 @@ msgid ""
 msgstr ""
 
 #: ../../../../litestar/handlers/__init__.py:docstring of
-#: litestar.handlers.asgi_handlers.asgi:17
+#: litestar.handlers.asgi_handlers.asgi:20
 #: ../../../../litestar/handlers/asgi_handlers.py:docstring
-#: litestar.handlers.asgi_handlers.ASGIRouteHandler.__init__:20
+#: litestar.handlers.asgi_handlers.ASGIRouteHandler.__init__:23
 msgid ""
 "Copy the ASGI 'scope' before calling the wrapped ASGI application. The copy "
 "is shallow, so nested values such as 'scope[\"state\"]' remain shared, "
@@ -214,11 +253,11 @@ msgid ""
 msgstr ""
 
 #: ../../../../litestar/handlers/asgi_handlers.py:docstring of
-#: litestar.handlers.asgi_handlers.ASGIRouteHandler.__init__:23
+#: litestar.handlers.asgi_handlers.ASGIRouteHandler.__init__:26
 #: ../../../../litestar/handlers/base.py:docstring
 #: litestar.handlers.base.BaseRouteHandler.__init__:26
 #: ../../../../litestar/handlers/http_handlers/base.py:docstring
-#: litestar.handlers.http_handlers.base.HTTPRouteHandler.__init__:74
+#: litestar.handlers.http_handlers.base.HTTPRouteHandler.__init__:75
 #: ../../../../litestar/handlers/websocket_handlers/listener.py:docstring
 #: litestar.handlers.websocket_handlers.listener.WebsocketListenerRouteHandler.__init__:36
 #: ../../../../litestar/handlers/websocket_handlers/route_handler.py:docstring
@@ -229,41 +268,41 @@ msgid ""
 msgstr ""
 
 #: ../../../../litestar/handlers/__init__.py:docstring of
-#: litestar.handlers.asgi_handlers.asgi:21
+#: litestar.handlers.asgi_handlers.asgi:24
 #: ../../../../litestar/handlers/asgi_handlers.py:docstring
-#: litestar.handlers.asgi_handlers.ASGIRouteHandler.__init__:25
+#: litestar.handlers.asgi_handlers.ASGIRouteHandler.__init__:28
 msgid ""
 "Run the ASGI lifespan of the wrapped ASGI application during the lifespan of "
 "the Litestar application the handler is registered on"
 msgstr ""
 
 #: ../../../../litestar/handlers/__init__.py:docstring of
-#: litestar.handlers.asgi_handlers.asgi:23
+#: litestar.handlers.asgi_handlers.asgi:26
 #: ../../../../litestar/handlers/asgi_handlers.py:docstring
-#: litestar.handlers.asgi_handlers.ASGIRouteHandler.__init__:27
+#: litestar.handlers.asgi_handlers.ASGIRouteHandler.__init__:30
 msgid ""
 "Copy 'scope[\"state\"]' before calling the wrapped ASGI application. The "
 "copy is shallow. Requires 'copy_scope'"
 msgstr ""
 
 #: ../../../../litestar/handlers/__init__.py:docstring of
-#: litestar.handlers.asgi_handlers.asgi:25
-#: litestar.handlers.http_handlers.decorators.delete:68
-#: litestar.handlers.http_handlers.decorators.get:68
-#: litestar.handlers.http_handlers.decorators.head:73
-#: litestar.handlers.http_handlers.decorators.patch:70
-#: litestar.handlers.http_handlers.decorators.post:70
-#: litestar.handlers.http_handlers.decorators.put:70
-#: litestar.handlers.http_handlers.decorators.route:71
+#: litestar.handlers.asgi_handlers.asgi:28
+#: litestar.handlers.http_handlers.decorators.delete:70
+#: litestar.handlers.http_handlers.decorators.get:70
+#: litestar.handlers.http_handlers.decorators.head:75
+#: litestar.handlers.http_handlers.decorators.patch:72
+#: litestar.handlers.http_handlers.decorators.post:72
+#: litestar.handlers.http_handlers.decorators.put:72
+#: litestar.handlers.http_handlers.decorators.route:72
 #: litestar.handlers.websocket_handlers.listener.websocket_listener:33
 #: litestar.handlers.websocket_handlers.route_handler.websocket:17
 #: litestar.handlers.websocket_handlers.stream.websocket_stream:38
 #: ../../../../litestar/handlers/asgi_handlers.py:docstring
-#: litestar.handlers.asgi_handlers.ASGIRouteHandler.__init__:29
+#: litestar.handlers.asgi_handlers.ASGIRouteHandler.__init__:32
 #: ../../../../litestar/handlers/base.py:docstring
 #: litestar.handlers.base.BaseRouteHandler.__init__:28
 #: ../../../../litestar/handlers/http_handlers/base.py:docstring
-#: litestar.handlers.http_handlers.base.HTTPRouteHandler.__init__:76
+#: litestar.handlers.http_handlers.base.HTTPRouteHandler.__init__:77
 #: ../../../../litestar/handlers/websocket_handlers/listener.py:docstring
 #: litestar.handlers.websocket_handlers.listener.WebsocketListenerRouteHandler.__init__:38
 #: ../../../../litestar/handlers/websocket_handlers/route_handler.py:docstring
@@ -276,19 +315,47 @@ msgid "Raises"
 msgstr ""
 
 #: ../../../../litestar/handlers/asgi_handlers.py:docstring of
-#: litestar.handlers.asgi_handlers.ASGIRouteHandler.__init__:31
+#: litestar.handlers.asgi_handlers.ASGIRouteHandler.__init__:34
 msgid "If ``copy_state`` is set and ``copy_scope`` is not."
 msgstr ""
 
 #: ../../../../litestar/handlers/asgi_handlers.py:docstring of
-#: litestar.handlers.asgi_handlers.ASGIRouteHandler.handle:1
-msgid ""
-"ASGI app that authorizes the connection and then awaits the handler function."
+#: litestar.handlers.asgi_handlers.ASGIRouteHandler.on_registration:1
+#: ../../../../litestar/handlers/base.py:docstring
+#: litestar.handlers.base.BaseRouteHandler.on_registration:1
+#: ../../../../litestar/handlers/http_handlers/base.py:docstring
+#: litestar.handlers.http_handlers.base.HTTPRouteHandler.on_registration:1
+#: ../../../../litestar/handlers/websocket_handlers/listener.py:docstring
+#: litestar.handlers.websocket_handlers.listener.WebsocketListenerRouteHandler.on_registration:1
+#: ../../../../litestar/handlers/websocket_handlers/route_handler.py:docstring
+#: litestar.handlers.websocket_handlers.route_handler.WebsocketRouteHandler.on_registration:1
+msgid "Called once per handler when the app object is instantiated."
 msgstr ""
 
 #: ../../../../litestar/handlers/asgi_handlers.py:docstring of
-#: litestar.handlers.asgi_handlers.ASGIRouteHandler.handle:5
-msgid "The ASGI connection"
+#: litestar.handlers.asgi_handlers.ASGIRouteHandler.on_registration:3
+#: ../../../../litestar/handlers/base.py:docstring
+#: litestar.handlers.base.BaseRouteHandler.on_registration:3
+#: ../../../../litestar/handlers/http_handlers/base.py:docstring
+#: litestar.handlers.http_handlers.base.HTTPRouteHandler.on_registration:3
+#: ../../../../litestar/handlers/websocket_handlers/listener.py:docstring
+#: litestar.handlers.websocket_handlers.listener.WebsocketListenerRouteHandler.on_registration:3
+#: ../../../../litestar/handlers/websocket_handlers/route_handler.py:docstring
+#: litestar.handlers.websocket_handlers.route_handler.WebsocketRouteHandler.on_registration:3
+msgid "The route this handler is being registered on"
+msgstr ""
+
+#: ../../../../litestar/handlers/asgi_handlers.py:docstring of
+#: litestar.handlers.asgi_handlers.ASGIRouteHandler.on_registration:4
+#: ../../../../litestar/handlers/base.py:docstring
+#: litestar.handlers.base.BaseRouteHandler.on_registration:4
+#: ../../../../litestar/handlers/http_handlers/base.py:docstring
+#: litestar.handlers.http_handlers.base.HTTPRouteHandler.on_registration:4
+#: ../../../../litestar/handlers/websocket_handlers/listener.py:docstring
+#: litestar.handlers.websocket_handlers.listener.WebsocketListenerRouteHandler.on_registration:4
+#: ../../../../litestar/handlers/websocket_handlers/route_handler.py:docstring
+#: litestar.handlers.websocket_handlers.route_handler.WebsocketRouteHandler.on_registration:4
+msgid "The application instance"
 msgstr ""
 
 #: ../../../reference/handlers.rst:0
@@ -297,6 +364,7 @@ msgstr ""
 
 #: ../../../../litestar/handlers/asgi_handlers.py:docstring of
 #: litestar.handlers.asgi_handlers.ASGIRouteHandler.handle:7
+#: litestar.handlers.asgi_handlers.ASGIRouteHandler.on_registration:6
 #: ../../../../litestar/handlers/base.py:docstring
 #: litestar.handlers.base.BaseRouteHandler.on_registration:6
 #: ../../../../litestar/handlers/http_handlers/base.py:docstring
@@ -308,6 +376,17 @@ msgstr ""
 #: litestar.handlers.websocket_handlers.route_handler.WebsocketRouteHandler.handle:5
 #: litestar.handlers.websocket_handlers.route_handler.WebsocketRouteHandler.on_registration:6
 msgid "None"
+msgstr ""
+
+#: ../../../../litestar/handlers/asgi_handlers.py:docstring of
+#: litestar.handlers.asgi_handlers.ASGIRouteHandler.handle:1
+msgid ""
+"ASGI app that authorizes the connection and then awaits the handler function."
+msgstr ""
+
+#: ../../../../litestar/handlers/asgi_handlers.py:docstring of
+#: litestar.handlers.asgi_handlers.ASGIRouteHandler.handle:5
+msgid "The ASGI connection"
 msgstr ""
 
 #: ../../../../litestar/handlers/base.py:docstring of
@@ -370,32 +449,6 @@ msgid "The handler function"
 msgstr ""
 
 #: ../../../../litestar/handlers/__init__.py:docstring of
-#: litestar.handlers.http_handlers.decorators.delete:24
-#: litestar.handlers.http_handlers.decorators.get:22
-#: litestar.handlers.http_handlers.decorators.head:27
-#: litestar.handlers.http_handlers.decorators.patch:22
-#: litestar.handlers.http_handlers.decorators.post:22
-#: litestar.handlers.http_handlers.decorators.put:22
-#: litestar.handlers.http_handlers.decorators.route:22
-#: litestar.handlers.websocket_handlers.listener.websocket_listener:10
-#: litestar.handlers.websocket_handlers.route_handler.websocket:5
-#: litestar.handlers.websocket_handlers.stream.websocket_stream:18
-#: ../../../../litestar/handlers/base.py:docstring
-#: litestar.handlers.base.BaseRouteHandler.__init__:8
-#: ../../../../litestar/handlers/http_handlers/base.py:docstring
-#: litestar.handlers.http_handlers.base.HTTPRouteHandler.__init__:23
-#: ../../../../litestar/handlers/websocket_handlers/listener.py:docstring
-#: litestar.handlers.WebsocketListener.dependencies:1
-#: litestar.handlers.websocket_handlers.listener.WebsocketListenerRouteHandler.__init__:11
-#: ../../../../litestar/handlers/websocket_handlers/route_handler.py:docstring
-#: litestar.handlers.websocket_handlers.route_handler.WebsocketRouteHandler.__init__:8
-msgid ""
-"A sequence of :class:`Provider <.di.Provider>` instances, or a mapping of "
-"names or types to providers, :class:`Provide <.di.Provide>` instances or "
-"callables."
-msgstr ""
-
-#: ../../../../litestar/handlers/__init__.py:docstring of
 #: litestar.handlers.http_handlers.decorators.delete:22
 #: litestar.handlers.http_handlers.decorators.get:23
 #: litestar.handlers.http_handlers.decorators.head:28
@@ -439,7 +492,7 @@ msgid "A sequence of :class:`Middleware <.types.Middleware>`."
 msgstr ""
 
 #: ../../../../litestar/handlers/__init__.py:docstring of
-#: litestar.handlers.asgi_handlers.asgi:8
+#: litestar.handlers.asgi_handlers.asgi:11
 #: litestar.handlers.http_handlers.decorators.delete:32
 #: litestar.handlers.http_handlers.decorators.get:32
 #: litestar.handlers.http_handlers.decorators.head:37
@@ -647,39 +700,6 @@ msgstr ""
 #: litestar.handlers.base.BaseRouteHandler.authorize_connection:1
 msgid ""
 "Ensure the connection is authorized by running all the route guards in scope."
-msgstr ""
-
-#: ../../../../litestar/handlers/base.py:docstring of
-#: litestar.handlers.base.BaseRouteHandler.on_registration:1
-#: ../../../../litestar/handlers/http_handlers/base.py:docstring
-#: litestar.handlers.http_handlers.base.HTTPRouteHandler.on_registration:1
-#: ../../../../litestar/handlers/websocket_handlers/listener.py:docstring
-#: litestar.handlers.websocket_handlers.listener.WebsocketListenerRouteHandler.on_registration:1
-#: ../../../../litestar/handlers/websocket_handlers/route_handler.py:docstring
-#: litestar.handlers.websocket_handlers.route_handler.WebsocketRouteHandler.on_registration:1
-msgid "Called once per handler when the app object is instantiated."
-msgstr ""
-
-#: ../../../../litestar/handlers/base.py:docstring of
-#: litestar.handlers.base.BaseRouteHandler.on_registration:3
-#: ../../../../litestar/handlers/http_handlers/base.py:docstring
-#: litestar.handlers.http_handlers.base.HTTPRouteHandler.on_registration:3
-#: ../../../../litestar/handlers/websocket_handlers/listener.py:docstring
-#: litestar.handlers.websocket_handlers.listener.WebsocketListenerRouteHandler.on_registration:3
-#: ../../../../litestar/handlers/websocket_handlers/route_handler.py:docstring
-#: litestar.handlers.websocket_handlers.route_handler.WebsocketRouteHandler.on_registration:3
-msgid "The route this handler is being registered on"
-msgstr ""
-
-#: ../../../../litestar/handlers/base.py:docstring of
-#: litestar.handlers.base.BaseRouteHandler.on_registration:4
-#: ../../../../litestar/handlers/http_handlers/base.py:docstring
-#: litestar.handlers.http_handlers.base.HTTPRouteHandler.on_registration:4
-#: ../../../../litestar/handlers/websocket_handlers/listener.py:docstring
-#: litestar.handlers.websocket_handlers.listener.WebsocketListenerRouteHandler.on_registration:4
-#: ../../../../litestar/handlers/websocket_handlers/route_handler.py:docstring
-#: litestar.handlers.websocket_handlers.route_handler.WebsocketRouteHandler.on_registration:4
-msgid "The application instance"
 msgstr ""
 
 #: ../../../../litestar/handlers/base.py:docstring of
@@ -1105,6 +1125,21 @@ msgstr ""
 msgid "A sequence of string tags that will be appended to the OpenAPI schema."
 msgstr ""
 
+#: ../../../../litestar/handlers/__init__.py:docstring of
+#: litestar.handlers.http_handlers.decorators.delete:67
+#: litestar.handlers.http_handlers.decorators.get:67
+#: litestar.handlers.http_handlers.decorators.head:72
+#: litestar.handlers.http_handlers.decorators.patch:69
+#: litestar.handlers.http_handlers.decorators.post:69
+#: litestar.handlers.http_handlers.decorators.put:69
+#: litestar.handlers.http_handlers.decorators.route:70
+#: ../../../../litestar/handlers/http_handlers/base.py:docstring
+#: litestar.handlers.http_handlers.base.HTTPRouteHandler.__init__:74
+msgid ""
+"A custom subclass of :class:`UploadFile <.datastructures.UploadFile>` to use "
+"in multipart form uploads"
+msgstr ""
+
 #: ../../../../litestar/handlers/http_handlers/base.py:docstring of
 #: litestar.handlers.http_handlers.base.HTTPRouteHandler.resolve_request_class:1
 msgid ""
@@ -1519,14 +1554,14 @@ msgid "Create an :class:`ASGIRouteHandler`."
 msgstr ""
 
 #: ../../../../litestar/handlers/__init__.py:docstring of
-#: litestar.handlers.asgi_handlers.asgi:20
-#: litestar.handlers.http_handlers.decorators.delete:67
-#: litestar.handlers.http_handlers.decorators.get:67
-#: litestar.handlers.http_handlers.decorators.head:72
-#: litestar.handlers.http_handlers.decorators.patch:69
-#: litestar.handlers.http_handlers.decorators.post:69
-#: litestar.handlers.http_handlers.decorators.put:69
-#: litestar.handlers.http_handlers.decorators.route:70
+#: litestar.handlers.asgi_handlers.asgi:23
+#: litestar.handlers.http_handlers.decorators.delete:69
+#: litestar.handlers.http_handlers.decorators.get:69
+#: litestar.handlers.http_handlers.decorators.head:74
+#: litestar.handlers.http_handlers.decorators.patch:71
+#: litestar.handlers.http_handlers.decorators.post:71
+#: litestar.handlers.http_handlers.decorators.put:71
+#: litestar.handlers.http_handlers.decorators.route:71
 #: litestar.handlers.websocket_handlers.route_handler.websocket:16
 msgid "Route handler class instantiated by the decorator"
 msgstr ""

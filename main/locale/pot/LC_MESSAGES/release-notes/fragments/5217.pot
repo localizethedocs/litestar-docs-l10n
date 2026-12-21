@@ -1,0 +1,27 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Litestar Organization
+# This file is distributed under the same license as the Litestar package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Litestar main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-21 18:41+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../release-notes/fragments/5217.rst:5
+msgid ""
+"Fix a bug where a cached response was served before ``before_request`` "
+"hooks, parameter parsing and dependencies ran, so access checks done there "
+"were skipped on a cache hit. The cache is now checked just before the "
+"handler is called, so hooks, parameter validation and dependencies run on "
+"every request. Responses returned before the handler is called, such as a "
+"``before_request`` result or a dependency error, are no longer cached."
+msgstr ""

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Litestar main\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 21:40+0000\n"
+"POT-Creation-Date: 2026-12-21 18:41+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -616,7 +616,7 @@ msgid "``starlite.AbstractMiddleware``"
 msgstr ""
 
 #: ../../../release-notes/whats-new-2.rst:190
-msgid ":class:`.middleware.AbstractMiddleware`"
+msgid "``litestar.middleware.AbstractMiddleware``"
 msgstr ""
 
 #: ../../../release-notes/whats-new-2.rst:192
@@ -632,7 +632,7 @@ msgid "``starlite.MiddlewareProtocol``"
 msgstr ""
 
 #: ../../../release-notes/whats-new-2.rst:194
-msgid ":class:`.middleware.MiddlewareProtocol`"
+msgid "``litestar.middleware.MiddlewareProtocol``"
 msgstr ""
 
 #: ../../../release-notes/whats-new-2.rst:196
@@ -1232,8 +1232,8 @@ msgid ""
 "> curl http://127.0.0.1:8000/users -H 'Content-Type: application/json' -d "
 "'{\"userName\":\"Litestar User\",\"password\":\"xyz\",\"created_at\":"
 "\"2023-04-24T00:00:00Z\"}'\n"
-"{\"created_at\":\"0001-01-01T00:00:00\",\"id\":\"e68c7952-2f9f-4864-a6c2-"
-"f2bb70fa0bdc\",\"userName\":\"Litestar User\"}"
+"{\"created_at\":\"0001-01-01T00:00:00\",\"id\":\"b363fd17-2608-4529-"
+"aab0-2e2778ee1872\",\"userName\":\"Litestar User\"}"
 msgstr ""
 
 #: ../../../release-notes/whats-new-2.rst:478
@@ -1368,8 +1368,8 @@ msgid ""
 "> curl http://127.0.0.1:8000/users -H 'Content-Type: application/json' -d "
 "'{\"name\":\"Litestar User\",\"password\":\"xyz\",\"created_at\":"
 "\"2023-04-24T00:00:00Z\"}'\n"
-"{\"created_at\":\"0001-01-01T00:00:00\",\"id\":\"72ddde50-55cf-4d79-a2a9-"
-"c05d70c8e37a\",\"name\":\"Litestar User\"}"
+"{\"created_at\":\"0001-01-01T00:00:00\",\"id\":\"3fb1948a-b0a7-4134-940d-"
+"c737dcf52957\",\"name\":\"Litestar User\"}"
 msgstr ""
 
 #: ../../../release-notes/whats-new-2.rst:486

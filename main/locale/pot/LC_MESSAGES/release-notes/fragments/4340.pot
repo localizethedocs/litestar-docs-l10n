@@ -1,0 +1,39 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Litestar Organization
+# This file is distributed under the same license as the Litestar package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Litestar main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-21 18:41+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../release-notes/fragments/4340.rst:6
+msgid ""
+"Remove all SQLAlchemy functionality from Litestar. Both "
+"``litestar.contrib.sqlalchemy`` and ``litestar.plugins.sqlalchemy`` modules "
+"have been completely removed. Users must now import directly from "
+"``advanced_alchemy.extensions.litestar``."
+msgstr ""
+
+#: ../../../release-notes/fragments/4340.rst:10
+msgid ""
+"Migration: - ``from litestar.contrib.sqlalchemy import X`` → ``from "
+"advanced_alchemy.extensions.litestar import X`` - ``from "
+"litestar.plugins.sqlalchemy import Y`` → ``from "
+"advanced_alchemy.extensions.litestar import Y``"
+msgstr ""
+
+#: ../../../release-notes/fragments/4340.rst:14
+msgid ""
+"This completes the separation of concerns, with advanced-alchemy being the "
+"sole provider of SQLAlchemy integration for Litestar."
+msgstr ""

@@ -1,0 +1,41 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Litestar Organization
+# This file is distributed under the same license as the Litestar package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Litestar main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-21 18:41+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../release-notes/fragments/5281.rst:5
+msgid ""
+"With ``arbitrary_channels_allowed=True``, "
+"the :class:`~litestar.channels.plugin.ChannelsPlugin` kept an entry for "
+"every channel name ever subscribed to, and every unsubscribe iterated over "
+"all of them. A channel that was not passed to ``channels`` is now removed "
+"once its last subscriber unsubscribes."
+msgstr ""
+
+#: ../../../release-notes/fragments/5281.rst:11
+msgid ""
+"If subscribing failed, because the backend raised, the history could not be "
+"fetched or one of several channels was unknown, the new subscriber stayed "
+"registered and the channel was never subscribed to on the backend again. The "
+"subscriber is now removed and the error is raised as before; subscribers of "
+"the same channel that were subscribing at the same time are not affected."
+msgstr ""
+
+#: ../../../release-notes/fragments/5281.rst:17
+msgid ""
+"Unsubscribing from a channel that is not known no longer raises a "
+"``KeyError``."
+msgstr ""

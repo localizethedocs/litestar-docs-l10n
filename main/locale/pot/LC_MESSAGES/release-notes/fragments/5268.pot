@@ -1,0 +1,93 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Litestar Organization
+# This file is distributed under the same license as the Litestar package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Litestar main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-21 18:41+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../release-notes/fragments/5268.rst:6
+msgid ""
+"Fix a bug where every handler using a DTO added its own copy of the DTO's "
+"schemas to the OpenAPI components, under names that were dependent on the "
+"handler, and on other application instances created within the same process."
+msgstr ""
+
+#: ../../../release-notes/fragments/5268.rst:10
+msgid "Handlers using the same DTO now share schemas."
+msgstr ""
+
+#: ../../../release-notes/fragments/5268.rst:12
+msgid ""
+"For data returned by a handler named e.g. ``get_user``, the names would be:"
+msgstr ""
+
+#: ../../../release-notes/fragments/5268.rst:14
+msgid "``class UserDTO(DataclassDTO[User])``: ``UserDTOResponseBody``"
+msgstr ""
+
+#: ../../../release-notes/fragments/5268.rst:15
+msgid "``DataclassDTO[User]``: ``UserResponseBody``"
+msgstr ""
+
+#: ../../../release-notes/fragments/5268.rst:16
+msgid ""
+"``DataclassDTO[Annotated[User, DTOConfig(exclude={\"id\"})]]``: "
+"``get_user_UserResponseBody``. Only the config tells this DTO apart from "
+"others for ``User``, so the name includes the first handler using it"
+msgstr ""
+
+#: ../../../release-notes/fragments/5268.rst:20
+msgid "For data received by a handler, they get a ``RequestBody`` suffix."
+msgstr ""
+
+#: ../../../release-notes/fragments/5268.rst:22
+msgid "Other minor issues fixed as a side-effect:"
+msgstr ""
+
+#: ../../../release-notes/fragments/5268.rst:24
+msgid ""
+"Nested models of the same type getting names that contain the module path of "
+"the handler. They are now named after their field."
+msgstr ""
+
+#: ../../../release-notes/fragments/5268.rst:26
+msgid ""
+"A DTO with a ``__schema_name__`` using one schema for received and returned "
+"data, even if the model has read-only or write-only fields. "
+"``__schema_name__ = \"Account\"`` now creates ``AccountRequestBody`` and "
+"``AccountResponseBody``, and ``Account`` for any other usage"
+msgstr ""
+
+#: ../../../release-notes/fragments/5268.rst:30
+msgid ""
+"Two DTOs with the same ``__schema_name__`` both being documented with the "
+"schema of the first one. Generating the OpenAPI schema now raises "
+"an :exc:`~litestar.exceptions.ImproperlyConfiguredException` for a "
+"``__schema_name__`` conflict"
+msgstr ""
+
+#: ../../../release-notes/fragments/5268.rst:34
+msgid ""
+"Two types with the same module and name both being documented with the "
+"schema of the first one, e.g. a ``Model`` defined in a function ``make`` "
+"that is called twice. Their schemas now include a sequence number, e.g. "
+"``make.Model`` and ``make.Model_2``"
+msgstr ""
+
+#: ../../../release-notes/fragments/5268.rst:41
+msgid ""
+"This changes the schema names of DTOs, and with them the names of the types "
+"in clients generated from the OpenAPI schema, which is why this is marked a "
+"breaking change"
+msgstr ""

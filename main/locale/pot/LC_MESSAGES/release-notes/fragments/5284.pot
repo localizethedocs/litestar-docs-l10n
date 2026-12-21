@@ -1,0 +1,31 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Litestar Organization
+# This file is distributed under the same license as the Litestar package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Litestar main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-21 18:41+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../release-notes/fragments/5284.rst:5
+msgid ""
+"PostgreSQL truncates channel names to 63 bytes. "
+"With :class:`~litestar.channels.backends.psycopg.PsycoPgChannelsBackend`, an "
+"event published to a longer name was delivered to the subscribers of the "
+"truncated name, and not to its own; "
+"with :class:`~litestar.channels.backends.asyncpg.AsyncPgChannelsBackend`, "
+"the subscribers of a longer name never received anything. Both backends now "
+"raise a :exc:`~litestar.channels.plugin.ChannelsException` when subscribing "
+"or publishing to a channel name that is longer than 63 bytes or contains a "
+"NUL character, at which psycopg also cut the name. A channel passed to "
+"``channels`` with such a name raises on startup."
+msgstr ""

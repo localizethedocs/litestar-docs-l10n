@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Litestar main\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 21:40+0000\n"
+"POT-Creation-Date: 2026-12-21 18:41+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -23,205 +23,181 @@ msgstr ""
 
 #: ../../../usage/security/guards.rst:4
 msgid ""
-"Guards are :term:`callables <python:callable>` that receive two arguments - "
-"``connection``, which is the :class:`Request <.connection.Request>` "
-"or :class:`WebSocket <.connection.WebSocket>` instance (both sub-classes "
-"of :class:`~.connection.ASGIConnection`), and ``route_handler``, which is a "
-"copy of the :class:`~.handlers.BaseRouteHandler`. Their role is to "
-"*authorize* the request by verifying that the connection is allowed to reach "
-"the endpoint handler in question. If verification fails, the guard should "
-"raise an :exc:`HTTPException`, usually "
-"a :class:`~.exceptions.PermissionDeniedException` with a ``status_code`` of "
-"``403``."
+"Guards are a part of Litestar's security primitives, and are functions that "
+"are always executed before a request is processed. As part of Litestar's "
+"layered architecture, they can be declared on any component."
 msgstr ""
 
-#: ../../../usage/security/guards.rst:10
+#: ../../../usage/security/guards.rst:8
 msgid ""
-"To illustrate this we will implement a rudimentary role based authorization "
-"system in our Litestar app. As we have done for ``authentication``, we will "
-"assume that we added some sort of persistence layer without actually "
-"specifying it in the example."
+"Guards do not have a return value, but signal failure by raising "
+"an :exc:`HTTPException`."
+msgstr ""
+
+#: ../../../usage/security/guards.rst:11
+msgid "There are two flavours of guards:"
+msgstr ""
+
+#: ../../../usage/security/guards.rst:13
+msgid ""
+"Composable guards, created using the :func:`~litestar.security.guard` "
+"decorator"
 msgstr ""
 
 #: ../../../usage/security/guards.rst:14
 msgid ""
-"We begin by creating an :class:`~enum.Enum` with two roles - ``consumer`` "
-"and ``admin``:"
+"Simple guards: Callables with the signature ``[ASGIConnection, "
+"BaseRouteHandler]``"
 msgstr ""
 
-#: ../../../usage/security/guards.rst:17
-msgid "Defining the enum ``UserRole``"
-msgstr ""
-
-#: ../../../usage/security/guards.rst:17
+#: ../../../usage/security/guards.rst:16
 msgid ""
-"class UserRole(StrEnum):\n"
-"    CONSUMER = \"consumer\"\n"
-"    ADMIN = \"admin\""
+"The main difference between the two is that composable guards can take part "
+"in dependency injection, as well as contribute parameters to the OpenAPI "
+"schema."
 msgstr ""
 
-#: ../../../usage/security/guards.rst:21
-msgid "Our ``User`` model will now look like this:"
-msgstr ""
-
-#: ../../../usage/security/guards.rst:24
-msgid "User model for role based authorization"
-msgstr ""
-
-#: ../../../usage/security/guards.rst:24
+#: ../../../usage/security/guards.rst:22
 msgid ""
-"class User(BaseModel):\n"
-"    id: UUID4\n"
-"    role: UserRole\n"
-"\n"
-"    @property\n"
-"    def is_admin(self) -> bool:\n"
-"        \"\"\"Determines whether the user is an admin user\"\"\"\n"
-"        return self.role == UserRole.ADMIN"
+"Guards are cumulative, and will always run. Unlike other parameters, guards "
+"defined on multiple layers cannot override one another, and a guard declared "
+"multiple times will also run multiple times."
 msgstr ""
 
 #: ../../../usage/security/guards.rst:28
-msgid ""
-"Given that the ``User`` model has a ``role`` property we can use it to "
-"authorize a request. Let us create a guard that only allows admin users to "
-"access certain route handlers and then add it to a route handler function:"
+msgid "Request parameters"
 msgstr ""
 
-#: ../../../usage/security/guards.rst:33
+#: ../../../usage/security/guards.rst:30
 msgid ""
-"Defining the guard ``admin_user_guard`` used to authorize certain route "
-"handlers"
+"Composable guards can declare request parameters in the same way handlers or "
+"dependency providers do. They may not however declare a request body, and "
+"reading the request's body through "
+"e.g. :meth:`~litestar.connection.Request.body` is discouraged."
 msgstr ""
 
-#: ../../../usage/security/guards.rst:33
+#: ../../../usage/security/guards.rst:34
 msgid ""
-"def admin_user_guard(connection: ASGIConnection, _: BaseRouteHandler) -> "
-"None:\n"
-"    if not connection.user.is_admin:\n"
+"Request parameters on guards are validated in isolation, and behave "
+"differently on a validation failure. If a parameter fails validation, a "
+"``401`` response will be sent instead of a ``400``, and that response will "
+"not include any validation error details, as to not disclose information to "
+"unauthenticated users."
+msgstr ""
+
+#: ../../../usage/security/guards.rst:41
+msgid "Dependency injection"
+msgstr ""
+
+#: ../../../usage/security/guards.rst:43
+msgid ""
+"Composable guards can take part in dependency injection, in the same way "
+"handlers do. Their dependencies will run in the same ``handler`` context as "
+"the handler's, so dependencies resolved in a guard will be re-used for "
+"dependencies resolved in the handler."
+msgstr ""
+
+#: ../../../usage/security/guards.rst:50
+msgid "Basic example"
+msgstr ""
+
+#: ../../../usage/security/guards.rst:54
+msgid "A guard and a route handler taking the same dependency"
+msgstr ""
+
+#: ../../../usage/security/guards.rst:54
+msgid ""
+"import dataclasses\n"
+"from typing import Annotated\n"
+"\n"
+"from litestar import Litestar, get\n"
+"from litestar.di import TypeDependency\n"
+"from litestar.exceptions import NotAuthorizedException, "
+"PermissionDeniedException\n"
+"from litestar.params import HeaderParameter\n"
+"from litestar.security.guards import guard\n"
+"\n"
+"\n"
+"@dataclasses.dataclass\n"
+"class User:\n"
+"    name: str\n"
+"    is_admin: bool\n"
+"\n"
+"\n"
+"class UserRepository:\n"
+"    def __init__(self) -> None:\n"
+"        self._users = {\n"
+"            \"alice-token\": User(name=\"alice\", is_admin=True),\n"
+"            \"bob-token\": User(name=\"bob\", is_admin=False),\n"
+"        }\n"
+"\n"
+"    def get_by_token(self, token: str) -> User | None:\n"
+"        return self._users.get(token)\n"
+"\n"
+"    def list_names(self) -> list[str]:\n"
+"        return sorted(user.name for user in self._users.values())\n"
+"\n"
+"\n"
+"@guard()\n"
+"async def admin_guard(\n"
+"    token: Annotated[str, HeaderParameter(name=\"X-API-Token\")],\n"
+"    users: TypeDependency[UserRepository],\n"
+") -> None:\n"
+"    user = users.get_by_token(token)\n"
+"    if user is None:\n"
+"        raise NotAuthorizedException()\n"
+"    if not user.is_admin:\n"
 "        raise PermissionDeniedException()\n"
-"@post(path=\"/user\", guards=[admin_user_guard], sync_to_thread=False)\n"
-"def create_user(data: JSONBody[User]) -> User:"
-msgstr ""
-
-#: ../../../usage/security/guards.rst:37
-msgid "Here, the ``admin_user_guard`` guard checks if the user is an admin."
-msgstr ""
-
-#: ../../../usage/security/guards.rst:39
-msgid ""
-"The connection has a `user` object attached to it thanks to the JWT "
-"middleware, see :doc:`authentication </usage/security/jwt>` and in "
-"particular the :meth:`JWTAuth.retrieve_user_handler` method."
-msgstr ""
-
-#: ../../../usage/security/guards.rst:42
-msgid ""
-"Thus, only an admin user would be able to send a post request to the "
-"``create_user`` handler."
-msgstr ""
-
-#: ../../../usage/security/guards.rst:45
-msgid "Guard scopes"
-msgstr ""
-
-#: ../../../usage/security/guards.rst:47
-msgid ""
-"Guards are part of Litestar's :ref:`layered architecture <usage/"
-"applications:layered architecture>` and can be declared on all layers of the "
-"app - the Litestar instance, routers, controllers, and individual route "
-"handlers:"
-msgstr ""
-
-#: ../../../usage/security/guards.rst:51
-msgid "Declaring guards on different layers of the app"
-msgstr ""
-
-#: ../../../usage/security/guards.rst:51
-msgid ""
-"def my_guard(connection: ASGIConnection, handler: BaseRouteHandler) -> "
-"None: ...\n"
 "\n"
 "\n"
-"# controller\n"
-"class UserController(Controller):\n"
-"    path = \"/user\"\n"
-"    guards = [my_guard]\n"
+"@get(\"/users\", guards=[admin_guard])\n"
+"async def list_users(users: TypeDependency[UserRepository]) -> list[str]:\n"
+"    return users.list_names()\n"
 "\n"
 "\n"
-"# router\n"
-"admin_router = Router(path=\"admin\", route_handlers=[UserController], "
-"guards=[my_guard])\n"
-"\n"
-"# app"
-msgstr ""
-
-#: ../../../usage/security/guards.rst:55
-msgid ""
-"The placement of guards within the Litestar application depends on the scope "
-"and level of access control needed:"
-msgstr ""
-
-#: ../../../usage/security/guards.rst:57
-msgid "Should restrictions apply to individual route handlers?"
-msgstr ""
-
-#: ../../../usage/security/guards.rst:58
-msgid "Is the access control intended for all actions within a controller?"
+"app = Litestar([list_users], dependencies={UserRepository: UserRepository})"
 msgstr ""
 
 #: ../../../usage/security/guards.rst:59
-msgid "Are you aiming to secure all routes managed by a specific router?"
+msgid "Simple guards"
 msgstr ""
 
-#: ../../../usage/security/guards.rst:60
-msgid "Or do you need to enforce access control across the entire application?"
-msgstr ""
-
-#: ../../../usage/security/guards.rst:62
+#: ../../../usage/security/guards.rst:61
 msgid ""
-"As you can see in the above examples - ``guards`` is a :class:`list`. This "
-"means you can add **multiple** guards at every layer. "
-"Unlike :doc:`dependencies </usage/dependency-injection>` , guards do not "
-"override each other but are rather *cumulative*. This means that you can "
-"define guards on different layers of your app, and they will combine."
+"A simple guard is called with the connection and the route handler. They "
+"cannot take part in dependency injection, request parameter validation, or "
+"OpenAPI schema generation:"
 msgstr ""
 
-#: ../../../usage/security/guards.rst:68
+#: ../../../usage/security/guards.rst:66
+msgid "A guard reading an option of its route handler"
+msgstr ""
+
+#: ../../../usage/security/guards.rst:66
 msgid ""
-"If guards are placed at the controller or the app level, they **will** be "
-"executed on all ``OPTIONS`` requests as well. For more details, including a "
-"workaround, refer https://github.com/litestar-org/litestar/issues/2314."
-msgstr ""
-
-#: ../../../usage/security/guards.rst:73
-msgid "The route handler \"opt\" key"
-msgstr ""
-
-#: ../../../usage/security/guards.rst:75
-msgid ""
-"Occasionally there might be a need to set some values on the route handler "
-"itself - these can be permissions, or some other flag. This can be achieved "
-"with :ref:`the opts kwarg <handler_opts>` of route handler"
-msgstr ""
-
-#: ../../../usage/security/guards.rst:78
-msgid ""
-"To illustrate this let us say we want to have an endpoint that is guarded by "
-"a \"secret\" token, to which end we create the following guard:"
-msgstr ""
-
-#: ../../../usage/security/guards.rst:82
-msgid ""
-"def secret_token_guard(connection: ASGIConnection, route_handler: "
-"BaseRouteHandler) -> None:\n"
-"    if (\n"
-"        route_handler.opt.get(\"secret\")\n"
-"        and not connection.headers.get(\"Secret-Header\", \"\") == "
-"route_handler.opt[\"secret\"]\n"
-"    ):\n"
-"        raise PermissionDeniedException()\n"
+"from litestar import Litestar, get\n"
+"from litestar.connection import ASGIConnection\n"
+"from litestar.exceptions import NotAuthorizedException\n"
+"from litestar.handlers import BaseRouteHandler\n"
 "\n"
 "\n"
-"@get(path=\"/secret\", guards=[secret_token_guard], opt={\"secret\": "
-"environ.get(\"SECRET\")})"
+"def secret_token_guard(\n"
+"    connection: ASGIConnection,\n"
+"    route_handler: BaseRouteHandler,\n"
+") -> None:\n"
+"    if connection.headers.get(\"Secret-Header\") != "
+"route_handler.opt[\"secret\"]:\n"
+"        raise NotAuthorizedException()\n"
+"\n"
+"\n"
+"@get(\n"
+"    \"/secret\",\n"
+"    guards=[secret_token_guard],\n"
+"    opt={\"secret\": \"super-secret\"},\n"
+")\n"
+"async def secret_endpoint() -> str:\n"
+"    return \"secret\"\n"
+"\n"
+"\n"
+"app = Litestar([secret_endpoint])"
 msgstr ""

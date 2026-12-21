@@ -1,0 +1,45 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Litestar Organization
+# This file is distributed under the same license as the Litestar package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Litestar main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-21 18:41+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../release-notes/fragments/4998.rst:7
+msgid ""
+"``CSRFMiddleware`` has been moved from the legacy ``MiddlewareProtocol`` "
+"base to :class:`~litestar.middleware.ASGIMiddleware`, as part of migrating "
+"all built-in middleware off the legacy bases. It now lives in "
+"``litestar.middleware._internal``. This removes the "
+"``litestar.middleware.csrf`` module, including the ``generate_csrf_token`` "
+"and ``generate_csrf_hash`` helpers, from the public API."
+msgstr ""
+
+#: ../../../release-notes/fragments/4998.rst:13
+msgid ""
+"Applications that configure CSRF protection "
+"through :class:`~litestar.config.csrf.CSRFConfig` are unaffected, since "
+"Litestar constructs the middleware itself, via a ``from_config`` classmethod "
+"on the middleware."
+msgstr ""
+
+#: ../../../release-notes/fragments/4998.rst:18
+msgid ""
+":attr:`~litestar.config.csrf.CSRFConfig.exclude` patterns are still matched "
+"against the request path. The "
+"new :attr:`~litestar.config.csrf.CSRFConfig.exclude_path_pattern` matches "
+"against the handler's path (e.g. ``/user/{user_id:int}``) instead; handlers "
+"excluded this way, or via ``exclude_from_csrf``, bypass the middleware "
+"entirely at startup rather than per request."
+msgstr ""

@@ -1,0 +1,75 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Litestar Organization
+# This file is distributed under the same license as the Litestar package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Litestar main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-21 18:41+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../reference/security/guards.rst:2
+msgid "guards"
+msgstr ""
+
+#: ../../../../litestar/security/guards.py:docstring of
+#: litestar.security.guards.ComposableGuard:1
+msgid "A guard whose callable takes dependencies"
+msgstr ""
+
+#: ../../../../litestar/security/guards.py:docstring of
+#: litestar.security.guards.ComposableGuard.__init__:1
+msgid "Create a guard from ``fn``."
+msgstr ""
+
+#: ../../../../litestar/security/guards.py:docstring of
+#: litestar.security.guards.ComposableGuard.__init__:3
+msgid ""
+"The parameters of ``fn`` are declared like those of a route handler "
+"function: the connection by a type annotation, dependencies and request "
+"parameters by their markers."
+msgstr ""
+
+#: ../../../reference/security/guards.rst:0
+msgid "Parameters"
+msgstr ""
+
+#: ../../../../litestar/security/guards.py:docstring of
+#: litestar.security.guards.ComposableGuard.__init__:6
+msgid "The callable authorizing a connection"
+msgstr ""
+
+#: ../../../../litestar/security/guards.py:docstring of
+#: litestar.security.guards.ComposableGuard.__init__:7
+msgid "Whether a synchronous ``fn`` runs in a worker thread"
+msgstr ""
+
+#: ../../../../litestar/security/guards.py:docstring of
+#: litestar.security.guards.ComposableGuard.injection_target:1
+msgid "The guard's callable as an ``InjectionTarget``"
+msgstr ""
+
+#: ../../../../litestar/security/guards.py:docstring of
+#: litestar.security.guards.ComposableGuard.__call__:1
+msgid "Call the guard's callable"
+msgstr ""
+
+#: ../../../../litestar/security/guards.py:docstring of
+#: litestar.security.guards.guard:1
+msgid "A decorator wrapping the callable into a :class:`ComposableGuard`."
+msgstr ""
+
+#: ../../../../litestar/security/guards.py:docstring of
+#: litestar.security.guards.guard:3
+msgid ""
+"Whether a synchronous callable runs in a worker thread; "
+"see :class:`ComposableGuard`"
+msgstr ""

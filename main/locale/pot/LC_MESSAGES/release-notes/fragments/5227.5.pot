@@ -1,0 +1,29 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Litestar Organization
+# This file is distributed under the same license as the Litestar package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Litestar main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-21 18:41+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../release-notes/fragments/5227.5.rst:6
+msgid ""
+"Fix a bug that would overwrite a request parameter in a handler with "
+"dependency of the same name. Request parameters now follow the same rule as "
+"dependencies: Last declared wins. Since a parameter in a handler is always "
+"declared last, it will always win against a dependency of the same name."
+msgstr ""
+
+#: ../../../release-notes/fragments/5227.5.rst:11
+msgid "The OpenAPI schema already documented this correctly."
+msgstr ""

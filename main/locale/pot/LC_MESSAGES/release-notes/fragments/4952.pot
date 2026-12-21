@@ -1,0 +1,65 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Litestar Organization
+# This file is distributed under the same license as the Litestar package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Litestar main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-21 18:41+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../release-notes/fragments/4952.rst:7
+msgid ""
+"``CORSMiddleware`` has been moved from the legacy ``AbstractMiddleware`` "
+"base to :class:`~litestar.middleware.ASGIMiddleware`, as part of migrating "
+"all built-in middleware off the legacy bases."
+msgstr ""
+
+#: ../../../release-notes/fragments/4952.rst:11
+msgid ""
+"Applications that configure CORS "
+"through :class:`~litestar.config.cors.CORSConfig` are unaffected -- Litestar "
+"constructs the middleware itself."
+msgstr ""
+
+#: ../../../release-notes/fragments/4952.rst:15
+msgid ""
+"Code instantiating the middleware directly must drop the ``app`` argument, "
+"pass the settings as keyword arguments rather than a ``CORSConfig``, and "
+"apply the instance to the next ASGI app:"
+msgstr ""
+
+#: ../../../release-notes/fragments/4952.rst:20
+msgid ""
+"# before\n"
+"middleware = CORSMiddleware(app=next_app, config=cors_config)\n"
+"\n"
+"# after\n"
+"middleware = CORSMiddleware(allow_origins=cors_config.allow_origins, ...)\n"
+"asgi_app = middleware(next_app)"
+msgstr ""
+
+#: ../../../release-notes/fragments/4952.rst:28
+msgid ""
+"The settings are copied on construction, so mutating ``CORSConfig`` after "
+"the application has been created no longer affects the middleware."
+msgstr ""
+
+#: ../../../release-notes/fragments/4952.rst:31
+msgid ""
+"Since ``ASGIMiddleware.__call__`` returns a closure rather than the "
+"middleware instance, a middleware stack can no longer be introspected by "
+"walking the ``.app`` attribute of each layer."
+msgstr ""
+
+#: ../../../release-notes/fragments/4952.rst:36
+msgid ":ref:`asgi-middleware-migration`"
+msgstr ""

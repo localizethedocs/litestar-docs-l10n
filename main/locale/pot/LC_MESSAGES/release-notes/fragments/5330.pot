@@ -1,0 +1,33 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Litestar Organization
+# This file is distributed under the same license as the Litestar package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Litestar main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-21 18:41+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../release-notes/fragments/5330.rst:6
+msgid ""
+"The ``repr`` of :class:`~litestar.params.KwargDefinition` and its "
+"subclasses, such as :class:`~litestar.params.QueryParameter`, and of the "
+"classes in :mod:`litestar.openapi.spec` no longer includes the fields that "
+"are set to their default value: ``repr(QueryParameter(ge=3))`` is now "
+"``QueryParameter(ge=3)`` instead of a listing of all of its fields. Fields "
+"declared with a ``default_factory`` are always included."
+msgstr ""
+
+#: ../../../release-notes/fragments/5330.rst:13
+msgid ""
+"This also fixes creating an :class:`~litestar.openapi.spec.open_api.OpenAPI` "
+"without ``servers``, which raised a :exc:`TypeError`."
+msgstr ""

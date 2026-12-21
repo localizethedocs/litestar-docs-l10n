@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Litestar main\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 21:40+0000\n"
+"POT-Creation-Date: 2026-12-21 18:41+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -1174,18 +1174,26 @@ msgstr ""
 #: litestar.testing.helpers.create_async_test_client:124
 #: litestar.testing.helpers.create_test_client:125
 msgid ""
-"An optional subclass of :class:`WebSocket <.connection.WebSocket>` to use "
-"for websocket connections."
+"A custom subclass of :class:`UploadFile <.datastructures.UploadFile>` to use "
+"in multipart form uploads"
 msgstr ""
 
 #: ../../../../litestar/testing/__init__.py:docstring of
 #: litestar.testing.helpers.create_async_test_client:126
 #: litestar.testing.helpers.create_test_client:127
-msgid "An iterable of experimental features to enable"
+msgid ""
+"An optional subclass of :class:`WebSocket <.connection.WebSocket>` to use "
+"for websocket connections."
 msgstr ""
 
 #: ../../../../litestar/testing/__init__.py:docstring of
 #: litestar.testing.helpers.create_async_test_client:128
+#: litestar.testing.helpers.create_test_client:129
+msgid "An iterable of experimental features to enable"
+msgstr ""
+
+#: ../../../../litestar/testing/__init__.py:docstring of
+#: litestar.testing.helpers.create_async_test_client:130
 msgid ""
 "An instance of :class:`AsyncTestClient <litestar.testing.AsyncTestClient>` "
 "with a created app instance."
@@ -1215,7 +1223,7 @@ msgid ""
 msgstr ""
 
 #: ../../../../litestar/testing/__init__.py:docstring of
-#: litestar.testing.helpers.create_test_client:129
+#: litestar.testing.helpers.create_test_client:131
 msgid ""
 "An instance of :class:`TestClient <.testing.TestClient>` with a created app "
 "instance."
@@ -1224,7 +1232,7 @@ msgstr ""
 #: ../../../../litestar/testing/__init__.py:docstring of
 #: litestar.testing.client.subprocess_client.subprocess_async_client:1
 msgid ""
-"Provides an async httpx2 client for a litestar app launched in a subprocess."
+"Provides an async httpx client for a litestar app launched in a subprocess."
 msgstr ""
 
 #: ../../../../litestar/testing/__init__.py:docstring of
@@ -1252,5 +1260,5 @@ msgstr ""
 #: ../../../../litestar/testing/__init__.py:docstring of
 #: litestar.testing.client.subprocess_client.subprocess_sync_client:1
 msgid ""
-"Provides a sync httpx2 client for a litestar app launched in a subprocess."
+"Provides a sync httpx client for a litestar app launched in a subprocess."
 msgstr ""

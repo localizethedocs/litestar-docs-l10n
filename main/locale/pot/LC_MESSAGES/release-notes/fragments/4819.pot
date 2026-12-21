@@ -1,0 +1,78 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Litestar Organization
+# This file is distributed under the same license as the Litestar package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Litestar main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-21 18:41+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../release-notes/fragments/4819.rst:6
+msgid ""
+"Remove declaring parameter and body metadata through default values and "
+"setting defaults inside markers."
+msgstr ""
+
+#: ../../../release-notes/fragments/4819.rst:9
+msgid ""
+"The ``default`` keyword has been removed from ``Parameter`` and ``Body``, "
+"along with the underlying ``KwargDefinition.default`` field. Passing it now "
+"raises a ``TypeError``."
+msgstr ""
+
+#: ../../../release-notes/fragments/4819.rst:12
+msgid ""
+"Using a ``QueryParameter`` / ``HeaderParameter`` / ``PathParameter`` / "
+"``CookieParameter`` or ``Body`` marker as a parameter *default value* (for "
+"example ``data: Foo = Body(...)`` or ``param: int = QueryParameter(...)``) "
+"now raises an exception"
+msgstr ""
+
+#: ../../../release-notes/fragments/4819.rst:17
+msgid "**Migration**"
+msgstr ""
+
+#: ../../../release-notes/fragments/4819.rst:19
+msgid ""
+"If metadata is declared on the marker, move the marker into ``Annotated``:"
+msgstr ""
+
+#: ../../../release-notes/fragments/4819.rst:21
+msgid ""
+"``data: Foo = Body(min_items=2)`` becomes ``data: Annotated[Foo, "
+"Body(min_items=2)]``"
+msgstr ""
+
+#: ../../../release-notes/fragments/4819.rst:22
+msgid ""
+"``param: int = QueryParameter(gt=1)`` becomes ``param: Annotated[int, "
+"QueryParameter(gt=1)]``"
+msgstr ""
+
+#: ../../../release-notes/fragments/4819.rst:24
+msgid ""
+"For the unconstrained case the dedicated markers can be used as a shorthand, "
+"e.g. ``JSONBody[Foo]``, ``MsgPackBody[Foo]``, ``MultipartBody[Foo]`` or "
+"``URLEncodedBody[Foo]`` for bodies, and ``FromQuery[int]``, "
+"``FromHeader[int]``, ``FromCookie[int]`` or ``FromPath[int]`` for parameters."
+msgstr ""
+
+#: ../../../release-notes/fragments/4819.rst:29
+msgid ""
+"Hoist defaults set inside ``Annotated`` into the parameter default: ``param: "
+"Annotated[int, QueryParameter(default=5)]`` becomes ``param: Annotated[int, "
+"QueryParameter(...)] = 5``."
+msgstr ""
+
+#: ../../../release-notes/fragments/4819.rst:34
+msgid ":doc:`/usage/routing/parameters`"
+msgstr ""
