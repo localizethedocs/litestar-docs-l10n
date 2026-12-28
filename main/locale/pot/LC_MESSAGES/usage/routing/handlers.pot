@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Litestar main\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 21:40+0000\n"
+"POT-Creation-Date: 2026-12-28 19:25+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -469,7 +469,7 @@ msgid ""
 "\n"
 "@patch(path=\"/resources/{pk:int}\", dto=PartialResourceDTO)\n"
 "async def partially_update_resource(\n"
-"   data: JSONBody[DTOData[PartialResourceDTO]], pk: FromPath[int]\n"
+"   data: JSONBody[DTOData[Resource]], pk: FromPath[int]\n"
 ") -> Resource: ...\n"
 "\n"
 "\n"
@@ -800,12 +800,12 @@ msgid ""
 "{handler_name} was found\")\n"
 "\n"
 "    # handler_index == { \"paths\": [\"/\"], \"handler\": ..., "
-"\"qualname\": ... }\n"
+"\"identifier\": ... }\n"
 "    # do something with the handler index below, e.g. send a redirect "
 "response to the handler, or access\n"
 "    # handler.opt and some values stored there etc.\n"
 "\n"
-"    return Redirect(path=handler_index[0])\n"
+"    return Redirect(path=handler_index[\"paths\"][0])\n"
 "\n"
 "\n"
 "@get(\"/redirect/{param_value:int}\", name=\"five\")\n"
@@ -814,35 +814,39 @@ msgid ""
 "    return Redirect(path=path)\n"
 "\n"
 "\n"
-"app = Litestar(route_handlers=[handler_one, handler_two, handler_three])"
+"app = Litestar(\n"
+"    route_handlers=[handler_one, handler_two, handler_three, handler_four, "
+"handler_five]\n"
+")"
 msgstr ""
 
-#: ../../../usage/routing/handlers.rst:454
+#: ../../../usage/routing/handlers.rst:456
 msgid ""
 "As a convenience, you can also pass the route handler directly "
 "to :meth:`~.app.Litestar.route_reverse`:"
 msgstr ""
 
-#: ../../../usage/routing/handlers.rst:457
+#: ../../../usage/routing/handlers.rst:459
 msgid ""
 "Directly retrieving a route handler's path from a reference to that handler"
 msgstr ""
 
-#: ../../../usage/routing/handlers.rst:457
+#: ../../../usage/routing/handlers.rst:459
 msgid ""
 "from litestar import Litestar, get\n"
 "\n"
 "\n"
-"@get(\"/abc\", name=\"one\")\n"
+"@get(\"/abc\")\n"
 "def handler_one() -> None:\n"
 "    pass\n"
 "\n"
-"app = Litestar(route_handlers=[handler])\n"
+"\n"
+"app = Litestar(route_handlers=[handler_one])\n"
 "\n"
 "app.route_reverse(handler_one)  # Returns \"/abc\""
 msgstr ""
 
-#: ../../../usage/routing/handlers.rst:471
+#: ../../../usage/routing/handlers.rst:474
 msgid ""
 ":meth:`~.app.Litestar.route_reverse` will "
 "raise :exc:`~.exceptions.NoRouteMatchFoundException` if a route with the "
@@ -854,7 +858,7 @@ msgid ""
 "and pass the result to :meth:`~.app.Litestar.route_reverse`."
 msgstr ""
 
-#: ../../../usage/routing/handlers.rst:478
+#: ../../../usage/routing/handlers.rst:481
 msgid ""
 "If handler has multiple paths attached to "
 "it, :meth:`~.app.Litestar.route_reverse` will return the path that consumes "
@@ -862,13 +866,13 @@ msgid ""
 "function."
 msgstr ""
 
-#: ../../../usage/routing/handlers.rst:482
+#: ../../../usage/routing/handlers.rst:485
 msgid ""
 "Using the :meth:`~.app.Litestar.route_reverse` method to build a URL path "
 "for a route handler"
 msgstr ""
 
-#: ../../../usage/routing/handlers.rst:482
+#: ../../../usage/routing/handlers.rst:485
 msgid ""
 "from litestar import get, Request\n"
 "from litestar.params import FromPath\n"
@@ -898,7 +902,7 @@ msgid ""
 "   return f\"{path_optional} {path_partial} {path_full}\""
 msgstr ""
 
-#: ../../../usage/routing/handlers.rst:508
+#: ../../../usage/routing/handlers.rst:511
 msgid ""
 "When a handler is associated with multiple routes having identical "
 "path :term:`parameters <parameter>` (e.g., an indexed handler registered "
@@ -908,7 +912,7 @@ msgid ""
 "these conditions is **strongly** advised against."
 msgstr ""
 
-#: ../../../usage/routing/handlers.rst:513
+#: ../../../usage/routing/handlers.rst:516
 msgid ""
 "If you have access to a :class:`~.connection.Request` instance, you can "
 "perform reverse lookups using "
@@ -916,24 +920,24 @@ msgid ""
 "to :meth:`~.app.Litestar.route_reverse`, but returns an absolute URL."
 msgstr ""
 
-#: ../../../usage/routing/handlers.rst:520
+#: ../../../usage/routing/handlers.rst:523
 msgid "Adding arbitrary metadata to handlers"
 msgstr ""
 
-#: ../../../usage/routing/handlers.rst:522
+#: ../../../usage/routing/handlers.rst:525
 msgid ""
 "All route handler :term:`decorators <decorator>` accept a key called ``opt`` "
 "which accepts a :term:`dictionary <dict>` of arbitrary values, e.g.,"
 msgstr ""
 
-#: ../../../usage/routing/handlers.rst:526
-#: ../../../usage/routing/handlers.rst:542
+#: ../../../usage/routing/handlers.rst:529
+#: ../../../usage/routing/handlers.rst:545
 msgid ""
 "Adding arbitrary metadata to a route handler through the "
 "``opt`` :term:`kwarg <argument>`"
 msgstr ""
 
-#: ../../../usage/routing/handlers.rst:526
+#: ../../../usage/routing/handlers.rst:529
 msgid ""
 "from litestar import get\n"
 "\n"
@@ -942,7 +946,7 @@ msgid ""
 "def handler() -> None: ..."
 msgstr ""
 
-#: ../../../usage/routing/handlers.rst:534
+#: ../../../usage/routing/handlers.rst:537
 msgid ""
 "This dictionary can be accessed by a :doc:`route guard </usage/security/"
 "guards>`, or by accessing "
@@ -951,14 +955,14 @@ msgid ""
 "scope <litestar.types.Scope>` object directly."
 msgstr ""
 
-#: ../../../usage/routing/handlers.rst:538
+#: ../../../usage/routing/handlers.rst:541
 msgid ""
 "Building on ``opt``, you can pass any arbitrary :term:`kwarg <argument>` to "
 "the route handler :term:`decorator`, and it will be automatically set as a "
 "key in the ``opt`` dictionary:"
 msgstr ""
 
-#: ../../../usage/routing/handlers.rst:542
+#: ../../../usage/routing/handlers.rst:545
 msgid ""
 "from litestar import get\n"
 "\n"
@@ -970,7 +974,7 @@ msgid ""
 "assert handler.opt[\"my_key\"] == \"some-value\""
 msgstr ""
 
-#: ../../../usage/routing/handlers.rst:553
+#: ../../../usage/routing/handlers.rst:556
 msgid ""
 "You can specify the ``opt`` :term:`dictionary <dict>` at all layers of your "
 "application. On specific route handlers, on a controller, a router, and even "
@@ -978,25 +982,25 @@ msgid ""
 "applications:layered architecture>`"
 msgstr ""
 
-#: ../../../usage/routing/handlers.rst:557
+#: ../../../usage/routing/handlers.rst:560
 msgid ""
 "The resulting :term:`dictionary <dict>` is constructed by merging ``opt`` "
 "dictionaries of all layers. If multiple layers define the same key, the "
 "value from the closest layer to the response handler will take precedence."
 msgstr ""
 
-#: ../../../usage/routing/handlers.rst:563
+#: ../../../usage/routing/handlers.rst:566
 msgid "Signature :term:`namespace`"
 msgstr ""
 
-#: ../../../usage/routing/handlers.rst:565
+#: ../../../usage/routing/handlers.rst:568
 msgid ""
 "Litestar produces a model of the arguments to any handler or dependency "
 "function, called a \"signature model\" which is used for parsing and "
 "validation of raw data to be injected into the function."
 msgstr ""
 
-#: ../../../usage/routing/handlers.rst:568
+#: ../../../usage/routing/handlers.rst:571
 msgid ""
 "Building the model requires inspection of the names and types of the "
 "signature parameters at runtime, and so it is necessary for the types to be "
@@ -1005,17 +1009,17 @@ msgid ""
 "against."
 msgstr ""
 
-#: ../../../usage/routing/handlers.rst:572
+#: ../../../usage/routing/handlers.rst:575
 msgid ""
 "For example, the name ``Model`` is *not* available at runtime in the "
 "following snippet:"
 msgstr ""
 
-#: ../../../usage/routing/handlers.rst:575
+#: ../../../usage/routing/handlers.rst:578
 msgid "A route handler with a type that is not available at runtime"
 msgstr ""
 
-#: ../../../usage/routing/handlers.rst:575
+#: ../../../usage/routing/handlers.rst:578
 msgid ""
 "from __future__ import annotations\n"
 "\n"
@@ -1034,7 +1038,7 @@ msgid ""
 "        return data"
 msgstr ""
 
-#: ../../../usage/routing/handlers.rst:593
+#: ../../../usage/routing/handlers.rst:596
 msgid ""
 "In this example, Litestar will be unable to generate the signature model "
 "because the type ``Model`` does not exist in the module scope at runtime. We "
@@ -1042,11 +1046,11 @@ msgid ""
 "example:"
 msgstr ""
 
-#: ../../../usage/routing/handlers.rst:596
+#: ../../../usage/routing/handlers.rst:599
 msgid "Silencing linters for a type that is not available at runtime"
 msgstr ""
 
-#: ../../../usage/routing/handlers.rst:596
+#: ../../../usage/routing/handlers.rst:599
 msgid ""
 "from __future__ import annotations\n"
 "\n"
@@ -1058,18 +1062,18 @@ msgid ""
 "from domain import Model  # noqa: TCH002"
 msgstr ""
 
-#: ../../../usage/routing/handlers.rst:609
+#: ../../../usage/routing/handlers.rst:612
 msgid ""
 "However, this approach can get tedious; as an alternative, Litestar accepts "
 "a ``signature_types`` sequence at every :ref:`layer <layered-architecture>` "
 "of the application, as demonstrated in the following example:"
 msgstr ""
 
-#: ../../../usage/routing/handlers.rst:613
+#: ../../../usage/routing/handlers.rst:616
 msgid "This module defines our domain type in some central place."
 msgstr ""
 
-#: ../../../usage/routing/handlers.rst:613
+#: ../../../usage/routing/handlers.rst:616
 msgid ""
 "from __future__ import annotations\n"
 "\n"
@@ -1082,20 +1086,20 @@ msgid ""
 "    b: str"
 msgstr ""
 
-#: ../../../usage/routing/handlers.rst:616
+#: ../../../usage/routing/handlers.rst:619
 msgid ""
 "This module defines our controller, note that we do not import ``Model`` "
 "into the runtime :term:`namespace`, nor do we require any directives to "
 "control behavior of linters."
 msgstr ""
 
-#: ../../../usage/routing/handlers.rst:620
+#: ../../../usage/routing/handlers.rst:623
 msgid ""
 "This module defines our controller without importing ``Model`` into the "
 "runtime namespace."
 msgstr ""
 
-#: ../../../usage/routing/handlers.rst:620
+#: ../../../usage/routing/handlers.rst:623
 msgid ""
 "from __future__ import annotations\n"
 "\n"
@@ -1114,20 +1118,20 @@ msgid ""
 "        return data"
 msgstr ""
 
-#: ../../../usage/routing/handlers.rst:623
+#: ../../../usage/routing/handlers.rst:626
 msgid ""
 "Finally, we ensure that our application knows that when it encounters the "
 "name \"Model\" when parsing signatures, that it should reference our domain "
 "``Model`` type."
 msgstr ""
 
-#: ../../../usage/routing/handlers.rst:627
+#: ../../../usage/routing/handlers.rst:630
 msgid ""
 "Ensuring the application knows how to resolve the ``Model`` type when "
 "parsing signatures."
 msgstr ""
 
-#: ../../../usage/routing/handlers.rst:627
+#: ../../../usage/routing/handlers.rst:630
 msgid ""
 "from __future__ import annotations\n"
 "\n"
@@ -1139,7 +1143,7 @@ msgid ""
 "app = Litestar(route_handlers=[MyController], signature_types=[Model])"
 msgstr ""
 
-#: ../../../usage/routing/handlers.rst:630
+#: ../../../usage/routing/handlers.rst:633
 msgid ""
 "If you want to map your type to a name that is different from its "
 "``__name__`` attribute, you can use "
@@ -1148,64 +1152,64 @@ msgid ""
 "Model})``."
 msgstr ""
 
-#: ../../../usage/routing/handlers.rst:634
+#: ../../../usage/routing/handlers.rst:637
 msgid ""
 "This enables import patterns like ``from domain.foo import Model as "
 "FooModel`` inside ``if TYPE_CHECKING`` blocks."
 msgstr ""
 
-#: ../../../usage/routing/handlers.rst:637
+#: ../../../usage/routing/handlers.rst:640
 msgid "Default signature :term:`namespace`"
 msgstr ""
 
-#: ../../../usage/routing/handlers.rst:639
+#: ../../../usage/routing/handlers.rst:642
 msgid ""
 "Litestar automatically adds some names to the signature :term:`namespace` "
 "when parsing signature models in order to support injection of "
 "the :ref:`handler-function-kwargs`."
 msgstr ""
 
-#: ../../../usage/routing/handlers.rst:642
+#: ../../../usage/routing/handlers.rst:645
 msgid "These names are:"
 msgstr ""
 
-#: ../../../usage/routing/handlers.rst:644
+#: ../../../usage/routing/handlers.rst:647
 msgid "``Headers``"
 msgstr ""
 
-#: ../../../usage/routing/handlers.rst:645
+#: ../../../usage/routing/handlers.rst:648
 msgid "``ImmutableState``"
 msgstr ""
 
-#: ../../../usage/routing/handlers.rst:646
+#: ../../../usage/routing/handlers.rst:649
 msgid "``Receive``"
 msgstr ""
 
-#: ../../../usage/routing/handlers.rst:647
+#: ../../../usage/routing/handlers.rst:650
 msgid "``Request``"
 msgstr ""
 
-#: ../../../usage/routing/handlers.rst:648
+#: ../../../usage/routing/handlers.rst:651
 msgid "``Scope``"
 msgstr ""
 
-#: ../../../usage/routing/handlers.rst:649
+#: ../../../usage/routing/handlers.rst:652
 msgid "``Send``"
 msgstr ""
 
-#: ../../../usage/routing/handlers.rst:650
+#: ../../../usage/routing/handlers.rst:653
 msgid "``State``"
 msgstr ""
 
-#: ../../../usage/routing/handlers.rst:651
+#: ../../../usage/routing/handlers.rst:654
 msgid "``WebSocket``"
 msgstr ""
 
-#: ../../../usage/routing/handlers.rst:652
+#: ../../../usage/routing/handlers.rst:655
 msgid "``WebSocketScope``"
 msgstr ""
 
-#: ../../../usage/routing/handlers.rst:654
+#: ../../../usage/routing/handlers.rst:657
 msgid ""
 "The import of any of these names can be safely left inside an ``if "
 "TYPE_CHECKING:`` block without any configuration required."

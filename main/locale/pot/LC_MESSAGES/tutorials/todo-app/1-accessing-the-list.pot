@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Litestar main\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-19 17:13+0000\n"
+"POT-Creation-Date: 2026-12-28 19:25+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -106,7 +106,7 @@ msgstr ""
 
 #: ../../../tutorials/todo-app/1-accessing-the-list.rst:25
 msgid ""
-"Because the ``get_list`` function has been annotated  with ``List[Dict[str, "
+"Because the ``get_list`` function has been annotated  with ``list[dict[str, "
 "Union[str, bool]]]``, Litestar infers that you want the data returned from "
 "it to be serialized as JSON:"
 msgstr ""
@@ -121,8 +121,8 @@ msgstr ""
 
 #: ../../../tutorials/todo-app/1-accessing-the-list.rst:38
 msgid ""
-"To make your life a little easier, you can transform this example by using :"
-"py:mod:`dataclasses` instead of plain dictionaries:"
+"To make your life a little easier, you can transform this example by "
+"using :py:mod:`dataclasses` instead of plain dictionaries:"
 msgstr ""
 
 #: ../../../tutorials/todo-app/1-accessing-the-list.rst:40
@@ -170,10 +170,10 @@ msgstr ""
 
 #: ../../../tutorials/todo-app/1-accessing-the-list.rst:54
 msgid ""
-"In addition to dataclasses, Litestar supports many more types such as :class:"
-"`TypedDict <typing.TypedDict>`, :class:`NamedTuple <typing.NamedTuple>`, "
-"`Pydantic models <https://docs.pydantic.dev/usage/models/>`_, or `attrs "
-"classes <https://www.attrs.org/en/stable/>`_."
+"In addition to dataclasses, Litestar supports many more types such "
+"as :class:`TypedDict <typing.TypedDict>`, :class:`NamedTuple "
+"<typing.NamedTuple>`, `Pydantic models <https://docs.pydantic.dev/usage/"
+"models/>`_, or `attrs classes <https://www.attrs.org/en/stable/>`_."
 msgstr ""
 
 #: ../../../tutorials/todo-app/1-accessing-the-list.rst:61
@@ -190,11 +190,11 @@ msgstr ""
 #: ../../../tutorials/todo-app/1-accessing-the-list.rst:67
 msgid ""
 "For this you can employ query parameters; to define a query parameter, add a "
-"parameter to the handler function and annotate it with :data:`~.params."
-"FromQuery`, parameterised by the type you expect the value to have. When a "
-"request is being made, the query parameter will be extracted from the URL, "
-"converted to the declared type, and passed to the function parameter of the "
-"same name."
+"parameter to the handler function and annotate it "
+"with :data:`~.params.FromQuery`, parameterised by the type you expect the "
+"value to have. When a request is being made, the query parameter will be "
+"extracted from the URL, converted to the declared type, and passed to the "
+"function parameter of the same name."
 msgstr ""
 
 #: ../../../tutorials/todo-app/1-accessing-the-list.rst:74
@@ -296,8 +296,8 @@ msgstr ""
 
 #: ../../../tutorials/todo-app/1-accessing-the-list.rst:106
 msgid ""
-"    return [item for item in TODO_LIST if item.done]\n"
-"if done == \"0\":"
+"if done == \"1\":\n"
+"    return [item for item in TODO_LIST if item.done]"
 msgstr ""
 
 #: ../../../tutorials/todo-app/1-accessing-the-list.rst:114
@@ -308,9 +308,8 @@ msgstr ""
 
 #: ../../../tutorials/todo-app/1-accessing-the-list.rst:117
 msgid ""
-"    return [item for item in TODO_LIST if not item.done]\n"
-"raise HTTPException(f\"Invalid query parameter value: {done!r}\", "
-"status_code=400)"
+"if done == \"0\":\n"
+"    return [item for item in TODO_LIST if not item.done]"
 msgstr ""
 
 #: ../../../tutorials/todo-app/1-accessing-the-list.rst:124
@@ -320,6 +319,12 @@ msgid ""
 "went wrong, and instead of returning a normal response, it will send a "
 "response with the HTTP status code given (``400`` in this case) and the "
 "error message supplied."
+msgstr ""
+
+#: ../../../tutorials/todo-app/1-accessing-the-list.rst:130
+msgid ""
+"raise HTTPException(f\"Invalid query parameter value: {done!r}\", "
+"status_code=400)"
 msgstr ""
 
 #: ../../../tutorials/todo-app/1-accessing-the-list.rst:140
@@ -393,21 +398,21 @@ msgstr ""
 #: ../../../tutorials/todo-app/1-accessing-the-list.rst:173
 msgid ""
 "The parameter is now declared as ``done: FromQuery[bool]``. The ``bool`` "
-"inside the brackets tells Litestar to convert the incoming string into a :"
-"class:`bool` before passing it to the handler. Since ``john`` (arguably) is "
-"not a representation of a boolean value, it will return an error response "
+"inside the brackets tells Litestar to convert the incoming string into "
+"a :class:`bool` before passing it to the handler. Since ``john`` (arguably) "
+"is not a representation of a boolean value, it will return an error response "
 "instead."
 msgstr ""
 
 #: ../../../tutorials/todo-app/1-accessing-the-list.rst:179
-msgid "    return [item for item in TODO_LIST if item.done == done]"
+msgid "async def get_list(done: FromQuery[bool]) -> list[TodoItem]:"
 msgstr ""
 
 #: ../../../tutorials/todo-app/1-accessing-the-list.rst:186
 msgid ""
-"It is important to note that this conversion is not the result of calling :"
-"class:`bool` on the raw value. ``bool(\"john\")`` would be :obj:`True`, "
-"since Python considers all non-empty strings to be truthy."
+"It is important to note that this conversion is not the result of "
+"calling :class:`bool` on the raw value. ``bool(\"john\")`` would "
+"be :obj:`True`, since Python considers all non-empty strings to be truthy."
 msgstr ""
 
 #: ../../../tutorials/todo-app/1-accessing-the-list.rst:190
@@ -422,6 +427,10 @@ msgid ""
 "If the conversion is successful however, ``done`` is now a :class:`bool` "
 "(extracted from the ``FromQuery[bool]`` declaration), which can then be "
 "compared against the ``TodoItem.done`` attribute:"
+msgstr ""
+
+#: ../../../tutorials/todo-app/1-accessing-the-list.rst:199
+msgid "return [item for item in TODO_LIST if item.done == done]"
 msgstr ""
 
 #: ../../../tutorials/todo-app/1-accessing-the-list.rst:209
@@ -450,7 +459,7 @@ msgid ""
 "without giving it a default value, it will be treated as a required "
 "parameter - just like a regular function parameter. If instead you want this "
 "to be optional, a default value needs to be supplied (e.g. ``done: "
-"FromQuery[Optional[bool]] = None``)."
+"FromQuery[bool | None] = None``)."
 msgstr ""
 
 #: ../../../tutorials/todo-app/1-accessing-the-list.rst:229
@@ -500,8 +509,8 @@ msgstr ""
 
 #: ../../../tutorials/todo-app/1-accessing-the-list.rst:248
 msgid ""
-":ref:`Routing - Parameters - Query Parameters <usage/routing/parameters:"
-"query parameters>`"
+":ref:`Routing - Parameters - Query Parameters <usage/routing/"
+"parameters:query parameters>`"
 msgstr ""
 
 #: ../../../tutorials/todo-app/1-accessing-the-list.rst:252
@@ -513,38 +522,28 @@ msgid ""
 "So far we have explored our TODO application by navigating to it manually, "
 "but there is another way: Litestar comes with interactive API documentation, "
 "which is generated for you automatically. All you need to do is run your app "
-"(``litestar run``) and visit http://127.0.0.1:8000/schema/swagger"
+"(``litestar run``) and visit http://127.0.0.1:8000/schema. The route handler "
+"set up earlier will show up there."
 msgstr ""
 
-#: ../../../tutorials/todo-app/1-accessing-the-list.rst:261
-msgid ""
-"The route handler set up earlier will show up in the interactive "
-"documentation"
-msgstr ""
-
-#: ../../../tutorials/todo-app/1-accessing-the-list.rst:264
+#: ../../../tutorials/todo-app/1-accessing-the-list.rst:259
 msgid ""
 "This documentation not only gives an overview of the API you have "
-"constructed, but also allows you to send requests to it."
+"constructed, but also allows you to send requests to it: Click *Test "
+"Request*, set the ``done`` parameter and send the same requests we did "
+"earlier."
 msgstr ""
 
-#: ../../../tutorials/todo-app/1-accessing-the-list.rst:269
-msgid "Executing the same requests we did earlier"
-msgstr ""
-
-#: ../../../tutorials/todo-app/1-accessing-the-list.rst:273
+#: ../../../tutorials/todo-app/1-accessing-the-list.rst:265
 msgid ""
-"This is made possible by `Swagger <https://swagger.io/>`_ and `OpenAPI "
-"<https://www.openapis.org/>`_. Litestar generates an OpenAPI schema based on "
-"the route handlers, which can then be used by Swagger to set up the "
+"This is made possible by `Scalar <https://github.com/scalar/scalar>`_ and "
+"`OpenAPI <https://www.openapis.org/>`_. Litestar generates an OpenAPI schema "
+"based on the route handlers, which can then be used by Scalar to set up the "
 "interactive documentation."
 msgstr ""
 
-#: ../../../tutorials/todo-app/1-accessing-the-list.rst:279
+#: ../../../tutorials/todo-app/1-accessing-the-list.rst:271
 msgid ""
-"In addition to Swagger, Litestar serves the documentation from the generated "
-"OpenAPI schema with `ReDoc <https://redocly.com/>`_ and `Stoplight Elements "
-"<https://stoplight.io/open-source/elements/>`_. You can browse to "
-"http://127.0.0.1:8000/schema/redoc and http://127.0.0.1:8000/schema/elements "
-"to view each, respectively."
+"Litestar supports other UIs as well, such as Swagger UI and ReDoc. "
+"See :doc:`/usage/openapi/ui_plugins` for how to enable them."
 msgstr ""

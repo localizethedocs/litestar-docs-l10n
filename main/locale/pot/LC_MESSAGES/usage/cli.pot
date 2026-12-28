@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Litestar main\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-19 17:13+0000\n"
+"POT-Creation-Date: 2026-12-28 19:25+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -24,9 +24,9 @@ msgstr ""
 #: ../../../usage/cli.rst:7
 msgid ""
 "Litestar provides a convenient command line interface (CLI) for running and "
-"managing Litestar applications. The CLI is powered by `click <https://click."
-"palletsprojects.com/>`_, `rich <https://rich.readthedocs.io>`_, and `rich-"
-"click <https://github.com/ewels/rich-click>`_."
+"managing Litestar applications. The CLI is powered by `click <https://"
+"click.palletsprojects.com/>`_, `rich <https://rich.readthedocs.io>`_, and "
+"`rich-click <https://github.com/ewels/rich-click>`_."
 msgstr ""
 
 #: ../../../usage/cli.rst:12
@@ -60,141 +60,311 @@ msgid ""
 msgstr ""
 
 #: ../../../usage/cli.rst:28
-msgid "Autodiscovery"
+msgid "Running an application"
 msgstr ""
 
 #: ../../../usage/cli.rst:30
 msgid ""
-"Litestar offers autodiscovery of applications and application factories "
-"placed within the canonical modules named either ``app`` or ``application``. "
-"These modules can be individual files or directories. Within these modules "
-"or their submodules, the CLI will detect any instances of :class:`Litestar <."
-"app.Litestar>`, callables named ``create_app``, or callables annotated to "
-"return a :class:`Litestar <.app.Litestar>` instance."
+"``litestar run`` serves the application found by `autodiscovery`_ with |"
+"uvicorn|_, by default on ``http://127.0.0.1:8000``:"
 msgstr ""
 
-#: ../../../usage/cli.rst:35
-msgid "The autodiscovery follows these lookup locations in order:"
+#: ../../../usage/cli.rst:33
+msgid "Run the application in debug mode, and restart it when a file changes"
 msgstr ""
 
-#: ../../../usage/cli.rst:37
-msgid "``app.py``"
+#: ../../../usage/cli.rst:33
+msgid "litestar run --reload --debug"
 msgstr ""
 
 #: ../../../usage/cli.rst:38
-msgid "``app/__init__.py``"
-msgstr ""
-
-#: ../../../usage/cli.rst:39
-msgid "Submodules of ``app``"
+msgid "The most common options are:"
 msgstr ""
 
 #: ../../../usage/cli.rst:40
-msgid "``application.py``"
+msgid "``--host`` and ``--port``: The address to serve the application on"
 msgstr ""
 
 #: ../../../usage/cli.rst:41
-msgid "``application/__init__.py``"
+msgid ""
+"``--reload``: Restart the server when a file changes. For development only"
 msgstr ""
 
 #: ../../../usage/cli.rst:42
-msgid "Submodules of ``application``"
-msgstr ""
-
-#: ../../../usage/cli.rst:44
-msgid "Within these locations, Litestar CLI looks for:"
-msgstr ""
-
-#: ../../../usage/cli.rst:46
 msgid ""
-"An :term:`object` named ``app`` that is an instance of :class:`~.app."
-"Litestar`"
+"``--debug``: Enable :ref:`debug mode <usage/debugging:Debug mode>`. For "
+"development only"
 msgstr ""
 
-#: ../../../usage/cli.rst:47
+#: ../../../usage/cli.rst:43
+msgid "``--wc``: The number of worker processes"
+msgstr ""
+
+#: ../../../usage/cli.rst:45
 msgid ""
-"An object named ``application`` that is an instance of :class:`~.app."
-"Litestar`"
+"Other commands are ``litestar info`` and ``litestar routes``, which show "
+"information about the application and its routes, ``litestar schema``, which "
+"exports the OpenAPI schema or TypeScript definitions generated from it, and "
+"``litestar sessions``, which deletes server-side sessions. See the :doc:`CLI "
+"reference </reference/cli>` for all of their options."
 msgstr ""
 
-#: ../../../usage/cli.rst:48
-msgid "Any object that is an instance of :class:`~.app.Litestar`"
-msgstr ""
-
-#: ../../../usage/cli.rst:49
-msgid "A :term:`callable` named ``create_app``"
-msgstr ""
-
-#: ../../../usage/cli.rst:50
-msgid "A callable annotated to return an instance of :class:`~.app.Litestar`"
+#: ../../../usage/cli.rst:51
+msgid "Autodiscovery"
 msgstr ""
 
 #: ../../../usage/cli.rst:53
+msgid ""
+"Litestar offers autodiscovery of applications and application factories "
+"placed within the canonical modules named either ``app`` or ``application``. "
+"These modules can be individual files or directories. Within these modules "
+"or their submodules, the CLI will detect any instances of :class:`Litestar "
+"<.app.Litestar>`, callables named ``create_app``, or callables annotated to "
+"return a :class:`Litestar <.app.Litestar>` instance."
+msgstr ""
+
+#: ../../../usage/cli.rst:58
+msgid "The autodiscovery follows these lookup locations in order:"
+msgstr ""
+
+#: ../../../usage/cli.rst:60
+msgid "``app.py``"
+msgstr ""
+
+#: ../../../usage/cli.rst:61
+msgid "``app/__init__.py``"
+msgstr ""
+
+#: ../../../usage/cli.rst:62
+msgid "Submodules of ``app``"
+msgstr ""
+
+#: ../../../usage/cli.rst:63
+msgid "``application.py``"
+msgstr ""
+
+#: ../../../usage/cli.rst:64
+msgid "``application/__init__.py``"
+msgstr ""
+
+#: ../../../usage/cli.rst:65
+msgid "Submodules of ``application``"
+msgstr ""
+
+#: ../../../usage/cli.rst:67
+msgid "Within these locations, Litestar CLI looks for:"
+msgstr ""
+
+#: ../../../usage/cli.rst:69
+msgid ""
+"An :term:`object` named ``app`` that is an instance "
+"of :class:`~.app.Litestar`"
+msgstr ""
+
+#: ../../../usage/cli.rst:70
+msgid ""
+"An object named ``application`` that is an instance "
+"of :class:`~.app.Litestar`"
+msgstr ""
+
+#: ../../../usage/cli.rst:71
+msgid "Any object that is an instance of :class:`~.app.Litestar`"
+msgstr ""
+
+#: ../../../usage/cli.rst:72
+msgid "A :term:`callable` named ``create_app``"
+msgstr ""
+
+#: ../../../usage/cli.rst:73
+msgid "A callable annotated to return an instance of :class:`~.app.Litestar`"
+msgstr ""
+
+#: ../../../usage/cli.rst:76
 msgid "Specifying an application explicitly"
 msgstr ""
 
-#: ../../../usage/cli.rst:55
+#: ../../../usage/cli.rst:78
 msgid ""
 "The application to be used can be specified explicitly via either the ``--"
 "app`` argument or the ``LITESTAR_APP`` environment variable. The format for "
 "both of them is ``<module name>.<submodule>:<app instance or factory>``."
 msgstr ""
 
-#: ../../../usage/cli.rst:59
+#: ../../../usage/cli.rst:82
 msgid ""
 "When both ``--app`` and ``LITESTAR_APP`` are set, the CLI option takes "
 "precedence over the environment variable."
 msgstr ""
 
-#: ../../../usage/cli.rst:63
+#: ../../../usage/cli.rst:86
 msgid "Using 'litestar run' and specifying an application factory via --app"
 msgstr ""
 
-#: ../../../usage/cli.rst:63
+#: ../../../usage/cli.rst:86
 msgid "litestar --app=my_application.app:create_my_app run"
 msgstr ""
 
-#: ../../../usage/cli.rst:69
+#: ../../../usage/cli.rst:92
 msgid ""
 "Using 'litestar run' and specifying an application factory via LITESTAR_APP"
 msgstr ""
 
-#: ../../../usage/cli.rst:69
+#: ../../../usage/cli.rst:92
 msgid "LITESTAR_APP=my_application.app:create_my_app litestar run"
 msgstr ""
 
-#: ../../../usage/cli.rst:77
+#: ../../../usage/cli.rst:100
+msgid "Loading environment variables from a file"
+msgstr ""
+
+#: ../../../usage/cli.rst:102
+msgid ""
+"If `python-dotenv <https://pypi.org/project/python-dotenv/>`_ is installed, "
+"the CLI loads environment variables from a ``.env`` file before the "
+"application is loaded. Variables that are already set in the environment are "
+"not overridden."
+msgstr ""
+
+#: ../../../usage/cli.rst:106
+msgid ""
+"Use ``--env-file`` to load one or more specific files instead of the default "
+"``.env`` file. If several files define the same variable, the file given "
+"last wins. ``--no-env-file`` disables loading of the default ``.env`` file."
+msgstr ""
+
+#: ../../../usage/cli.rst:110
+msgid "Using 'litestar run' with specific env files"
+msgstr ""
+
+#: ../../../usage/cli.rst:110
+msgid "litestar --env-file=.env --env-file=.env.local run"
+msgstr ""
+
+#: ../../../usage/cli.rst:116
+msgid "Using 'litestar run' without loading the default '.env' file"
+msgstr ""
+
+#: ../../../usage/cli.rst:116
+msgid "litestar --no-env-file run"
+msgstr ""
+
+#: ../../../usage/cli.rst:123
+msgid "Configuring uvicorn with environment variables"
+msgstr ""
+
+#: ../../../usage/cli.rst:125
+msgid ""
+"``litestar run`` honours the ``UVICORN_*`` environment variables read by "
+"`uvicorn's own CLI <https://www.uvicorn.org/settings/>`_, for example "
+"``UVICORN_LOOP`` or ``UVICORN_LOG_LEVEL``."
+msgstr ""
+
+#: ../../../usage/cli.rst:129
+msgid ""
+"The application, the host and port, reloading and the number of workers are "
+"always controlled by the options of ``litestar run`` and their "
+"``LITESTAR_*`` variables, so ``UVICORN_APP_DIR``, ``UVICORN_HOST``, "
+"``UVICORN_PORT``, ``UVICORN_RELOAD*`` and ``UVICORN_WORKERS`` are ignored. "
+"Other options given to ``litestar run``, such as ``--uds`` or ``--ssl-"
+"certfile``, take precedence over the corresponding variable."
+msgstr ""
+
+#: ../../../usage/cli.rst:135
+msgid "Using 'litestar run' with the asyncio event loop"
+msgstr ""
+
+#: ../../../usage/cli.rst:135
+msgid "UVICORN_LOOP=asyncio litestar run"
+msgstr ""
+
+#: ../../../usage/cli.rst:142
+msgid "Environment variables"
+msgstr ""
+
+#: ../../../usage/cli.rst:144
+msgid ""
+"The environment variable of each option is listed in the :doc:`CLI reference "
+"</reference/cli>`. An option given on the command line takes precedence over "
+"it. Debug mode is taken from ``litestar run --debug``, then "
+"``Litestar(debug=...)``, then ``LITESTAR_DEBUG``; the same applies to ``--"
+"pdb``, ``pdb_on_exception`` and ``LITESTAR_PDB``."
+msgstr ""
+
+#: ../../../usage/cli.rst:149
+msgid "These variables have no matching option:"
+msgstr ""
+
+#: ../../../usage/cli.rst:154
+msgid "Variable"
+msgstr ""
+
+#: ../../../usage/cli.rst:155
+msgid "Meaning"
+msgstr ""
+
+#: ../../../usage/cli.rst:156
+msgid "Default"
+msgstr ""
+
+#: ../../../usage/cli.rst:157
+msgid "``LITESTAR_APP_NAME``"
+msgstr ""
+
+#: ../../../usage/cli.rst:158
+msgid "Application name shown by the CLI"
+msgstr ""
+
+#: ../../../usage/cli.rst:159
+msgid "``Litestar``"
+msgstr ""
+
+#: ../../../usage/cli.rst:160
+msgid ""
+"``LITESTAR_WARN_IMPLICIT_SYNC_TO_THREAD``, "
+"``LITESTAR_WARN_SYNC_TO_THREAD_WITH_ASYNC``, "
+"``LITESTAR_WARN_SIGNATURE_NAMESPACE_OVERRIDE``"
+msgstr ""
+
+#: ../../../usage/cli.rst:162
+msgid "Set to ``0`` to disable the warning"
+msgstr ""
+
+#: ../../../usage/cli.rst:163
+msgid "On"
+msgstr ""
+
+#: ../../../usage/cli.rst:167
 msgid "Extending the CLI"
 msgstr ""
 
-#: ../../../usage/cli.rst:79
+#: ../../../usage/cli.rst:169
 msgid ""
 "Litestar's CLI is built with `click <https://click.palletsprojects.com/>`_ "
-"and can be extended by making use of `entry points <https://packaging.python."
-"org/en/latest/specifications/entry-points/>`_, or by creating a plugin "
-"inheriting from :class:`~.plugins.CLIPlugin`."
+"and can be extended by making use of `entry points <https://"
+"packaging.python.org/en/latest/specifications/entry-points/>`_, or by "
+"creating a plugin inheriting from :class:`~.plugins.CLIPlugin`."
 msgstr ""
 
-#: ../../../usage/cli.rst:84
+#: ../../../usage/cli.rst:174
 msgid "Using entry points"
 msgstr ""
 
-#: ../../../usage/cli.rst:86
+#: ../../../usage/cli.rst:176
 msgid ""
 "Entry points for the CLI can be added under the ``litestar.commands`` group. "
-"These entries should point to a :class:`click.Command` or :class:`click."
-"Group`:"
+"These entries should point to a :class:`click.Command` "
+"or :class:`click.Group`:"
 msgstr ""
 
 #: ../../../usage/cli.rst:0
 msgid "setup.py"
 msgstr ""
 
-#: ../../../usage/cli.rst:94
+#: ../../../usage/cli.rst:184
 msgid "Using `setuptools <https://setuptools.pypa.io/en/latest/>`_"
 msgstr ""
 
-#: ../../../usage/cli.rst:94
+#: ../../../usage/cli.rst:184
 msgid ""
 "from setuptools import setup\n"
 "\n"
@@ -211,11 +381,11 @@ msgstr ""
 msgid "pdm"
 msgstr ""
 
-#: ../../../usage/cli.rst:108
+#: ../../../usage/cli.rst:198
 msgid "Using `PDM <https://pdm.fming.dev/>`_"
 msgstr ""
 
-#: ../../../usage/cli.rst:108
+#: ../../../usage/cli.rst:198
 msgid ""
 "[project.scripts]\n"
 "my_command = \"my_litestar_plugin.cli:main\"\n"
@@ -230,11 +400,11 @@ msgstr ""
 msgid "poetry"
 msgstr ""
 
-#: ../../../usage/cli.rst:121
+#: ../../../usage/cli.rst:211
 msgid "Using `poetry <https://python-poetry.org/>`_"
 msgstr ""
 
-#: ../../../usage/cli.rst:121 ../../../usage/cli.rst:129
+#: ../../../usage/cli.rst:211 ../../../usage/cli.rst:219
 msgid ""
 "[project.entry-points.\"litestar.commands\"]\n"
 "my_command = \"my_litestar_plugin.cli:main\""
@@ -244,28 +414,28 @@ msgstr ""
 msgid "uv"
 msgstr ""
 
-#: ../../../usage/cli.rst:129
+#: ../../../usage/cli.rst:219
 msgid "Using `uv <https://docs.astral.sh/uv/>`_"
 msgstr ""
 
-#: ../../../usage/cli.rst:136
+#: ../../../usage/cli.rst:226
 msgid "Using a plugin"
 msgstr ""
 
-#: ../../../usage/cli.rst:138
+#: ../../../usage/cli.rst:228
 msgid ""
-"A plugin extending the CLI can be created using the :class:`~.plugins."
-"CLIPlugin`. Its :meth:`~.plugins.CLIPlugin.on_cli_init` will be called "
-"during the initialization of the CLI, and receive the root :class:`click."
-"Group` as its first argument, which can then be used to add or override "
-"commands:"
+"A plugin extending the CLI can be created using "
+"the :class:`~.plugins.CLIPlugin`. "
+"Its :meth:`~.plugins.CLIPlugin.on_cli_init` will be called during the "
+"initialization of the CLI, and receive the root :class:`click.Group` as its "
+"first argument, which can then be used to add or override commands:"
 msgstr ""
 
-#: ../../../usage/cli.rst:143
+#: ../../../usage/cli.rst:233
 msgid "Creating a CLI plugin"
 msgstr ""
 
-#: ../../../usage/cli.rst:143
+#: ../../../usage/cli.rst:233
 msgid ""
 "from litestar import Litestar\n"
 "from litestar.plugins import CLIPlugin\n"
@@ -282,11 +452,11 @@ msgid ""
 "app = Litestar(plugins=[MyPlugin()])"
 msgstr ""
 
-#: ../../../usage/cli.rst:160
+#: ../../../usage/cli.rst:250
 msgid "Accessing the app instance"
 msgstr ""
 
-#: ../../../usage/cli.rst:162
+#: ../../../usage/cli.rst:252
 msgid ""
 "When extending the Litestar CLI, you will most likely need access to the "
 "loaded ``Litestar`` instance. You can achieve this by adding the special "
@@ -295,11 +465,11 @@ msgid ""
 "context."
 msgstr ""
 
-#: ../../../usage/cli.rst:167
+#: ../../../usage/cli.rst:257
 msgid "Accessing the app instance programmatically"
 msgstr ""
 
-#: ../../../usage/cli.rst:167
+#: ../../../usage/cli.rst:257
 msgid ""
 "import click\n"
 "from litestar import Litestar\n"
@@ -309,11 +479,11 @@ msgid ""
 "def my_command(app: Litestar) -> None: ..."
 msgstr ""
 
-#: ../../../usage/cli.rst:177 ../../../usage/cli.rst:184
+#: ../../../usage/cli.rst:267 ../../../usage/cli.rst:274
 msgid "Using the `server_lifespan` hook"
 msgstr ""
 
-#: ../../../usage/cli.rst:179
+#: ../../../usage/cli.rst:269
 msgid ""
 "Server lifespan hooks provide a way to run code before and after the "
 "*server* starts and stops. In contrast to the regular `lifespan` hooks, they "
@@ -321,7 +491,7 @@ msgid ""
 "`lifespan` hooks would run for each individual worker."
 msgstr ""
 
-#: ../../../usage/cli.rst:181
+#: ../../../usage/cli.rst:271
 msgid ""
 "This makes them suitable for tasks that should happen exactly once, like "
 "initializing a database."
@@ -331,7 +501,7 @@ msgstr ""
 msgid "Python 3.8+"
 msgstr ""
 
-#: ../../../usage/cli.rst:184
+#: ../../../usage/cli.rst:274
 msgid ""
 "from contextlib import contextmanager\n"
 "from typing import Generator\n"
@@ -359,7 +529,7 @@ msgstr ""
 msgid "Python 3.9+"
 msgstr ""
 
-#: ../../../usage/cli.rst:184
+#: ../../../usage/cli.rst:274
 msgid ""
 "from contextlib import contextmanager\n"
 "from collections.abc import Generator\n"
@@ -383,24 +553,24 @@ msgid ""
 "    return Litestar(route_handlers=[], plugins=[StartupPrintPlugin()])"
 msgstr ""
 
-#: ../../../usage/cli.rst:209
+#: ../../../usage/cli.rst:299
 msgid "CLI Reference"
 msgstr ""
 
-#: ../../../usage/cli.rst:211
+#: ../../../usage/cli.rst:301
 msgid ""
 "The most up-to-date reference for the Litestar CLI can be found by running:"
 msgstr ""
 
-#: ../../../usage/cli.rst:213
+#: ../../../usage/cli.rst:303
 msgid "Display the CLI help"
 msgstr ""
 
-#: ../../../usage/cli.rst:213
+#: ../../../usage/cli.rst:303
 msgid "litestar --help"
 msgstr ""
 
-#: ../../../usage/cli.rst:218
+#: ../../../usage/cli.rst:308
 msgid ""
 "You can also visit the :doc:`Litestar CLI Click API Reference </reference/"
 "cli>` for that same information."

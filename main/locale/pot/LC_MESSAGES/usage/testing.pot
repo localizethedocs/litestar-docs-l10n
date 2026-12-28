@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Litestar main\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 21:40+0000\n"
+"POT-Creation-Date: 2026-12-28 19:25+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -24,14 +24,14 @@ msgstr ""
 #: ../../../usage/testing.rst:4
 msgid ""
 "Testing a Litestar application is made simple by the testing utilities "
-"provided out of the box. Based on `httpx2 <https://github.com/pydantic/"
-"httpx2>`_, they come with a familiar interface and integrate seamlessly into "
+"provided out of the box. Based on `httpx <https://www.python-httpx.org/>`_, "
+"they come with a familiar interface and integrate seamlessly into "
 "synchronous or asynchronous tests."
 msgstr ""
 
 #: ../../../usage/testing.rst:8
 msgid ""
-"``httpx2`` is not installed by default. It is bundled in the ``testing`` "
+"``httpx`` is not installed by default. It is bundled in the ``testing`` "
 "extra, which you will need to install to use anything "
 "from :mod:`litestar.testing`:"
 msgstr ""
@@ -97,8 +97,8 @@ msgstr ""
 msgid "Sync"
 msgstr ""
 
-#: ../../../usage/testing.rst:54 ../../../usage/testing.rst:74
-#: ../../../usage/testing.rst:156 ../../../usage/testing.rst:164
+#: ../../../usage/testing.rst:54 ../../../usage/testing.rst:72
+#: ../../../usage/testing.rst:164 ../../../usage/testing.rst:172
 msgid "``tests/test_health_check.py``"
 msgstr ""
 
@@ -108,8 +108,6 @@ msgid ""
 "from litestar.testing import TestClient\n"
 "\n"
 "from my_app.main import app\n"
-"\n"
-"app.debug = True\n"
 "\n"
 "\n"
 "def test_health_check():\n"
@@ -123,14 +121,16 @@ msgstr ""
 msgid "Async"
 msgstr ""
 
-#: ../../../usage/testing.rst:74
+#: ../../../usage/testing.rst:72
 msgid ""
+"import pytest\n"
+"\n"
 "from litestar.status_codes import HTTP_200_OK\n"
 "from litestar.testing import AsyncTestClient\n"
 "\n"
 "from my_app.main import app\n"
 "\n"
-"app.debug = True\n"
+"pytestmark = pytest.mark.anyio\n"
 "\n"
 "\n"
 "async def test_health_check():\n"
@@ -140,61 +140,44 @@ msgid ""
 "        assert response.text == \"healthy\""
 msgstr ""
 
-#: ../../../usage/testing.rst:91
+#: ../../../usage/testing.rst:90
+msgid ""
+"Always use the client as a context manager, since this is what runs the "
+"startup and shutdown hooks of the application. Without it, requests fail "
+"with a ``500`` response."
+msgstr ""
+
+#: ../../../usage/testing.rst:95
+msgid ""
+"Except for those that import ``pytest_asyncio``, the async examples use "
+"`anyio's pytest plugin <https://anyio.readthedocs.io/en/stable/"
+"testing.html>`_, which is installed together with Litestar. It runs the "
+"tests marked with ``pytest.mark.anyio``. Define an ``anyio_backend`` fixture "
+"that returns ``\"asyncio\"`` in your ``conftest.py``, as shown below; "
+"otherwise the tests may also run on trio. With ``pytest-asyncio``, sharing "
+"the async client through a fixture, as shown below, fails during teardown."
+msgstr ""
+
+#: ../../../usage/testing.rst:102
 msgid ""
 "Since we would probably need to use the client in multiple places, it's "
 "better to make it into a pytest fixture:"
 msgstr ""
 
-#: ../../../usage/testing.rst:0
-msgid "Python 3.8+"
-msgstr ""
-
-#: ../../../usage/testing.rst:100 ../../../usage/testing.rst:126
+#: ../../../usage/testing.rst:111 ../../../usage/testing.rst:133
 msgid "``tests/conftest.py``"
 msgstr ""
 
-#: ../../../usage/testing.rst:100
+#: ../../../usage/testing.rst:111
 msgid ""
-"from typing import TYPE_CHECKING, Iterator\n"
-"\n"
-"import pytest\n"
-"\n"
-"from litestar.testing import TestClient\n"
-"\n"
-"from my_app.main import app\n"
-"\n"
-"if TYPE_CHECKING:\n"
-"    from litestar import Litestar\n"
-"\n"
-"app.debug = True\n"
-"\n"
-"\n"
-"@pytest.fixture(scope=\"function\")\n"
-"def test_client() -> Iterator[TestClient[Litestar]]:\n"
-"    with TestClient(app=app) as client:\n"
-"        yield client"
-msgstr ""
-
-#: ../../../usage/testing.rst:0
-msgid "Python 3.9+"
-msgstr ""
-
-#: ../../../usage/testing.rst:100
-msgid ""
-"from typing import TYPE_CHECKING\n"
 "from collections.abc import Iterator\n"
 "\n"
 "import pytest\n"
 "\n"
+"from litestar import Litestar\n"
 "from litestar.testing import TestClient\n"
 "\n"
 "from my_app.main import app\n"
-"\n"
-"if TYPE_CHECKING:\n"
-"    from litestar import Litestar\n"
-"\n"
-"app.debug = True\n"
 "\n"
 "\n"
 "@pytest.fixture(scope=\"function\")\n"
@@ -203,43 +186,21 @@ msgid ""
 "        yield client"
 msgstr ""
 
-#: ../../../usage/testing.rst:126
+#: ../../../usage/testing.rst:133
 msgid ""
-"from typing import TYPE_CHECKING, AsyncIterator\n"
-"\n"
-"import pytest\n"
-"\n"
-"from litestar.testing import AsyncTestClient\n"
-"\n"
-"from my_app.main import app\n"
-"\n"
-"if TYPE_CHECKING:\n"
-"    from litestar import Litestar\n"
-"\n"
-"app.debug = True\n"
-"\n"
-"\n"
-"@pytest.fixture(scope=\"function\")\n"
-"async def test_client() -> AsyncIterator[AsyncTestClient[Litestar]]:\n"
-"    async with AsyncTestClient(app=app) as client:\n"
-"        yield client"
-msgstr ""
-
-#: ../../../usage/testing.rst:126
-msgid ""
-"from typing import TYPE_CHECKING\n"
 "from collections.abc import AsyncIterator\n"
 "\n"
 "import pytest\n"
 "\n"
+"from litestar import Litestar\n"
 "from litestar.testing import AsyncTestClient\n"
 "\n"
 "from my_app.main import app\n"
 "\n"
-"if TYPE_CHECKING:\n"
-"    from litestar import Litestar\n"
 "\n"
-"app.debug = True\n"
+"@pytest.fixture\n"
+"def anyio_backend() -> str:\n"
+"    return \"asyncio\"\n"
 "\n"
 "\n"
 "@pytest.fixture(scope=\"function\")\n"
@@ -248,11 +209,11 @@ msgid ""
 "        yield client"
 msgstr ""
 
-#: ../../../usage/testing.rst:148
+#: ../../../usage/testing.rst:156
 msgid "We would then be able to rewrite our test like so:"
 msgstr ""
 
-#: ../../../usage/testing.rst:156
+#: ../../../usage/testing.rst:164
 msgid ""
 "from collections.abc import Iterator\n"
 "\n"
@@ -285,7 +246,7 @@ msgid ""
 "    assert response.text == \"healthy\""
 msgstr ""
 
-#: ../../../usage/testing.rst:164
+#: ../../../usage/testing.rst:172
 msgid ""
 "from collections.abc import AsyncIterator\n"
 "\n"
@@ -294,6 +255,8 @@ msgid ""
 "from litestar import Litestar, MediaType, get\n"
 "from litestar.status_codes import HTTP_200_OK\n"
 "from litestar.testing import AsyncTestClient\n"
+"\n"
+"pytestmark = pytest.mark.anyio\n"
 "\n"
 "\n"
 "@get(path=\"/health-check\", media_type=MediaType.TEXT, "
@@ -305,14 +268,17 @@ msgid ""
 "app = Litestar(route_handlers=[health_check], debug=True)\n"
 "\n"
 "\n"
+"@pytest.fixture\n"
+"def anyio_backend() -> str:\n"
+"    return \"asyncio\"\n"
+"\n"
+"\n"
 "@pytest.fixture(scope=\"function\")\n"
 "async def test_client() -> AsyncIterator[AsyncTestClient[Litestar]]:\n"
 "    async with AsyncTestClient(app=app) as client:\n"
 "        yield client\n"
 "\n"
 "\n"
-"@pytest.mark.skip(reason=\"pytest-asyncio issue: https://github.com/pytest-"
-"dev/pytest-asyncio/issues/1191\")\n"
 "async def test_health_check_with_fixture(test_client: "
 "AsyncTestClient[Litestar]) -> None:\n"
 "    response = await test_client.get(\"/health-check\")\n"
@@ -320,11 +286,28 @@ msgid ""
 "    assert response.text == \"healthy\""
 msgstr ""
 
-#: ../../../usage/testing.rst:169
+#: ../../../usage/testing.rst:177
+msgid "Exceptions raised by the application"
+msgstr ""
+
+#: ../../../usage/testing.rst:179
+msgid ""
+"If the application does not handle an exception, the test client returns a "
+"``500`` response. To have the original exception raised in the test instead, "
+"set ``raise_server_exceptions=True``:"
+msgstr ""
+
+#: ../../../usage/testing.rst:183
+msgid ""
+"with TestClient(app=app, raise_server_exceptions=True) as client:\n"
+"    ..."
+msgstr ""
+
+#: ../../../usage/testing.rst:189
 msgid "Deciding which test client to use"
 msgstr ""
 
-#: ../../../usage/testing.rst:171
+#: ../../../usage/testing.rst:191
 msgid ""
 "In most situations, it doesn't make a functional difference, and just comes "
 "down to preference, as both clients offer the same API and capabilities. "
@@ -333,7 +316,7 @@ msgid ""
 "asynchronous context."
 msgstr ""
 
-#: ../../../usage/testing.rst:175
+#: ../../../usage/testing.rst:195
 msgid ""
 "A common issue when using `anyio's pytest plugin <https://"
 "anyio.readthedocs.io/en/stable/testing.html>`_ or `pytest-asyncio <https://"
@@ -345,33 +328,35 @@ msgid ""
 "application, for example when using the factory pattern."
 msgstr ""
 
-#: ../../../usage/testing.rst:181
+#: ../../../usage/testing.rst:201
 msgid ""
-"The following example uses a shared instance of an ``httpx2.AsyncClient``. "
-"It uses the common factory function, which allows to customise the client "
-"for tests, for example to add authentication headers."
+"The following example uses a shared instance of an ``httpx.AsyncClient``. It "
+"uses the common factory function, which allows to customise the client for "
+"tests, for example to add authentication headers."
 msgstr ""
 
-#: ../../../usage/testing.rst:185
+#: ../../../usage/testing.rst:205
 msgid ""
 "from collections.abc import AsyncIterator\n"
 "\n"
-"import httpx2\n"
+"import httpx\n"
 "import pytest\n"
 "import pytest_asyncio\n"
 "\n"
 "from litestar import Litestar, get\n"
+"from litestar.di import NamedDependency\n"
 "from litestar.testing import TestClient\n"
 "\n"
 "\n"
 "@get(\"/\")\n"
-"async def handler(http_client: httpx2.AsyncClient) -> dict[str, int]:\n"
+"async def handler(http_client: NamedDependency[httpx.AsyncClient]) -> "
+"dict[str, int]:\n"
 "    response = await http_client.get(\"https://example.org\")\n"
 "    return {\"status\": response.status_code}\n"
 "\n"
 "\n"
-"def create_app(http_client: httpx2.AsyncClient) -> Litestar:\n"
-"    async def provide_http_client() -> httpx2.AsyncClient:\n"
+"def create_app(http_client: httpx.AsyncClient) -> Litestar:\n"
+"    async def provide_http_client() -> httpx.AsyncClient:\n"
 "        return http_client\n"
 "\n"
 "    return Litestar([handler], dependencies={\"http_client\": "
@@ -379,14 +364,14 @@ msgid ""
 "\n"
 "\n"
 "@pytest_asyncio.fixture()\n"
-"async def http_test_client() -> AsyncIterator[httpx2.AsyncClient]:\n"
-"    client = httpx2.AsyncClient(headers={\"Authorization\": \"something\"})\n"
+"async def http_test_client() -> AsyncIterator[httpx.AsyncClient]:\n"
+"    client = httpx.AsyncClient(headers={\"Authorization\": \"something\"})\n"
 "    yield client\n"
 "    await client.aclose()\n"
 "\n"
 "\n"
 "@pytest.fixture()\n"
-"def app(http_test_client: httpx2.AsyncClient) -> Litestar:\n"
+"def app(http_test_client: httpx.AsyncClient) -> Litestar:\n"
 "    return create_app(http_client=http_test_client)\n"
 "\n"
 "\n"
@@ -396,68 +381,70 @@ msgid ""
 "        assert response.json() == {\"status\": 200}"
 msgstr ""
 
-#: ../../../usage/testing.rst:187
+#: ../../../usage/testing.rst:207
 msgid ""
 "Running this test will fail with a ``RuntimeError: Event loop is closed``, "
 "when trying to close the ``AsyncClient`` instance. This is happening because:"
 msgstr ""
 
-#: ../../../usage/testing.rst:190
+#: ../../../usage/testing.rst:210
 msgid "The ``http_test_client`` fixture sets up the client in *event loop A*"
 msgstr ""
 
-#: ../../../usage/testing.rst:191
+#: ../../../usage/testing.rst:211
 msgid ""
 "The ``TestClient`` instance created within the ``test_handler`` test sets up "
 "*event loop B* and runs the application in it"
 msgstr ""
 
-#: ../../../usage/testing.rst:193
+#: ../../../usage/testing.rst:213
 msgid ""
-"A call to ``http_client.get``, the ``httpx2.AsyncClient`` instance creates a "
+"A call to ``http_client.get``, the ``httpx.AsyncClient`` instance creates a "
 "new connection within *loop B* and attaches it to the client instance"
 msgstr ""
 
-#: ../../../usage/testing.rst:195
+#: ../../../usage/testing.rst:215
 msgid "The ``TestClient`` instance closes *event loop B*"
 msgstr ""
 
-#: ../../../usage/testing.rst:196
+#: ../../../usage/testing.rst:216
 msgid ""
 "The cleanup step of the ``http_test_client`` fixture calls "
-"``httpx2.AsyncClient.aclose()`` instance within *loop A*, which internally "
+"``httpx.AsyncClient.aclose()`` instance within *loop A*, which internally "
 "tries to close the connection made in the previous step. That connection "
 "however is still attached to *loop B* that was owned by the ``TestClient`` "
 "instance, and is now closed"
 msgstr ""
 
-#: ../../../usage/testing.rst:201
+#: ../../../usage/testing.rst:221
 msgid ""
 "This can easily fixed by switching the test "
 "from :class:`~litestar.testing.TestClient` "
 "to :class:`~litestar.testing.AsyncTestClient`:"
 msgstr ""
 
-#: ../../../usage/testing.rst:205
+#: ../../../usage/testing.rst:225
 msgid ""
 "from collections.abc import AsyncIterator\n"
 "\n"
-"import httpx2\n"
+"import httpx\n"
 "import pytest\n"
 "import pytest_asyncio\n"
 "\n"
 "from litestar import Litestar, get\n"
+"from litestar.di import NamedDependency\n"
 "from litestar.testing import AsyncTestClient\n"
 "\n"
 "\n"
 "@get(\"/\")\n"
-"async def handler(http_client: httpx2.AsyncClient) -> dict[str, int]:\n"
+"async def handler(http_client: NamedDependency[httpx.AsyncClient]) -> "
+"dict[str, int]:\n"
 "    response = await http_client.get(\"https://example.org\")\n"
 "    return {\"status\": response.status_code}\n"
 "\n"
 "\n"
-"def create_app(http_client: httpx2.AsyncClient) -> Litestar:\n"
-"    async def provide_http_client() -> httpx2.AsyncClient:\n"
+"def create_app(http_client: httpx.AsyncClient) -> Litestar:\n"
+"    async def provide_http_client() -> httpx.AsyncClient:\n"
 "        return http_client\n"
 "\n"
 "    return Litestar([handler], dependencies={\"http_client\": "
@@ -465,14 +452,14 @@ msgid ""
 "\n"
 "\n"
 "@pytest_asyncio.fixture()\n"
-"async def http_test_client() -> AsyncIterator[httpx2.AsyncClient]:\n"
-"    client = httpx2.AsyncClient(headers={\"Authorization\": \"something\"})\n"
+"async def http_test_client() -> AsyncIterator[httpx.AsyncClient]:\n"
+"    client = httpx.AsyncClient(headers={\"Authorization\": \"something\"})\n"
 "    yield client\n"
 "    await client.aclose()\n"
 "\n"
 "\n"
 "@pytest.fixture()\n"
-"def app(http_test_client: httpx2.AsyncClient) -> Litestar:\n"
+"def app(http_test_client: httpx.AsyncClient) -> Litestar:\n"
 "    return create_app(http_client=http_test_client)\n"
 "\n"
 "\n"
@@ -482,18 +469,18 @@ msgid ""
 "        assert response.json() == {\"status\": 200}"
 msgstr ""
 
-#: ../../../usage/testing.rst:207
+#: ../../../usage/testing.rst:227
 msgid ""
 "Now the fixture, test and application code are all running within the same "
 "event loop, ensuring that all resources can be cleaned up properly without "
 "issues."
 msgstr ""
 
-#: ../../../usage/testing.rst:211
+#: ../../../usage/testing.rst:231
 msgid "Showcasing the different running event loops when using ``TestClient``"
 msgstr ""
 
-#: ../../../usage/testing.rst:211
+#: ../../../usage/testing.rst:231
 msgid ""
 "import asyncio\n"
 "\n"
@@ -529,29 +516,27 @@ msgid ""
 "        assert response.json() == {\"loop_id\": fixture_loop_id}"
 msgstr ""
 
-#: ../../../usage/testing.rst:216
+#: ../../../usage/testing.rst:236
 msgid "Testing websockets"
 msgstr ""
 
-#: ../../../usage/testing.rst:218
+#: ../../../usage/testing.rst:238
 msgid ""
-"Litestar's test client adds websocket support that routes through the ASGI "
-"app rather than over a real connection, so ``httpx2``'s own ``websocket()`` "
-"method does not apply. To test a websocket endpoint, use "
-"the :meth:`websocket_connect "
+"Litestar's test client enhances the httpx client to support websockets. To "
+"test a websocket endpoint, you can use the :meth:`websocket_connect "
 "<litestar.testing.TestClient.websocket_connect>` method on the test client. "
 "The method returns a websocket connection object that you can use to send "
 "and receive messages, see an example below for json:"
 msgstr ""
 
-#: ../../../usage/testing.rst:223
+#: ../../../usage/testing.rst:242
 msgid ""
 "For more information, see also the :class:`WebSocket "
 "<litestar.connection.WebSocket>` class in the API documentation and "
 "the :ref:`websocket <usage/websockets:websockets>` documentation."
 msgstr ""
 
-#: ../../../usage/testing.rst:233
+#: ../../../usage/testing.rst:252
 msgid ""
 "from typing import Any\n"
 "\n"
@@ -574,12 +559,16 @@ msgid ""
 "        assert data == {\"message\": {\"hello\": \"world\"}}"
 msgstr ""
 
-#: ../../../usage/testing.rst:239
+#: ../../../usage/testing.rst:258
 msgid ""
 "from typing import Any\n"
 "\n"
+"import pytest\n"
+"\n"
 "from litestar import WebSocket, websocket\n"
 "from litestar.testing import create_async_test_client\n"
+"\n"
+"pytestmark = pytest.mark.anyio\n"
 "\n"
 "\n"
 "async def test_websocket() -> None:\n"
@@ -600,11 +589,11 @@ msgid ""
 "        assert data == {\"message\": {\"hello\": \"world\"}}"
 msgstr ""
 
-#: ../../../usage/testing.rst:243
+#: ../../../usage/testing.rst:262
 msgid "Using sessions"
 msgstr ""
 
-#: ../../../usage/testing.rst:245
+#: ../../../usage/testing.rst:264
 msgid ""
 "If you are using :ref:`session middleware <usage/middleware/builtin-"
 "middleware:session middleware>` for session persistence across requests, "
@@ -612,19 +601,19 @@ msgid ""
 "this, :class:`TestClient <.testing.TestClient>` provides two methods:"
 msgstr ""
 
-#: ../../../usage/testing.rst:249
+#: ../../../usage/testing.rst:268
 msgid ":meth:`set_session_data <litestar.testing.TestClient.set_session_data>`"
 msgstr ""
 
-#: ../../../usage/testing.rst:250
+#: ../../../usage/testing.rst:269
 msgid ":meth:`get_session_data <litestar.testing.TestClient.get_session_data>`"
 msgstr ""
 
-#: ../../../usage/testing.rst:259 ../../../usage/testing.rst:271
+#: ../../../usage/testing.rst:278 ../../../usage/testing.rst:290
 msgid "Setting session data"
 msgstr ""
 
-#: ../../../usage/testing.rst:259
+#: ../../../usage/testing.rst:278
 msgid ""
 "from typing import Any\n"
 "\n"
@@ -650,11 +639,11 @@ msgid ""
 "        assert client.get(\"/test\").json() == {\"foo\": \"bar\"}"
 msgstr ""
 
-#: ../../../usage/testing.rst:264 ../../../usage/testing.rst:276
+#: ../../../usage/testing.rst:283 ../../../usage/testing.rst:295
 msgid "Getting session data"
 msgstr ""
 
-#: ../../../usage/testing.rst:264
+#: ../../../usage/testing.rst:283
 msgid ""
 "from litestar import Litestar, Request, post\n"
 "from litestar.middleware.session.server_side import ServerSideSessionConfig\n"
@@ -676,13 +665,17 @@ msgid ""
 "    assert client.get_session_data() == {\"foo\": \"bar\"}"
 msgstr ""
 
-#: ../../../usage/testing.rst:271
+#: ../../../usage/testing.rst:290
 msgid ""
 "from typing import Any\n"
+"\n"
+"import pytest\n"
 "\n"
 "from litestar import Litestar, Request, get\n"
 "from litestar.middleware.session.server_side import ServerSideSessionConfig\n"
 "from litestar.testing import AsyncTestClient\n"
+"\n"
+"pytestmark = pytest.mark.anyio\n"
 "\n"
 "session_config = ServerSideSessionConfig()\n"
 "\n"
@@ -704,11 +697,15 @@ msgid ""
 "        assert res.json() == {\"foo\": \"bar\"}"
 msgstr ""
 
-#: ../../../usage/testing.rst:276
+#: ../../../usage/testing.rst:295
 msgid ""
+"import pytest\n"
+"\n"
 "from litestar import Litestar, Request, post\n"
 "from litestar.middleware.session.server_side import ServerSideSessionConfig\n"
 "from litestar.testing import AsyncTestClient\n"
+"\n"
+"pytestmark = pytest.mark.anyio\n"
 "\n"
 "session_config = ServerSideSessionConfig()\n"
 "\n"
@@ -729,29 +726,29 @@ msgid ""
 "        assert await client.get_session_data() == {\"foo\": \"bar\"}"
 msgstr ""
 
-#: ../../../usage/testing.rst:281
+#: ../../../usage/testing.rst:300
 msgid "Running async functions on TestClient"
 msgstr ""
 
-#: ../../../usage/testing.rst:283
+#: ../../../usage/testing.rst:302
 msgid ""
 "When using the synchronous :class:`TestClient <.testing.TestClient>`, it "
 "runs the application in a separate thread, which provides the event loop. "
 "For this, it makes use of :class:`anyio.BlockingPortal "
-"<anyio.abc.BlockingPortal>`."
+"<anyio.from_thread.BlockingPortal>`."
 msgstr ""
 
-#: ../../../usage/testing.rst:286
+#: ../../../usage/testing.rst:305
 msgid ""
 "``TestClient`` makes this portal public, so it can be used to run arbitrary "
 "asynchronous code in the same event loop as the application:"
 msgstr ""
 
-#: ../../../usage/testing.rst:290
+#: ../../../usage/testing.rst:309
 msgid "Using a blocking portal"
 msgstr ""
 
-#: ../../../usage/testing.rst:290
+#: ../../../usage/testing.rst:309
 msgid ""
 "from concurrent.futures import Future, wait\n"
 "\n"
@@ -784,24 +781,26 @@ msgid ""
 "        assert future.result() == 0.25"
 msgstr ""
 
-#: ../../../usage/testing.rst:295
+#: ../../../usage/testing.rst:314
 msgid "Creating a test app"
 msgstr ""
 
-#: ../../../usage/testing.rst:297
+#: ../../../usage/testing.rst:316
 msgid ""
 "Litestar also offers a helper function called :func:`create_test_client "
 "<litestar.testing.create_test_client>` which first creates an instance of "
 "Litestar and then a test client using it. There are multiple use cases for "
 "this helper - when you need to check generic logic that is decoupled from a "
-"specific Litestar app, or when you want to test endpoints in isolation."
+"specific Litestar app, or when you want to test endpoints in isolation. For "
+"asynchronous tests, use :func:`create_async_test_client "
+"<litestar.testing.create_async_test_client>`."
 msgstr ""
 
-#: ../../../usage/testing.rst:303
+#: ../../../usage/testing.rst:323
 msgid "``my_app/tests/test_health_check.py``"
 msgstr ""
 
-#: ../../../usage/testing.rst:303
+#: ../../../usage/testing.rst:323
 msgid ""
 "from litestar.status_codes import HTTP_200_OK\n"
 "from litestar.testing import create_test_client\n"
@@ -815,36 +814,121 @@ msgid ""
 "        assert response.text == \"healthy\""
 msgstr ""
 
-#: ../../../usage/testing.rst:318
+#: ../../../usage/testing.rst:338
+msgid "Replacing dependencies"
+msgstr ""
+
+#: ../../../usage/testing.rst:340
+msgid ""
+"To replace a :doc:`dependency </usage/dependency-injection>` in tests, for "
+"example a service that accesses a database, create the application in a "
+"factory function that accepts the dependency. To test a handler in "
+"isolation, pass the replacement to :func:`create_test_client "
+"<litestar.testing.create_test_client>`:"
+msgstr ""
+
+#: ../../../usage/testing.rst:345
+msgid "``tests/test_user.py``"
+msgstr ""
+
+#: ../../../usage/testing.rst:345
+msgid ""
+"from collections.abc import Callable\n"
+"from typing import Any\n"
+"\n"
+"from litestar import Litestar, get\n"
+"from litestar.di import NamedDependency\n"
+"from litestar.testing import TestClient, create_test_client\n"
+"\n"
+"\n"
+"class UserService:\n"
+"    async def get_name(self) -> str:\n"
+"        return \"name from the database\"\n"
+"\n"
+"\n"
+"class FakeUserService(UserService):\n"
+"    async def get_name(self) -> str:\n"
+"        return \"fake name\"\n"
+"\n"
+"\n"
+"async def provide_user_service() -> UserService:\n"
+"    return UserService()\n"
+"\n"
+"\n"
+"async def provide_fake_user_service() -> UserService:\n"
+"    return FakeUserService()\n"
+"\n"
+"\n"
+"@get(\"/user\")\n"
+"async def get_user(user_service: NamedDependency[UserService]) -> str:\n"
+"    return await user_service.get_name()\n"
+"\n"
+"\n"
+"def create_app(user_service_provider: Callable[..., Any] = "
+"provide_user_service) -> Litestar:\n"
+"    return Litestar([get_user], dependencies={\"user_service\": "
+"user_service_provider})\n"
+"\n"
+"\n"
+"def test_app() -> None:\n"
+"    with "
+"TestClient(create_app(user_service_provider=provide_fake_user_service)) as "
+"client:\n"
+"        assert client.get(\"/user\").text == \"fake name\"\n"
+"\n"
+"\n"
+"def test_single_handler() -> None:\n"
+"    with create_test_client([get_user], dependencies={\"user_service\": "
+"provide_fake_user_service}) as client:\n"
+"        assert client.get(\"/user\").text == \"fake name\""
+msgstr ""
+
+#: ../../../usage/testing.rst:350
+msgid ""
+"The dependency declared closest to the handler takes precedence. A "
+"replacement passed to the application has no effect if a router, a "
+"controller or the handler itself declares a dependency with the same key. "
+"Declare the dependencies you want to replace in tests on the application."
+msgstr ""
+
+#: ../../../usage/testing.rst:354
+msgid ""
+"The same pattern works for a database: let the factory accept the database "
+"configuration, and pass one that points to a test database. `pytest-"
+"databases <https://github.com/litestar-org/pytest-databases>`_ provides "
+"fixtures that start databases for tests."
+msgstr ""
+
+#: ../../../usage/testing.rst:360
 msgid "Running a live server"
 msgstr ""
 
-#: ../../../usage/testing.rst:320
+#: ../../../usage/testing.rst:362
 msgid ""
-"The test clients make use of ``httpx2``'s ability to directly call into an "
-"ASGI app, without having to run an actual server. In most cases this is "
+"The test clients make use of HTTPX's ability to directly call into an ASGI "
+"app, without having to run an actual server. In most cases this is "
 "sufficient but there are some exceptions where this won't work, due to the "
 "limitations of the emulated client-server communication."
 msgstr ""
 
-#: ../../../usage/testing.rst:325
+#: ../../../usage/testing.rst:367
 msgid ""
 "For example, when using server-sent events with an infinite generator, it "
-"will lock up the test client, since ``httpx2`` tries to consume the full "
-"response before returning a request."
+"will lock up the test client, since HTTPX tries to consume the full response "
+"before returning a request."
 msgstr ""
 
-#: ../../../usage/testing.rst:329
+#: ../../../usage/testing.rst:371
 msgid ""
 "Litestar offers two helper "
 "functions, :func:`litestar.testing.subprocess_sync_client` "
 "and :func:`litestar.testing.subprocess_async_client` that will launch a "
-"Litestar instance with in a subprocess and set up an ``httpx2`` client for "
+"Litestar instance with in a subprocess and set up an httpx client for "
 "running tests. You can either load your actual app file or create subsets "
 "from it as you would with the regular test client setup:"
 msgstr ""
 
-#: ../../../usage/testing.rst:337
+#: ../../../usage/testing.rst:379
 msgid ""
 "\"\"\"\n"
 "Assemble components into an app that shall be tested\n"
@@ -873,7 +957,7 @@ msgid ""
 "app = Litestar(route_handlers=[get_notified])"
 msgstr ""
 
-#: ../../../usage/testing.rst:340
+#: ../../../usage/testing.rst:382
 msgid ""
 "\"\"\"\n"
 "Test the app running in a subprocess\n"
@@ -882,22 +966,25 @@ msgid ""
 "import pathlib\n"
 "from collections.abc import AsyncIterator\n"
 "\n"
-"import httpx2\n"
+"import httpx\n"
+"import httpx_sse\n"
 "import pytest\n"
 "\n"
 "from litestar.testing import subprocess_async_client\n"
+"\n"
+"pytestmark = pytest.mark.anyio\n"
 "\n"
 "ROOT = pathlib.Path(__file__).parent\n"
 "\n"
 "\n"
 "@pytest.fixture(name=\"async_client\")\n"
-"async def fx_async_client() -> AsyncIterator[httpx2.AsyncClient]:\n"
+"async def fx_async_client() -> AsyncIterator[httpx.AsyncClient]:\n"
 "    async with subprocess_async_client(workdir=ROOT, "
 "app=\"subprocess_sse_app:app\") as client:\n"
 "        yield client\n"
 "\n"
 "\n"
-"async def test_subprocess_async_client(async_client: httpx2.AsyncClient) -> "
+"async def test_subprocess_async_client(async_client: httpx.AsyncClient) -> "
 "None:\n"
 "    \"\"\"Demonstrates functionality of the async client with an infinite "
 "SSE source that cannot be tested with the\n"
@@ -905,33 +992,34 @@ msgid ""
 "    \"\"\"\n"
 "    topic = \"demo\"\n"
 "\n"
-"    async with async_client.sse(f\"/notify/{topic}\") as event_source:\n"
-"        async for event in event_source:\n"
+"    async with httpx_sse.aconnect_sse(async_client, \"GET\", f\"/notify/"
+"{topic}\") as event_source:\n"
+"        async for event in event_source.aiter_sse():\n"
 "            assert event.data == topic\n"
 "            break"
 msgstr ""
 
-#: ../../../usage/testing.rst:342
+#: ../../../usage/testing.rst:384
 msgid ""
 "By default, the subprocess client will capture all output from the litestar "
 "instance. To discard output in the main (testing) process, set the "
 "``capture_output`` argument to ``False`` when creating the client:"
 msgstr ""
 
-#: ../../../usage/testing.rst:345
+#: ../../../usage/testing.rst:387
 msgid ""
 "@pytest.fixture(name=\"async_client\")\n"
-"async def fx_async_client() -> AsyncIterator[httpx2.AsyncClient]:\n"
+"async def fx_async_client() -> AsyncIterator[httpx.AsyncClient]:\n"
 "    async with subprocess_async_client(workdir=ROOT, "
 "app=\"subprocess_sse_app:app\", capture_output=False) as client:\n"
 "        yield client"
 msgstr ""
 
-#: ../../../usage/testing.rst:353
+#: ../../../usage/testing.rst:395
 msgid "RequestFactory"
 msgstr ""
 
-#: ../../../usage/testing.rst:355
+#: ../../../usage/testing.rst:397
 msgid ""
 "Another helper is the :class:`RequestFactory "
 "<litestar.testing.RequestFactory>` class, which creates instances "
@@ -940,88 +1028,48 @@ msgid ""
 "you need to test logic that expects to receive a request object."
 msgstr ""
 
-#: ../../../usage/testing.rst:359
+#: ../../../usage/testing.rst:401
 msgid ""
 "For example, lets say we wanted to unit test a *guard* function in "
 "isolation, to which end we'll reuse the examples from the :doc:`route guards "
 "</usage/security/guards>` documentation:"
 msgstr ""
 
-#: ../../../usage/testing.rst:364
-msgid "``my_app/guards.py``"
-msgstr ""
-
-#: ../../../usage/testing.rst:364
-msgid ""
-"from litestar import Request\n"
-"from litestar.exceptions import NotAuthorizedException\n"
-"from litestar.handlers.base import BaseRouteHandler\n"
-"\n"
-"\n"
-"def secret_token_guard(request: Request, route_handler: BaseRouteHandler) -> "
-"None:\n"
-"    if (\n"
-"        route_handler.opt.get(\"secret\")\n"
-"        and not request.headers.get(\"Secret-Header\", \"\") == "
-"route_handler.opt[\"secret\"]\n"
-"    ):\n"
-"        raise NotAuthorizedException()"
-msgstr ""
-
-#: ../../../usage/testing.rst:378
-msgid "We already have our route handler in place:"
-msgstr ""
-
-#: ../../../usage/testing.rst:381
-msgid "``my_app/secret.py``"
-msgstr ""
-
-#: ../../../usage/testing.rst:381
-msgid ""
-"from os import environ\n"
-"\n"
-"from litestar import get\n"
-"\n"
-"from my_app.guards import secret_token_guard\n"
-"\n"
-"\n"
-"@get(path=\"/secret\", guards=[secret_token_guard], opt={\"secret\": "
-"environ.get(\"SECRET\")})\n"
-"def secret_endpoint() -> None: ..."
-msgstr ""
-
-#: ../../../usage/testing.rst:393
-msgid "We could thus test the guard function like so:"
-msgstr ""
-
-#: ../../../usage/testing.rst:396
+#: ../../../usage/testing.rst:405
 msgid "``tests/guards/test_secret_token_guard.py``"
 msgstr ""
 
-#: ../../../usage/testing.rst:396
+#: ../../../usage/testing.rst:405
 msgid ""
 "import pytest\n"
 "\n"
+"from litestar import get\n"
+"from litestar.connection import ASGIConnection\n"
 "from litestar.exceptions import NotAuthorizedException\n"
+"from litestar.handlers import BaseRouteHandler\n"
 "from litestar.testing import RequestFactory\n"
 "\n"
-"from my_app.guards import secret_token_guard\n"
-"from my_app.secret import secret_endpoint\n"
 "\n"
-"request = RequestFactory().get(\"/\")\n"
+"def secret_token_guard(connection: ASGIConnection, route_handler: "
+"BaseRouteHandler) -> None:\n"
+"    if connection.headers.get(\"Secret-Header\") != "
+"route_handler.opt[\"secret\"]:\n"
+"        raise NotAuthorizedException()\n"
 "\n"
 "\n"
-"def test_secret_token_guard_failure_scenario():\n"
-"    copied_endpoint_handler = secret_endpoint.copy()\n"
-"    copied_endpoint_handler.opt[\"secret\"] = None\n"
+"@get(\"/secret\", guards=[secret_token_guard], opt={\"secret\": \"super-"
+"secret\"})\n"
+"async def secret_endpoint() -> None: ...\n"
+"\n"
+"\n"
+"def test_secret_token_guard_failure_scenario() -> None:\n"
+"    request = RequestFactory().get(\"/\")\n"
 "    with pytest.raises(NotAuthorizedException):\n"
-"        secret_token_guard(request=request, "
-"route_handler=copied_endpoint_handler)\n"
+"        secret_token_guard(request, secret_endpoint)\n"
 "\n"
 "\n"
-"def test_secret_token_guard_success_scenario():\n"
-"    copied_endpoint_handler = secret_endpoint.copy()\n"
-"    copied_endpoint_handler.opt[\"secret\"] = \"super-secret\"\n"
-"    secret_token_guard(request=request, "
-"route_handler=copied_endpoint_handler)"
+"def test_secret_token_guard_success_scenario() -> None:\n"
+"    request = RequestFactory().get(\"/\", headers={\"Secret-Header\": "
+"\"super-secret\"})\n"
+"    secret_token_guard(request, secret_endpoint)"
 msgstr ""

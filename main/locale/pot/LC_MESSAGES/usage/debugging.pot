@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Litestar main\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-19 17:13+0000\n"
+"POT-Creation-Date: 2026-12-28 19:25+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -22,77 +22,117 @@ msgid "Debugging"
 msgstr ""
 
 #: ../../../usage/debugging.rst:5
-msgid "Using the Python debugger"
+msgid "Debug mode"
 msgstr ""
 
 #: ../../../usage/debugging.rst:7
 msgid ""
-"You can configure Litestar to drop into the :doc:`Python Debugger <python:"
-"library/pdb>` when an exception occurs. This can be configured in different "
-"ways:"
+"In debug mode, the response to an unhandled exception contains the stack "
+"trace. It can be enabled in different ways:"
 msgstr ""
 
-#: ../../../usage/debugging.rst:10
-msgid "Configuring ``Litestar`` with the ``pdb_on_exception`` option"
+#: ../../../usage/debugging.rst:9
+msgid "Configuring ``Litestar`` with the ``debug`` option"
 msgstr ""
 
-#: ../../../usage/debugging.rst:12
-msgid "app = Litestar(pdb_on_exception=True)"
+#: ../../../usage/debugging.rst:11
+msgid "app = Litestar(debug=True)"
+msgstr ""
+
+#: ../../../usage/debugging.rst:15
+msgid "Running your app with the CLI and using the ``--debug`` flag"
 msgstr ""
 
 #: ../../../usage/debugging.rst:16
-msgid "Running your app with the CLI and using the ``--pdb`` flag"
+msgid "litestar run --debug"
 msgstr ""
 
-#: ../../../usage/debugging.rst:17
-msgid "litestar run --pdb"
+#: ../../../usage/debugging.rst:20
+msgid "Using the ``LITESTAR_DEBUG`` environment variable"
 msgstr ""
 
 #: ../../../usage/debugging.rst:21
+msgid "``LITESTAR_DEBUG=1``"
+msgstr ""
+
+#: ../../../usage/debugging.rst:24
+msgid ""
+"Do not enable debug mode in production: The stack trace exposes parts of the "
+"source code of your application to clients."
+msgstr ""
+
+#: ../../../usage/debugging.rst:29
+msgid "Using the Python debugger"
+msgstr ""
+
+#: ../../../usage/debugging.rst:31
+msgid ""
+"You can configure Litestar to drop into the :doc:`Python Debugger "
+"<python:library/pdb>` when an exception occurs. This is meant for "
+"development only, and can be configured in different ways:"
+msgstr ""
+
+#: ../../../usage/debugging.rst:34
+msgid "Configuring ``Litestar`` with the ``pdb_on_exception`` option"
+msgstr ""
+
+#: ../../../usage/debugging.rst:36
+msgid "app = Litestar(pdb_on_exception=True)"
+msgstr ""
+
+#: ../../../usage/debugging.rst:40
+msgid "Running your app with the CLI and using the ``--pdb`` flag"
+msgstr ""
+
+#: ../../../usage/debugging.rst:41
+msgid "litestar run --pdb"
+msgstr ""
+
+#: ../../../usage/debugging.rst:45
 msgid "Using the ``LITESTAR_PDB`` environment variable"
 msgstr ""
 
-#: ../../../usage/debugging.rst:22
+#: ../../../usage/debugging.rst:46
 msgid "``LITESTAR_PDB=1``"
 msgstr ""
 
-#: ../../../usage/debugging.rst:26
+#: ../../../usage/debugging.rst:50
 msgid "Debugging with an IDE"
 msgstr ""
 
-#: ../../../usage/debugging.rst:28
+#: ../../../usage/debugging.rst:52
 msgid ""
 "You can easily attach your IDEs debugger to your application, whether you're "
 "running it via the CLI or a webserver like `uvicorn <https://uvicorn.dev/>`_."
 msgstr ""
 
-#: ../../../usage/debugging.rst:32
+#: ../../../usage/debugging.rst:56
 msgid "Intellij / PyCharm"
 msgstr ""
 
-#: ../../../usage/debugging.rst:35 ../../../usage/debugging.rst:77
+#: ../../../usage/debugging.rst:59 ../../../usage/debugging.rst:101
 msgid "Using the CLI"
 msgstr ""
 
-#: ../../../usage/debugging.rst:37 ../../../usage/debugging.rst:60
+#: ../../../usage/debugging.rst:61 ../../../usage/debugging.rst:84
 msgid "Create a new debug configuration via ``Run`` > ``Edit Configurations``"
 msgstr ""
 
-#: ../../../usage/debugging.rst:38
+#: ../../../usage/debugging.rst:62
 msgid "Select ``Module name`` option and set it to ``litestar``"
 msgstr ""
 
-#: ../../../usage/debugging.rst:39
+#: ../../../usage/debugging.rst:63
 msgid ""
 "Add the ``run`` parameter and optionally additional parameters you want to "
 "pass to the CLI"
 msgstr ""
 
-#: ../../../usage/debugging.rst:44 ../../../usage/debugging.rst:66
+#: ../../../usage/debugging.rst:68 ../../../usage/debugging.rst:90
 msgid "Run your application in the debugger via ``Run`` > ``Debug Litestar``"
 msgstr ""
 
-#: ../../../usage/debugging.rst:51
+#: ../../../usage/debugging.rst:75
 msgid ""
 "Breakpoints inside route handlers might not work correctly when used in "
 "conjunction with the ``--reload`` and ``--web-concurrency`` parameters. If "
@@ -101,41 +141,41 @@ msgid ""
 "to process``."
 msgstr ""
 
-#: ../../../usage/debugging.rst:58 ../../../usage/debugging.rst:105
+#: ../../../usage/debugging.rst:82 ../../../usage/debugging.rst:129
 msgid "Using uvicorn"
 msgstr ""
 
-#: ../../../usage/debugging.rst:61
+#: ../../../usage/debugging.rst:85
 msgid "Select ``Module name`` option and set it to ``uvicorn``"
 msgstr ""
 
-#: ../../../usage/debugging.rst:62
+#: ../../../usage/debugging.rst:86
 msgid ""
 "Add the ``app:app`` parameter (or the equivalent path to your application "
 "object)"
 msgstr ""
 
-#: ../../../usage/debugging.rst:73
+#: ../../../usage/debugging.rst:97
 msgid "VS Code"
 msgstr ""
 
-#: ../../../usage/debugging.rst:80 ../../../usage/debugging.rst:107
+#: ../../../usage/debugging.rst:104 ../../../usage/debugging.rst:131
 msgid "Add a new debugging configuration via ``Run`` > ``Add configuration``"
 msgstr ""
 
-#: ../../../usage/debugging.rst:83 ../../../usage/debugging.rst:110
+#: ../../../usage/debugging.rst:107 ../../../usage/debugging.rst:134
 msgid "From the ``Select a debug configuration`` dialog, select ``Module``"
 msgstr ""
 
-#: ../../../usage/debugging.rst:85
+#: ../../../usage/debugging.rst:109
 msgid "Enter ``litestar`` as the module name"
 msgstr ""
 
-#: ../../../usage/debugging.rst:87 ../../../usage/debugging.rst:114
+#: ../../../usage/debugging.rst:111 ../../../usage/debugging.rst:138
 msgid "In the opened JSON file, alter the configuration as follows:"
 msgstr ""
 
-#: ../../../usage/debugging.rst:88
+#: ../../../usage/debugging.rst:112
 msgid ""
 "{\n"
 "    \"name\": \"Python: Litestar app\",\n"
@@ -147,15 +187,15 @@ msgid ""
 "}"
 msgstr ""
 
-#: ../../../usage/debugging.rst:99 ../../../usage/debugging.rst:126
+#: ../../../usage/debugging.rst:123 ../../../usage/debugging.rst:150
 msgid "Run your application via the debugger via ``Run`` > ``Start debugging``"
 msgstr ""
 
-#: ../../../usage/debugging.rst:112
+#: ../../../usage/debugging.rst:136
 msgid "Enter ``uvicorn`` as the module name"
 msgstr ""
 
-#: ../../../usage/debugging.rst:115
+#: ../../../usage/debugging.rst:139
 msgid ""
 "{\n"
 "    \"name\": \"Python: Litestar app\",\n"
@@ -167,13 +207,13 @@ msgid ""
 "}"
 msgstr ""
 
-#: ../../../usage/debugging.rst:132
+#: ../../../usage/debugging.rst:156
 msgid "Customizing the debugger"
 msgstr ""
 
-#: ../../../usage/debugging.rst:134
+#: ../../../usage/debugging.rst:158
 msgid ""
-"You can configure Litestar with the debug_module option to enable "
+"You can configure Litestar with the ``debugger_module`` option to enable "
 "interactive debugging. Currently, it supports the following debugging tools: "
 "`ipdb <https://github.com/gotcha/ipdb>`_, `PuDB <https://documen.tician.de/"
 "pudb/>`_ and `pdbr <https://github.com/cansarigol/pdbr>`_. Also supports "
@@ -181,7 +221,7 @@ msgid ""
 "<https://docs.python.org/3/library/pdb.html>`_."
 msgstr ""
 
-#: ../../../usage/debugging.rst:139
+#: ../../../usage/debugging.rst:163
 msgid ""
 "import ipdb\n"
 "\n"

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Litestar main\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 21:40+0000\n"
+"POT-Creation-Date: 2026-12-28 19:25+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -137,8 +137,9 @@ msgstr ""
 #: litestar.plugins.problem_details.ProblemDetailsPlugin.on_app_init:6
 msgid ""
 "from litestar import Litestar, get\n"
-"from litestar.di import Provider\n"
-"from litestar.plugins import InitPluginProtocol\n"
+"from litestar.config.app import AppConfig\n"
+"from litestar.di import NamedDependency, Provider\n"
+"from litestar.plugins import InitPlugin\n"
 "\n"
 "\n"
 "def get_name() -> str:\n"
@@ -146,11 +147,11 @@ msgid ""
 "\n"
 "\n"
 "@get(\"/my-path\")\n"
-"def my_route_handler(name: str) -> dict[str, str]:\n"
+"def my_route_handler(name: NamedDependency[str]) -> dict[str, str]:\n"
 "    return {\"hello\": name}\n"
 "\n"
 "\n"
-"class MyPlugin(InitPluginProtocol):\n"
+"class MyPlugin(InitPlugin):\n"
 "    def on_app_init(self, app_config: AppConfig) -> AppConfig:\n"
 "        app_config.dependencies[\"name\"] = Provider(\n"
 "            get_name, key=\"name\", sync_to_thread=False\n"
@@ -163,7 +164,7 @@ msgid ""
 msgstr ""
 
 #: ../../../../litestar/plugins/problem_details.py:docstring of
-#: litestar.plugins.problem_details.ProblemDetailsPlugin.on_app_init:32
+#: litestar.plugins.problem_details.ProblemDetailsPlugin.on_app_init:33
 msgid "The :class:`AppConfig <litestar.config.app.AppConfig>` instance."
 msgstr ""
 
@@ -172,6 +173,6 @@ msgid "Returns"
 msgstr ""
 
 #: ../../../../litestar/plugins/problem_details.py:docstring of
-#: litestar.plugins.problem_details.ProblemDetailsPlugin.on_app_init:34
+#: litestar.plugins.problem_details.ProblemDetailsPlugin.on_app_init:35
 msgid "The app config object."
 msgstr ""

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Litestar main\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-19 17:13+0000\n"
+"POT-Creation-Date: 2026-12-28 19:25+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -67,15 +67,23 @@ msgstr ""
 
 #: ../../../usage/openapi/ui_plugins.rst:25
 msgid ""
+"By default, the Scalar UI is served at ``/schema`` and ``/schema/scalar``, "
+"and the schema at ``/schema/openapi.json``."
+msgstr ""
+
+#: ../../../usage/openapi/ui_plugins.rst:27
+msgid ""
 "Using OpenAPI UI Plugins is as simple as importing the plugin, instantiating "
-"it, and adding it to the OpenAPIConfig."
+"it, and adding it to the OpenAPIConfig. If multiple plugins are used, the "
+"first one is also served at ``/schema``. With ``render_plugins=[]``, only "
+"the schema is served."
 msgstr ""
 
 #: ../../../usage/openapi/ui_plugins.rst:0
 msgid "scalar"
 msgstr ""
 
-#: ../../../usage/openapi/ui_plugins.rst:33
+#: ../../../usage/openapi/ui_plugins.rst:37
 msgid ""
 "from litestar import Litestar, get\n"
 "from litestar.openapi.config import OpenAPIConfig\n"
@@ -102,7 +110,7 @@ msgstr ""
 msgid "redoc"
 msgstr ""
 
-#: ../../../usage/openapi/ui_plugins.rst:39
+#: ../../../usage/openapi/ui_plugins.rst:43
 msgid ""
 "from litestar import Litestar, get\n"
 "from litestar.openapi.config import OpenAPIConfig\n"
@@ -129,7 +137,7 @@ msgstr ""
 msgid "stoplight"
 msgstr ""
 
-#: ../../../usage/openapi/ui_plugins.rst:45
+#: ../../../usage/openapi/ui_plugins.rst:49
 msgid ""
 "from litestar import Litestar, get\n"
 "from litestar.openapi.config import OpenAPIConfig\n"
@@ -156,7 +164,7 @@ msgstr ""
 msgid "swagger"
 msgstr ""
 
-#: ../../../usage/openapi/ui_plugins.rst:51
+#: ../../../usage/openapi/ui_plugins.rst:55
 msgid ""
 "from litestar import Litestar, get\n"
 "from litestar.openapi.config import OpenAPIConfig\n"
@@ -183,7 +191,7 @@ msgstr ""
 msgid "yaml"
 msgstr ""
 
-#: ../../../usage/openapi/ui_plugins.rst:57
+#: ../../../usage/openapi/ui_plugins.rst:61
 msgid ""
 "from litestar import Litestar, get\n"
 "from litestar.openapi.config import OpenAPIConfig\n"
@@ -206,7 +214,7 @@ msgid ""
 ")"
 msgstr ""
 
-#: ../../../usage/openapi/ui_plugins.rst:60
+#: ../../../usage/openapi/ui_plugins.rst:64
 msgid ""
 "Rendering YAML requires the `PyYAML <https://pyyaml.org/wiki/"
 "PyYAMLDocumentation>`_ library, which can be installed via the "
@@ -217,11 +225,11 @@ msgstr ""
 msgid "multiple"
 msgstr ""
 
-#: ../../../usage/openapi/ui_plugins.rst:67
+#: ../../../usage/openapi/ui_plugins.rst:71
 msgid "Any combination of UIs can be served."
 msgstr ""
 
-#: ../../../usage/openapi/ui_plugins.rst:67
+#: ../../../usage/openapi/ui_plugins.rst:71
 msgid ""
 "from litestar import Litestar, get\n"
 "from litestar.openapi.config import OpenAPIConfig\n"
@@ -245,74 +253,74 @@ msgid ""
 ")"
 msgstr ""
 
-#: ../../../usage/openapi/ui_plugins.rst:72
+#: ../../../usage/openapi/ui_plugins.rst:76
 msgid "Configuring OpenAPI UI Plugins"
 msgstr ""
 
-#: ../../../usage/openapi/ui_plugins.rst:74
+#: ../../../usage/openapi/ui_plugins.rst:78
 msgid ""
 "Each plugin can be tailored to meet your unique requirements by passing "
 "options at instantiation. For full details on each plugin's options, see "
 "the :doc:`API Reference </reference/openapi/plugins>`."
 msgstr ""
 
-#: ../../../usage/openapi/ui_plugins.rst:77
+#: ../../../usage/openapi/ui_plugins.rst:81
 msgid "All plugins support:"
 msgstr ""
 
-#: ../../../usage/openapi/ui_plugins.rst:79
+#: ../../../usage/openapi/ui_plugins.rst:83
 msgid ""
 "``path``: Each plugin has its own default, e.g., ``/scalar`` for Scalar. "
 "This can be overridden to serve the UI at a different path."
 msgstr ""
 
-#: ../../../usage/openapi/ui_plugins.rst:81
+#: ../../../usage/openapi/ui_plugins.rst:85
 msgid ""
 "``media_type``: The default media type for the plugin, typically the default "
 "is ``text/html``."
 msgstr ""
 
-#: ../../../usage/openapi/ui_plugins.rst:82
+#: ../../../usage/openapi/ui_plugins.rst:86
 msgid ""
 "``favicon``: A string that should be a valid ``<link>`` tag, e.g., ``<link "
 "rel=\"icon\" href=\"https://example.com/favicon.ico\">``."
 msgstr ""
 
-#: ../../../usage/openapi/ui_plugins.rst:84
+#: ../../../usage/openapi/ui_plugins.rst:88
 msgid ""
 "``style``: A string that should be a valid ``<style>`` tag, e.g., "
 "``<style>body { margin: 0; padding: 0; }``</style>.``"
 msgstr ""
 
-#: ../../../usage/openapi/ui_plugins.rst:86
+#: ../../../usage/openapi/ui_plugins.rst:90
 msgid "Most plugins support the following additional options:"
 msgstr ""
 
-#: ../../../usage/openapi/ui_plugins.rst:88
+#: ../../../usage/openapi/ui_plugins.rst:92
 msgid ""
 "``version``: The version of the UIs JS and (in some cases) CSS bundle to "
 "use. We use the ``version`` to construct the URL to retrieve the bundle from "
-"``unpkg``, e.g., ``https://unpkg.com/@stoplight/elements@<version>/web-"
+"a CDN, e.g., ``https://unpkg.com/@stoplight/elements@<version>/web-"
 "components.min.js``"
 msgstr ""
 
-#: ../../../usage/openapi/ui_plugins.rst:90
+#: ../../../usage/openapi/ui_plugins.rst:94
 msgid ""
 "``js_url``: The URL to the JS bundle. If provided, this will override the "
 "``version`` option."
 msgstr ""
 
-#: ../../../usage/openapi/ui_plugins.rst:91
+#: ../../../usage/openapi/ui_plugins.rst:95
 msgid ""
 "``css_url``: The URL to the CSS bundle. If provided, this will override the "
 "``version`` option."
 msgstr ""
 
-#: ../../../usage/openapi/ui_plugins.rst:93
+#: ../../../usage/openapi/ui_plugins.rst:97
 msgid "Here's some example plugin configurations:"
 msgstr ""
 
-#: ../../../usage/openapi/ui_plugins.rst:101
+#: ../../../usage/openapi/ui_plugins.rst:105
 msgid ""
 "from litestar.openapi.plugins import ScalarRenderPlugin\n"
 "\n"
@@ -329,58 +337,58 @@ msgid ""
 ")"
 msgstr ""
 
-#: ../../../usage/openapi/ui_plugins.rst:107
+#: ../../../usage/openapi/ui_plugins.rst:111
 msgid ""
 "from litestar.openapi.plugins import RedocRenderPlugin\n"
 "\n"
 "redoc_plugin = RedocRenderPlugin(\n"
-"    version=\"latest\",\n"
+"    version=\"v3.1.0\",\n"
 "    google_fonts=True,\n"
 "    path=\"/redoc\",\n"
 "    js_url=\"https://cdn.company.internal/redoc/custom-redoc.js\",\n"
 ")"
 msgstr ""
 
-#: ../../../usage/openapi/ui_plugins.rst:111
+#: ../../../usage/openapi/ui_plugins.rst:115
 msgid ""
 "Setting ``js_url`` lets you point the ReDoc bundle to any CDN or internal "
-"host. In ``redoc_config.py`` we override it to ``https://cdn.company."
-"internal/redoc/custom-redoc.js``. When provided, ``js_url`` takes precedence "
-"over ``version``."
+"host. In ``redoc_config.py`` we override it to ``https://"
+"cdn.company.internal/redoc/custom-redoc.js``. When provided, ``js_url`` "
+"takes precedence over ``version``."
 msgstr ""
 
-#: ../../../usage/openapi/ui_plugins.rst:119
+#: ../../../usage/openapi/ui_plugins.rst:123
 msgid ""
 "from litestar.openapi.plugins import StoplightRenderPlugin\n"
 "\n"
-"stoplight_plugin = StoplightRenderPlugin(version=\"7.7.18\", path=\"/"
+"stoplight_plugin = StoplightRenderPlugin(version=\"9.0.29\", path=\"/"
 "elements\")"
 msgstr ""
 
-#: ../../../usage/openapi/ui_plugins.rst:125
+#: ../../../usage/openapi/ui_plugins.rst:129
 msgid ""
 "from litestar.openapi.plugins import SwaggerRenderPlugin\n"
 "\n"
-"swagger_plugin = SwaggerRenderPlugin(version=\"5.18.2\", path=\"/swagger\")"
+"swagger_plugin = SwaggerRenderPlugin(version=\"5.35.0\", path=\"/swagger\")"
 msgstr ""
 
-#: ../../../usage/openapi/ui_plugins.rst:128
+#: ../../../usage/openapi/ui_plugins.rst:132
 msgid "Configuring the OpenAPI Root Path"
 msgstr ""
 
-#: ../../../usage/openapi/ui_plugins.rst:130
+#: ../../../usage/openapi/ui_plugins.rst:134
 msgid ""
 "The OpenAPI root path is the path at which the OpenAPI representations are "
-"served. By default, this is ``/schema``. This can be changed by setting the :"
-"attr:`OpenAPIConfig.path` attribute."
+"served. By default, this is ``/schema``. This can be changed by setting "
+"the :attr:`OpenAPIConfig.path` attribute."
 msgstr ""
 
-#: ../../../usage/openapi/ui_plugins.rst:133
+#: ../../../usage/openapi/ui_plugins.rst:137
 msgid ""
 "In the following example, we configure the OpenAPI root path to be ``/docs``:"
 msgstr ""
 
-#: ../../../usage/openapi/ui_plugins.rst:136
+#: ../../../usage/openapi/ui_plugins.rst:140
 msgid ""
 "from litestar import Litestar, get\n"
 "from litestar.openapi.config import OpenAPIConfig\n"
@@ -402,32 +410,71 @@ msgid ""
 ")"
 msgstr ""
 
-#: ../../../usage/openapi/ui_plugins.rst:138
+#: ../../../usage/openapi/ui_plugins.rst:142
 msgid ""
 "This will result in any of the OpenAPI endpoints being served at ``/docs`` "
 "instead of ``/schema``, e.g., ``/docs/openapi.json``."
 msgstr ""
 
-#: ../../../usage/openapi/ui_plugins.rst:142
+#: ../../../usage/openapi/ui_plugins.rst:146
+msgid "Restricting access to the documentation"
+msgstr ""
+
+#: ../../../usage/openapi/ui_plugins.rst:148
+msgid ""
+"The OpenAPI endpoints are public by default. To add guards or middleware to "
+"them, pass a router as :attr:`OpenAPIConfig.openapi_router`. Its path is "
+"used instead of :attr:`OpenAPIConfig.path`. Set ``include_in_schema=False`` "
+"on it to keep these endpoints out of the schema:"
+msgstr ""
+
+#: ../../../usage/openapi/ui_plugins.rst:153
+msgid ""
+"from typing import Any\n"
+"\n"
+"from litestar import Litestar, Router\n"
+"from litestar.connection import ASGIConnection\n"
+"from litestar.exceptions import NotAuthorizedException\n"
+"from litestar.handlers import BaseRouteHandler\n"
+"from litestar.openapi.config import OpenAPIConfig\n"
+"\n"
+"\n"
+"def docs_guard(connection: ASGIConnection[Any, Any, Any, Any], _: "
+"BaseRouteHandler) -> None:\n"
+"    if connection.cookies.get(\"docs-token\") != \"super-secret\":\n"
+"        raise NotAuthorizedException()\n"
+"\n"
+"\n"
+"app = Litestar(\n"
+"    openapi_config=OpenAPIConfig(\n"
+"        title=\"My API\",\n"
+"        version=\"0.1.0\",\n"
+"        openapi_router=Router(path=\"/schema\", route_handlers=[], "
+"guards=[docs_guard], include_in_schema=False),\n"
+"    ),\n"
+")"
+msgstr ""
+
+#: ../../../usage/openapi/ui_plugins.rst:156
 msgid "Building your own OpenAPI UI Plugin"
 msgstr ""
 
-#: ../../../usage/openapi/ui_plugins.rst:144
+#: ../../../usage/openapi/ui_plugins.rst:158
 msgid ""
 "If Litestar does not have built-in support for your OpenAPI UI framework of "
-"choice, you can easily create your own plugin by subclassing :class:"
-"`OpenAPIRenderPlugin` and implementing the :meth:`OpenAPIRenderPlugin."
-"render` method."
+"choice, you can easily create your own plugin by "
+"subclassing :class:`OpenAPIRenderPlugin` and implementing "
+"the :meth:`OpenAPIRenderPlugin.render` method."
 msgstr ""
 
-#: ../../../usage/openapi/ui_plugins.rst:147
+#: ../../../usage/openapi/ui_plugins.rst:161
 msgid ""
 "To demonstrate building a custom plugin, we'll look at a plugin very similar "
 "to the :class:`ScalarRenderPlugin` that is maintained by Litestar. Here's "
 "the finished product:"
 msgstr ""
 
-#: ../../../usage/openapi/ui_plugins.rst:151
+#: ../../../usage/openapi/ui_plugins.rst:165
 msgid ""
 "from __future__ import annotations\n"
 "\n"
@@ -472,7 +519,7 @@ msgid ""
 "        body = f\"\"\"\n"
 "                <script\n"
 "                  id=\"api-reference\"\n"
-"                  data-url=\"openapi.json\">\n"
+"                  data-url=\"{self.get_openapi_json_route(request)}\">\n"
 "                </script>\n"
 "                <script src=\"{self.js_url}\" crossorigin></script>\n"
 "                \"\"\"\n"
@@ -486,24 +533,24 @@ msgid ""
 "                \"\"\".encode()"
 msgstr ""
 
-#: ../../../usage/openapi/ui_plugins.rst:154
+#: ../../../usage/openapi/ui_plugins.rst:168
 msgid "Class definition"
 msgstr ""
 
-#: ../../../usage/openapi/ui_plugins.rst:156
+#: ../../../usage/openapi/ui_plugins.rst:170
 msgid ""
 "The class ``ScalarRenderPlugin`` inherits from :class:`OpenAPIRenderPlugin`:"
 msgstr ""
 
-#: ../../../usage/openapi/ui_plugins.rst:159
+#: ../../../usage/openapi/ui_plugins.rst:173
 msgid "class ScalarRenderPlugin(OpenAPIRenderPlugin):"
 msgstr ""
 
-#: ../../../usage/openapi/ui_plugins.rst:163
+#: ../../../usage/openapi/ui_plugins.rst:177
 msgid "``__init__`` Constructor"
 msgstr ""
 
-#: ../../../usage/openapi/ui_plugins.rst:166
+#: ../../../usage/openapi/ui_plugins.rst:180
 msgid ""
 "    def __init__(\n"
 "        self,\n"
@@ -520,73 +567,73 @@ msgid ""
 "        super().__init__(path=path, **kwargs)"
 msgstr ""
 
-#: ../../../usage/openapi/ui_plugins.rst:169
+#: ../../../usage/openapi/ui_plugins.rst:183
 msgid "We support configuration via the following arguments:"
 msgstr ""
 
-#: ../../../usage/openapi/ui_plugins.rst:171
+#: ../../../usage/openapi/ui_plugins.rst:185
 msgid "``version``: Specifies the version of Scalar to use."
 msgstr ""
 
-#: ../../../usage/openapi/ui_plugins.rst:172
+#: ../../../usage/openapi/ui_plugins.rst:186
 msgid "``js_url``: Custom URL to the Scalar JavaScript bundle."
 msgstr ""
 
-#: ../../../usage/openapi/ui_plugins.rst:173
+#: ../../../usage/openapi/ui_plugins.rst:187
 msgid "``css_url``: Custom URL to the Scalar CSS bundle."
 msgstr ""
 
-#: ../../../usage/openapi/ui_plugins.rst:174
+#: ../../../usage/openapi/ui_plugins.rst:188
 msgid "``path``: The URL path where the Scalar UI will be served."
 msgstr ""
 
-#: ../../../usage/openapi/ui_plugins.rst:175
+#: ../../../usage/openapi/ui_plugins.rst:189
 msgid "``**kwargs``: Captures additional arguments to pass to the superclass."
 msgstr ""
 
-#: ../../../usage/openapi/ui_plugins.rst:177
+#: ../../../usage/openapi/ui_plugins.rst:191
 msgid ""
 "And we construct a url for the Scalar JavaScript bundle if one is not "
 "provided:"
 msgstr ""
 
-#: ../../../usage/openapi/ui_plugins.rst:180
+#: ../../../usage/openapi/ui_plugins.rst:194
 msgid ""
 "        self.js_url = js_url or f\"https://cdn.jsdelivr.net/npm/@scalar/api-"
 "reference@{version}\""
 msgstr ""
 
-#: ../../../usage/openapi/ui_plugins.rst:184
+#: ../../../usage/openapi/ui_plugins.rst:198
 msgid "``render()``"
 msgstr ""
 
-#: ../../../usage/openapi/ui_plugins.rst:187
+#: ../../../usage/openapi/ui_plugins.rst:201
 msgid ""
 "    def render(self, request: Request, openapi_schema: dict[str, Any]) -> "
 "bytes:"
 msgstr ""
 
-#: ../../../usage/openapi/ui_plugins.rst:190
+#: ../../../usage/openapi/ui_plugins.rst:204
 msgid ""
 "Finally we define the ``render`` method, which is called by Litestar to "
 "render the UI. It receives the a :class:`Request` object and the "
 "``openapi_schema`` as a dictionary."
 msgstr ""
 
-#: ../../../usage/openapi/ui_plugins.rst:193
+#: ../../../usage/openapi/ui_plugins.rst:207
 msgid ""
 "Inside the ``render`` method, we construct the HTML to render the UI, and "
-"return it as a string."
+"return it as bytes."
 msgstr ""
 
-#: ../../../usage/openapi/ui_plugins.rst:195
+#: ../../../usage/openapi/ui_plugins.rst:209
 msgid ""
 "``head``: Defines the HTML ``<head>`` section, including the title from "
 "``openapi_schema``, any additional styles (``self.style``), the favicon and "
 "custom style sheet if one is provided:"
 msgstr ""
 
-#: ../../../usage/openapi/ui_plugins.rst:199
+#: ../../../usage/openapi/ui_plugins.rst:213
 msgid ""
 "        style_sheet_link = f'<link rel=\"stylesheet\" type=\"text/css\" "
 "href=\"{self.css_url}\">' if self.css_url else \"\"\n"
@@ -603,30 +650,30 @@ msgid ""
 "                \"\"\""
 msgstr ""
 
-#: ../../../usage/openapi/ui_plugins.rst:202
+#: ../../../usage/openapi/ui_plugins.rst:216
 msgid ""
 "``body``: Constructs the HTML ``<body>``, including a link to the OpenAPI "
 "JSON, and the JavaScript bundle:"
 msgstr ""
 
-#: ../../../usage/openapi/ui_plugins.rst:205
+#: ../../../usage/openapi/ui_plugins.rst:219
 msgid ""
 "        body = f\"\"\"\n"
 "                <script\n"
 "                  id=\"api-reference\"\n"
-"                  data-url=\"openapi.json\">\n"
+"                  data-url=\"{self.get_openapi_json_route(request)}\">\n"
 "                </script>\n"
 "                <script src=\"{self.js_url}\" crossorigin></script>\n"
 "                \"\"\""
 msgstr ""
 
-#: ../../../usage/openapi/ui_plugins.rst:208
+#: ../../../usage/openapi/ui_plugins.rst:222
 msgid ""
 "Finally, returns a complete HTML document (as a byte string), combining head "
 "and body."
 msgstr ""
 
-#: ../../../usage/openapi/ui_plugins.rst:211
+#: ../../../usage/openapi/ui_plugins.rst:225
 msgid ""
 "        return f\"\"\"\n"
 "                <!DOCTYPE html>\n"
@@ -637,24 +684,25 @@ msgid ""
 "                \"\"\".encode()"
 msgstr ""
 
-#: ../../../usage/openapi/ui_plugins.rst:215
+#: ../../../usage/openapi/ui_plugins.rst:229
 msgid "Interacting with the ``Router``"
 msgstr ""
 
-#: ../../../usage/openapi/ui_plugins.rst:217
+#: ../../../usage/openapi/ui_plugins.rst:231
 msgid ""
 "An instance of :class:`Router` is used to serve the OpenAPI endpoints and is "
 "made available to plugins via the :meth:`OpenAPIRenderPlugin.receive_router` "
 "method."
 msgstr ""
 
-#: ../../../usage/openapi/ui_plugins.rst:220
+#: ../../../usage/openapi/ui_plugins.rst:234
 msgid ""
 "This can be used for a variety of purposes, including adding additional "
-"routes to the ``Router``."
+"routes to the ``Router``. The plugin in this example has no default path, so "
+"it has to be created with one, e.g. ``MyOpenAPIPlugin(path=\"/custom\")``."
 msgstr ""
 
-#: ../../../usage/openapi/ui_plugins.rst:223
+#: ../../../usage/openapi/ui_plugins.rst:238
 msgid ""
 "from __future__ import annotations\n"
 "\n"
@@ -682,25 +730,26 @@ msgid ""
 "        router.register(something)"
 msgstr ""
 
-#: ../../../usage/openapi/ui_plugins.rst:226
+#: ../../../usage/openapi/ui_plugins.rst:241
 msgid "OAuth2 in Swagger UI"
 msgstr ""
 
-#: ../../../usage/openapi/ui_plugins.rst:228
+#: ../../../usage/openapi/ui_plugins.rst:243
 msgid ""
-"When using Swagger, OAuth2 settings can be configured via the :paramref:`~."
-"openapi.plugins.SwaggerRenderPlugin.init_oauth` param of :meth:"
-"`SwaggerRenderPlugin <litestar.openapi.plugins.SwaggerRenderPlugin."
-"__init__>`, which can be set to a dictionary containing the parameters "
-"described in the Swagger UI documentation for OAuth2 `here <https://swagger."
-"io/docs/open-source-tools/swagger-ui/usage/oauth2/>`_."
+"When using Swagger, OAuth2 settings can be configured via "
+"the :paramref:`~.openapi.plugins.SwaggerRenderPlugin.init_oauth` param "
+"of :meth:`SwaggerRenderPlugin "
+"<litestar.openapi.plugins.SwaggerRenderPlugin.__init__>`, which can be set "
+"to a dictionary containing the parameters described in the Swagger UI "
+"documentation for OAuth2 `here <https://swagger.io/docs/open-source-tools/"
+"swagger-ui/usage/oauth2/>`_."
 msgstr ""
 
-#: ../../../usage/openapi/ui_plugins.rst:233
+#: ../../../usage/openapi/ui_plugins.rst:248
 msgid "With that, you can preset your clientId or enable PKCE support."
 msgstr ""
 
-#: ../../../usage/openapi/ui_plugins.rst:236
+#: ../../../usage/openapi/ui_plugins.rst:251
 msgid ""
 "from litestar import Litestar, get\n"
 "from litestar.openapi.config import OpenAPIConfig\n"
@@ -734,14 +783,59 @@ msgid ""
 ")"
 msgstr ""
 
-#: ../../../usage/openapi/ui_plugins.rst:239
+#: ../../../usage/openapi/ui_plugins.rst:254
 msgid "CDN and offline file support"
 msgstr ""
 
-#: ../../../usage/openapi/ui_plugins.rst:241
+#: ../../../usage/openapi/ui_plugins.rst:256
 msgid ""
-"Each plugin supports ``js_url`` and ``css_url`` attributes, which can be "
-"used to specify a custom URL to the JavaScript. These can be used to serve "
-"the JavaScript and CSS from a CDN, or to serve the files from a local "
-"directory."
+"The plugins for Scalar, Stoplight Elements and Swagger UI support ``js_url`` "
+"and ``css_url`` attributes, which can be used to specify a custom URL to the "
+"JavaScript and CSS. ReDoc only supports ``js_url``. These can be used to "
+"serve the files from another CDN, or from a local directory."
+msgstr ""
+
+#: ../../../usage/openapi/ui_plugins.rst:260
+msgid ""
+"The ``favicon`` is loaded from an external host as well, unless it is set. "
+"Swagger UI additionally needs ``standalone_preset_js_url``, and ReDoc "
+"``google_fonts=False``:"
+msgstr ""
+
+#: ../../../usage/openapi/ui_plugins.rst:264
+msgid "Serving Swagger UI without a CDN"
+msgstr ""
+
+#: ../../../usage/openapi/ui_plugins.rst:264
+msgid ""
+"from pathlib import Path\n"
+"\n"
+"from litestar import Litestar\n"
+"from litestar.openapi.config import OpenAPIConfig\n"
+"from litestar.openapi.plugins import SwaggerRenderPlugin\n"
+"from litestar.static_files import create_static_files_router\n"
+"\n"
+"# contains the files of https://www.npmjs.com/package/swagger-ui-dist\n"
+"SWAGGER_UI_DIRECTORY = Path(\"swagger-ui-dist\")\n"
+"\n"
+"app = Litestar(\n"
+"    route_handlers=[\n"
+"        create_static_files_router(path=\"/swagger-ui\", "
+"directories=[SWAGGER_UI_DIRECTORY], include_in_schema=False)\n"
+"    ],\n"
+"    openapi_config=OpenAPIConfig(\n"
+"        title=\"Litestar Example\",\n"
+"        version=\"0.0.1\",\n"
+"        render_plugins=[\n"
+"            SwaggerRenderPlugin(\n"
+"                js_url=\"/swagger-ui/swagger-ui-bundle.js\",\n"
+"                css_url=\"/swagger-ui/swagger-ui.css\",\n"
+"                standalone_preset_js_url=\"/swagger-ui/swagger-ui-standalone-"
+"preset.js\",\n"
+"                favicon='<link rel=\"icon\" href=\"/swagger-ui/"
+"favicon-32x32.png\">',\n"
+"            )\n"
+"        ],\n"
+"    ),\n"
+")"
 msgstr ""

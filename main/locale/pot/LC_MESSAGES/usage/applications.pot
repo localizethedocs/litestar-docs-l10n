@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Litestar main\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 21:40+0000\n"
+"POT-Creation-Date: 2026-12-28 19:25+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -208,57 +208,64 @@ msgstr ""
 
 #: ../../../usage/applications.rst:72
 msgid ""
+"On startup, the lifespan :term:`context managers <asynchronous context "
+"manager>` are entered in the order given, then "
+"the :paramref:`~litestar.app.Litestar.on_startup` hooks are called."
+msgstr ""
+
+#: ../../../usage/applications.rst:75
+msgid ""
 "When multiple lifespan context managers "
 "and :paramref:`~litestar.app.Litestar.on_shutdown`  hooks are specified, "
 "Litestar will invoke the :term:`context managers <asynchronous context "
 "manager>` in inverse order before the shutdown hooks are invoked."
 msgstr ""
 
-#: ../../../usage/applications.rst:76
+#: ../../../usage/applications.rst:79
 msgid ""
 "Consider the case where there are two lifespan context managers ``ctx_a`` "
 "and ``ctx_b`` as well as two shutdown hooks ``hook_a`` and ``hook_b`` as "
 "shown in the following code:"
 msgstr ""
 
-#: ../../../usage/applications.rst:80
+#: ../../../usage/applications.rst:83
 msgid ""
 "Example of multiple :term:`context managers <asynchronous context manager>` "
 "and shutdown hooks"
 msgstr ""
 
-#: ../../../usage/applications.rst:80
+#: ../../../usage/applications.rst:83
 msgid "app = Litestar(lifespan=[ctx_a, ctx_b], on_shutdown=[hook_a, hook_b])"
 msgstr ""
 
-#: ../../../usage/applications.rst:84
+#: ../../../usage/applications.rst:87
 msgid "During shutdown, they are executed in the following order:"
 msgstr ""
 
-#: ../../../usage/applications.rst:91
+#: ../../../usage/applications.rst:94
 msgid ""
 "As seen, the :term:`context managers <asynchronous context manager>` are "
 "invoked in inverse order. On the other hand, the shutdown hooks are invoked "
 "in their specified order."
 msgstr ""
 
-#: ../../../usage/applications.rst:97 ../../../usage/applications.rst:122
-#: ../../../usage/applications.rst:134
+#: ../../../usage/applications.rst:100 ../../../usage/applications.rst:125
+#: ../../../usage/applications.rst:137
 msgid "Using Application State"
 msgstr ""
 
-#: ../../../usage/applications.rst:99
+#: ../../../usage/applications.rst:102
 msgid ""
 "As seen in the examples for the `on_startup / on_shutdown <#startup-and-"
 "shutdown>`_, :term:`callables <python:callable>` passed to these hooks can "
-"receive an optional :term:`kwarg <argument>` called ``app``, through which "
-"the application's state object and other properties can be accessed. The "
+"optionally take the application as their only argument, through which the "
+"application's state object and other properties can be accessed. The "
 "advantage of using application :paramref:`~.app.Litestar.state`, is that it "
 "can be accessed during multiple stages of the connection, and it can be "
 "injected into dependencies and route handlers."
 msgstr ""
 
-#: ../../../usage/applications.rst:105
+#: ../../../usage/applications.rst:108
 msgid ""
 "The Application State is an instance of "
 "the :class:`.datastructures.state.State` datastructure, and it is accessible "
@@ -266,13 +273,13 @@ msgid ""
 "accessed wherever the app instance is accessible."
 msgstr ""
 
-#: ../../../usage/applications.rst:109
+#: ../../../usage/applications.rst:112
 msgid ""
 ":paramref:`~.app.Litestar.state` is one of the :ref:`reserved keyword "
 "arguments <usage/routing/handlers:\"reserved\" keyword arguments>`."
 msgstr ""
 
-#: ../../../usage/applications.rst:112
+#: ../../../usage/applications.rst:115
 msgid ""
 "It is important to understand in this context that the application instance "
 "is injected into the ASGI ``scope`` mapping for each connection (i.e. "
@@ -284,13 +291,13 @@ msgid ""
 "``request.app`` / ``socket.app``), and many other places."
 msgstr ""
 
-#: ../../../usage/applications.rst:118
+#: ../../../usage/applications.rst:121
 msgid ""
 "Therefore, :paramref:`~.app.Litestar.state` offers an easy way to share "
 "contextual data between disparate parts of the application, as seen below:"
 msgstr ""
 
-#: ../../../usage/applications.rst:122
+#: ../../../usage/applications.rst:125
 msgid ""
 "import logging\n"
 "from typing import TYPE_CHECKING, Any\n"
@@ -306,8 +313,8 @@ msgid ""
 "\n"
 "\n"
 "def set_state_on_startup(app: Litestar) -> None:\n"
-"    \"\"\"Startup and shutdown hooks can receive `State` as a keyword arg."
-"\"\"\"\n"
+"    \"\"\"Startup and shutdown hooks can receive the application as an "
+"argument.\"\"\"\n"
 "    app.state.value = \"abc123\"\n"
 "\n"
 "\n"
@@ -342,18 +349,18 @@ msgid ""
 "on_startup=[set_state_on_startup])"
 msgstr ""
 
-#: ../../../usage/applications.rst:128
+#: ../../../usage/applications.rst:131
 msgid "Initializing Application State"
 msgstr ""
 
-#: ../../../usage/applications.rst:130
+#: ../../../usage/applications.rst:133
 msgid ""
 "To seed application state, you can pass "
 "a :class:`~.datastructures.state.State` object to "
 "the :paramref:`~.app.Litestar.state` parameter of the Litestar constructor:"
 msgstr ""
 
-#: ../../../usage/applications.rst:134
+#: ../../../usage/applications.rst:137
 msgid ""
 "from typing import Any\n"
 "\n"
@@ -369,7 +376,7 @@ msgid ""
 "app = Litestar(route_handlers=[handler], state=State({\"count\": 100}))"
 msgstr ""
 
-#: ../../../usage/applications.rst:137
+#: ../../../usage/applications.rst:140
 msgid ""
 ":class:`~.datastructures.state.State` can be initialized with "
 "a :class:`dictionary <dict>`, an instance "
@@ -378,36 +385,36 @@ msgid ""
 "of :class:`tuples <tuple>` containing key/value pairs."
 msgstr ""
 
-#: ../../../usage/applications.rst:141
+#: ../../../usage/applications.rst:144
 msgid ""
 "You may instruct :class:`~.datastructures.state.State` to deep copy "
 "initialized data to prevent mutation from outside the application context."
 msgstr ""
 
-#: ../../../usage/applications.rst:144
+#: ../../../usage/applications.rst:147
 msgid ""
 "To do this, set :paramref:`~.datastructures.state.State.deep_copy` to "
 "``True`` in the :class:`~.datastructures.state.State` constructor."
 msgstr ""
 
-#: ../../../usage/applications.rst:148
+#: ../../../usage/applications.rst:151
 msgid "Injecting Application State into Route Handlers and Dependencies"
 msgstr ""
 
-#: ../../../usage/applications.rst:150
+#: ../../../usage/applications.rst:153
 msgid ""
 "As seen in the above example, Litestar offers an easy way to inject state "
 "into route handlers and dependencies - simply by specifying ``state`` as a "
 "kwarg to the handler or dependency function. For example:"
 msgstr ""
 
-#: ../../../usage/applications.rst:154
+#: ../../../usage/applications.rst:157
 msgid ""
 "Accessing application :class:`~.datastructures.state.State` in a handler "
 "function"
 msgstr ""
 
-#: ../../../usage/applications.rst:154
+#: ../../../usage/applications.rst:157
 msgid ""
 "from litestar import get\n"
 "from litestar.datastructures import State\n"
@@ -417,15 +424,45 @@ msgid ""
 "def handler(state: State) -> None: ..."
 msgstr ""
 
-#: ../../../usage/applications.rst:163
+#: ../../../usage/applications.rst:166
 msgid ""
 "When using this pattern you can specify the class to use for the state "
-"object. This type is not merely for type checkers, rather Litestar will "
-"instantiate a new ``state`` instance based on the type you set there. This "
-"allows users to use custom classes for :class:`~.datastructures.state.State`."
+"object. This type is not merely for type "
+"checkers: :class:`~.datastructures.state.State` injects the application "
+"state itself, while for a subclass of it, Litestar creates one instance per "
+"application, which shares its data with the application state. In both "
+"cases, it is a single instance, shared across the whole application."
 msgstr ""
 
-#: ../../../usage/applications.rst:167
+#: ../../../usage/applications.rst:172
+msgid "Using a custom state class"
+msgstr ""
+
+#: ../../../usage/applications.rst:172
+msgid ""
+"from typing import Any\n"
+"\n"
+"from litestar import Litestar, get\n"
+"from litestar.datastructures import State\n"
+"\n"
+"\n"
+"class MyState(State):\n"
+"    count: int\n"
+"\n"
+"    def increment(self) -> None:\n"
+"        self.count += 1\n"
+"\n"
+"\n"
+"@get(\"/\", sync_to_thread=False)\n"
+"def handler(state: MyState) -> dict[str, Any]:\n"
+"    state.increment()\n"
+"    return state.dict()\n"
+"\n"
+"\n"
+"app = Litestar(route_handlers=[handler], state=State({\"count\": 0}))"
+msgstr ""
+
+#: ../../../usage/applications.rst:175
 msgid ""
 "While this is very powerful, it might encourage users to follow anti-"
 "patterns: it is important to emphasize that using state can lead to code "
@@ -437,11 +474,11 @@ msgid ""
 "this class to type state and ensure that no mutation of state is allowed:"
 msgstr ""
 
-#: ../../../usage/applications.rst:174
+#: ../../../usage/applications.rst:182
 msgid "Using Custom State to ensure immutability"
 msgstr ""
 
-#: ../../../usage/applications.rst:174
+#: ../../../usage/applications.rst:182
 msgid ""
 "from typing import Any\n"
 "\n"
@@ -458,11 +495,19 @@ msgid ""
 "app = Litestar(route_handlers=[handler])"
 msgstr ""
 
-#: ../../../usage/applications.rst:178
+#: ../../../usage/applications.rst:185
+msgid ""
+"The :class:`~.datastructures.state.ImmutableState` is a deep copy of the "
+"application state, created for each request that uses it. All values in the "
+"state must therefore support being copied, which is not the case for e.g. a "
+"database engine or a lock."
+msgstr ""
+
+#: ../../../usage/applications.rst:190
 msgid "Application Hooks"
 msgstr ""
 
-#: ../../../usage/applications.rst:180
+#: ../../../usage/applications.rst:192
 msgid ""
 "Litestar includes several application level hooks that allow users to run "
 "their own sync or async :term:`callables <python:callable>`. While you are "
@@ -471,19 +516,17 @@ msgid ""
 "logging, etc.)."
 msgstr ""
 
-#: ../../../usage/applications.rst:184
+#: ../../../usage/applications.rst:196
 msgid ""
-"All application hook kwargs detailed below receive either a "
-"single :term:`python:callable` or a :class:`list` of :term:`callables "
-"<python:callable>`. If a :class:`list` is provided, it is called in the "
-"order it is given."
+"All application hook kwargs detailed below receive a :class:`list` "
+"of :term:`callables <python:callable>`, which are called in the order given."
 msgstr ""
 
-#: ../../../usage/applications.rst:189
+#: ../../../usage/applications.rst:200
 msgid "After Exception"
 msgstr ""
 
-#: ../../../usage/applications.rst:191
+#: ../../../usage/applications.rst:202
 msgid ""
 "The :paramref:`~litestar.app.Litestar.after_exception` hook takes "
 "a :class:`sync or async callable <litestar.types.AfterExceptionHookHandler>` "
@@ -491,11 +534,11 @@ msgid ""
 "ASGI ``scope`` of the request or websocket connection."
 msgstr ""
 
-#: ../../../usage/applications.rst:196
+#: ../../../usage/applications.rst:207
 msgid "After Exception Hook"
 msgstr ""
 
-#: ../../../usage/applications.rst:196
+#: ../../../usage/applications.rst:207
 msgid ""
 "import logging\n"
 "from typing import TYPE_CHECKING\n"
@@ -538,18 +581,18 @@ msgid ""
 "app = Litestar([my_handler], after_exception=[after_exception_handler])"
 msgstr ""
 
-#: ../../../usage/applications.rst:199
+#: ../../../usage/applications.rst:210
 msgid ""
 "This hook is not meant to handle exceptions - it just receives them to allow "
 "for side effects. To handle exceptions you should define :ref:`exception "
 "handlers <usage/exceptions:exception handling>`."
 msgstr ""
 
-#: ../../../usage/applications.rst:203
+#: ../../../usage/applications.rst:214
 msgid "Before Send"
 msgstr ""
 
-#: ../../../usage/applications.rst:205
+#: ../../../usage/applications.rst:216
 msgid ""
 "The :paramref:`~litestar.app.Litestar.before_send` hook takes a :class:`sync "
 "or async callable <litestar.types.BeforeMessageSendHookHandler>` that is "
@@ -557,11 +600,11 @@ msgid ""
 "and the ASGI ``scope``."
 msgstr ""
 
-#: ../../../usage/applications.rst:210
+#: ../../../usage/applications.rst:221
 msgid "Before Send Hook"
 msgstr ""
 
-#: ../../../usage/applications.rst:210
+#: ../../../usage/applications.rst:221
 msgid ""
 "from __future__ import annotations\n"
 "\n"
@@ -600,18 +643,18 @@ msgid ""
 "before_send=[before_send_hook_handler])"
 msgstr ""
 
-#: ../../../usage/applications.rst:214
+#: ../../../usage/applications.rst:225
 msgid "Initialization"
 msgstr ""
 
-#: ../../../usage/applications.rst:216
+#: ../../../usage/applications.rst:227
 msgid ""
 "Litestar includes a hook for intercepting the arguments passed to "
 "the :class:`Litestar constructor <litestar.app.Litestar>`, before they are "
 "used to instantiate the application."
 msgstr ""
 
-#: ../../../usage/applications.rst:219
+#: ../../../usage/applications.rst:230
 msgid ""
 "Handlers can be passed to the :paramref:`~.app.Litestar.on_app_init` "
 "parameter on construction of the application, and in turn, each will receive "
@@ -619,14 +662,14 @@ msgid ""
 "of same."
 msgstr ""
 
-#: ../../../usage/applications.rst:222
+#: ../../../usage/applications.rst:233
 msgid ""
 "This hook is useful for applying common configuration between applications, "
 "and for use by developers who may wish to develop third-party application "
 "configuration systems."
 msgstr ""
 
-#: ../../../usage/applications.rst:225
+#: ../../../usage/applications.rst:236
 msgid ""
 ":paramref:`~.app.Litestar.on_app_init` handlers cannot be :ref:`python:async "
 "def` functions, as they are called "
@@ -634,13 +677,13 @@ msgid ""
 "context."
 msgstr ""
 
-#: ../../../usage/applications.rst:229
+#: ../../../usage/applications.rst:240
 msgid ""
 "Example usage of the ``on_app_init`` hook to modify the application "
 "configuration."
 msgstr ""
 
-#: ../../../usage/applications.rst:229
+#: ../../../usage/applications.rst:240
 msgid ""
 "from typing import TYPE_CHECKING\n"
 "\n"
@@ -668,129 +711,167 @@ msgid ""
 "app = Litestar([], on_app_init=[receive_app_config])"
 msgstr ""
 
-#: ../../../usage/applications.rst:235
+#: ../../../usage/applications.rst:246
 msgid "Layered architecture"
 msgstr ""
 
-#: ../../../usage/applications.rst:237
-msgid "Litestar has a layered architecture comprising of 4 layers:"
+#: ../../../usage/applications.rst:248
+msgid "Litestar has a layered architecture consisting of 4 layers:"
 msgstr ""
 
-#: ../../../usage/applications.rst:239
+#: ../../../usage/applications.rst:250
 msgid ":class:`The application object <litestar.app.Litestar>`"
 msgstr ""
 
-#: ../../../usage/applications.rst:240
+#: ../../../usage/applications.rst:251
 msgid ":class:`Routers <.router.Router>`"
 msgstr ""
 
-#: ../../../usage/applications.rst:241
+#: ../../../usage/applications.rst:252
 msgid ":class:`Controllers <.controller.Controller>`"
 msgstr ""
 
-#: ../../../usage/applications.rst:242
+#: ../../../usage/applications.rst:253
 msgid ":class:`Handlers <.handlers.BaseRouteHandler>`"
 msgstr ""
 
-#: ../../../usage/applications.rst:244
+#: ../../../usage/applications.rst:255
 msgid ""
 "There are many :term:`parameters <parameter>` that can be defined on every "
-"layer, in which case the :term:`parameter` defined on the layer **closest to "
-"the handler** takes precedence. This allows for maximum flexibility and "
-"simplicity when configuring complex applications and enables transparent "
-"overriding of parameters."
-msgstr ""
-
-#: ../../../usage/applications.rst:249
-msgid "Parameters that support layering are:"
-msgstr ""
-
-#: ../../../usage/applications.rst:251
-msgid ":ref:`after_request <after_request>`"
-msgstr ""
-
-#: ../../../usage/applications.rst:252
-msgid ":ref:`after_response <after_response>`"
-msgstr ""
-
-#: ../../../usage/applications.rst:253
-msgid ":ref:`before_request <before_request>`"
-msgstr ""
-
-#: ../../../usage/applications.rst:254
-msgid ":ref:`cache_control <usage/responses:cache control>`"
-msgstr ""
-
-#: ../../../usage/applications.rst:255
-msgid ":doc:`dependencies </usage/dependency-injection>`"
-msgstr ""
-
-#: ../../../usage/applications.rst:256
-msgid ":doc:`dto </usage/dto/0-basic-use>`"
-msgstr ""
-
-#: ../../../usage/applications.rst:257
-msgid ":ref:`etag <usage/responses:etag>`"
-msgstr ""
-
-#: ../../../usage/applications.rst:258
-msgid ":doc:`exception_handlers </usage/exceptions>`"
+"layer. This allows for maximum flexibility and simplicity when configuring "
+"complex applications. How the values of the different layers are combined "
+"depends on the parameter."
 msgstr ""
 
 #: ../../../usage/applications.rst:259
-msgid ":doc:`guards </usage/security/guards>`"
+msgid ""
+"For these parameters, the value defined on the layer **closest to the "
+"handler** takes precedence and replaces the others:"
 msgstr ""
 
-#: ../../../usage/applications.rst:260
+#: ../../../usage/applications.rst:261
+msgid ":ref:`after_request <after_request>`"
+msgstr ""
+
+#: ../../../usage/applications.rst:262
+msgid ":ref:`after_response <after_response>`"
+msgstr ""
+
+#: ../../../usage/applications.rst:263
+msgid ":ref:`before_request <before_request>`"
+msgstr ""
+
+#: ../../../usage/applications.rst:264
+msgid ":ref:`cache_control <usage/responses:cache control>`"
+msgstr ""
+
+#: ../../../usage/applications.rst:265
+msgid ":doc:`dto </usage/dto/0-basic-use>`"
+msgstr ""
+
+#: ../../../usage/applications.rst:266
+msgid ":ref:`etag <usage/responses:etag>`"
+msgstr ""
+
+#: ../../../usage/applications.rst:267
 msgid ""
 ":ref:`include_in_schema <usage/openapi/schema_generation:configuring schema "
 "generation on a route handler>`"
 msgstr ""
 
-#: ../../../usage/applications.rst:261
-msgid ":doc:`middleware </usage/middleware/index>`"
-msgstr ""
-
-#: ../../../usage/applications.rst:262
-msgid ":ref:`opt <handler_opts>`"
-msgstr ""
-
-#: ../../../usage/applications.rst:263
+#: ../../../usage/applications.rst:268
 msgid ":ref:`request_class <usage/requests:custom request>`"
 msgstr ""
 
-#: ../../../usage/applications.rst:264
-msgid ":ref:`response_class <usage/responses:custom responses>`"
-msgstr ""
-
-#: ../../../usage/applications.rst:265
-msgid ":ref:`response_cookies <usage/responses:setting response cookies>`"
-msgstr ""
-
-#: ../../../usage/applications.rst:266
-msgid ":ref:`response_headers <usage/responses:setting response headers>`"
-msgstr ""
-
-#: ../../../usage/applications.rst:267
-msgid ":doc:`return_dto </usage/dto/0-basic-use>`"
-msgstr ""
-
-#: ../../../usage/applications.rst:268
-msgid "``security``"
-msgstr ""
-
 #: ../../../usage/applications.rst:269
-msgid "``tags``"
+msgid ":ref:`request_max_body_size <usage/requests:body size>`"
 msgstr ""
 
 #: ../../../usage/applications.rst:270
-msgid ":doc:`type_decoders </usage/custom-types>`"
+msgid ":ref:`response_class <usage/responses:custom responses>`"
 msgstr ""
 
 #: ../../../usage/applications.rst:271
-msgid ":doc:`type_encoders </usage/custom-types>`"
+msgid ":doc:`return_dto </usage/dto/0-basic-use>`"
 msgstr ""
 
 #: ../../../usage/applications.rst:272
+msgid ":ref:`upload_file_class <usage/requests:Customising UploadFile>`"
+msgstr ""
+
+#: ../../../usage/applications.rst:273
 msgid ":ref:`websocket_class <usage/websockets:custom websocket>`"
+msgstr ""
+
+#: ../../../usage/applications.rst:275
+msgid ""
+"These parameters are merged. If multiple layers define the same key, e.g. "
+"the same dependency name or exception type, the value from the layer closest "
+"to the handler takes precedence:"
+msgstr ""
+
+#: ../../../usage/applications.rst:278
+msgid ":doc:`dependencies </usage/dependency-injection>`"
+msgstr ""
+
+#: ../../../usage/applications.rst:279
+msgid ":doc:`exception_handlers </usage/exceptions>`"
+msgstr ""
+
+#: ../../../usage/applications.rst:280
+msgid ":ref:`opt <handler_opts>`"
+msgstr ""
+
+#: ../../../usage/applications.rst:281
+msgid ":ref:`parameters <usage/routing/parameters:layered parameters>`"
+msgstr ""
+
+#: ../../../usage/applications.rst:282
+msgid "``plugin_configs``"
+msgstr ""
+
+#: ../../../usage/applications.rst:283
+msgid ":ref:`response_cookies <usage/responses:setting response cookies>`"
+msgstr ""
+
+#: ../../../usage/applications.rst:284
+msgid ":ref:`response_headers <usage/responses:setting response headers>`"
+msgstr ""
+
+#: ../../../usage/applications.rst:285
+msgid ":ref:`signature_namespace <signature_namespace>`"
+msgstr ""
+
+#: ../../../usage/applications.rst:286
+msgid ":ref:`signature_types <signature_namespace>`"
+msgstr ""
+
+#: ../../../usage/applications.rst:287
+msgid ":doc:`type_encoders </usage/custom-types>`"
+msgstr ""
+
+#: ../../../usage/applications.rst:289
+msgid ""
+"These parameters add up. The values of all layers apply, so e.g. a guard on "
+"a handler does not replace the guards of the application:"
+msgstr ""
+
+#: ../../../usage/applications.rst:292
+msgid ":doc:`guards </usage/security/guards>`"
+msgstr ""
+
+#: ../../../usage/applications.rst:293
+msgid ":doc:`middleware </usage/middleware/index>`"
+msgstr ""
+
+#: ../../../usage/applications.rst:294
+msgid "``security``"
+msgstr ""
+
+#: ../../../usage/applications.rst:295
+msgid "``tags``"
+msgstr ""
+
+#: ../../../usage/applications.rst:296
+msgid ":doc:`type_decoders </usage/custom-types>`"
 msgstr ""

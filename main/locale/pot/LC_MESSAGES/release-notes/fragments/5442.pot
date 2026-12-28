@@ -1,0 +1,35 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Litestar Organization
+# This file is distributed under the same license as the Litestar package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Litestar main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-28 19:25+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../release-notes/fragments/5442.rst:5
+msgid ""
+":class:`~litestar.security.session_auth.SessionAuth`, :class:`~litestar.security.jwt.JWTAuth`, :class:`~litestar.security.jwt.JWTCookieAuth` "
+"and :class:`~litestar.security.jwt.OAuth2PasswordBearerAuth` skipped "
+"authentication for ``HEAD`` requests. With static files behind "
+"authentication, this revealed which files exist, their size and their "
+"modification date. ``HEAD`` requests are now authenticated like ``GET`` "
+"requests."
+msgstr ""
+
+#: ../../../release-notes/fragments/5442.rst:12
+msgid "To keep the previous behaviour, set ``exclude_http_methods``:"
+msgstr ""
+
+#: ../../../release-notes/fragments/5442.rst:15
+msgid "JWTAuth(..., exclude_http_methods=[\"OPTIONS\", \"HEAD\"])"
+msgstr ""

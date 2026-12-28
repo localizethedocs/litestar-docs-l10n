@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Litestar main\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-19 17:13+0000\n"
+"POT-Creation-Date: 2026-12-28 19:25+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -134,9 +134,9 @@ msgstr ""
 
 #: ../../../usage/templating.rst:71
 msgid ""
-"The ``directory`` parameter passed to :class:`TemplateConfig <litestar."
-"template.TemplateConfig>` can be either a directory or list of directories "
-"to use for loading templates."
+"The ``directory`` parameter passed to :class:`TemplateConfig "
+"<litestar.template.TemplateConfig>` can be either a directory or list of "
+"directories to use for loading templates."
 msgstr ""
 
 #: ../../../usage/templating.rst:75
@@ -167,8 +167,8 @@ msgstr ""
 
 #: ../../../usage/templating.rst:96
 msgid ""
-"The ``instance`` parameter passed to :class:`TemplateConfig <litestar."
-"template.TemplateConfig>` can not be used in conjunction with the "
+"The ``instance`` parameter passed to :class:`TemplateConfig "
+"<litestar.template.TemplateConfig>` can not be used in conjunction with the "
 "``directory`` parameter, if you choose to use instance you're fully "
 "responsible on the engine creation."
 msgstr ""
@@ -180,137 +180,145 @@ msgstr ""
 #: ../../../usage/templating.rst:102
 msgid ""
 "If you wish to use another templating engine, you can easily do so by "
-"implementing :class:`TemplateEngineProtocol <litestar.template."
-"TemplateEngineProtocol>`. This class accepts a generic argument which should "
-"be the template class, and it specifies two methods:"
+"implementing :class:`TemplateEngineProtocol "
+"<litestar.template.TemplateEngineProtocol>`. This class accepts generic "
+"arguments for the template class and the context passed to template "
+"callables. The following example implements it for :class:`string.Template` "
+"from the standard library:"
 msgstr ""
 
-#: ../../../usage/templating.rst:0
-msgid "Python 3.8+"
-msgstr ""
-
-#: ../../../usage/templating.rst:107
+#: ../../../usage/templating.rst:108
 msgid ""
-"from typing import Protocol, Union, List\n"
-"from pydantic import DirectoryPath\n"
+"from collections.abc import Mapping\n"
+"from html import escape\n"
+"from pathlib import Path\n"
+"from string import Template as StringTemplate\n"
+"from typing import Any\n"
 "\n"
-"# the template class of the respective library\n"
-"from some_lib import SomeTemplate\n"
+"from litestar import Litestar, get\n"
+"from litestar.exceptions import TemplateNotFoundException\n"
+"from litestar.params import FromQuery\n"
+"from litestar.response import Template\n"
+"from litestar.template import TemplateConfig, TemplateEngineProtocol, "
+"TemplateProtocol\n"
 "\n"
 "\n"
-"class TemplateEngineProtocol(Protocol[SomeTemplate]):\n"
-"    def __init__(self, directory: Union[DirectoryPath, List[DirectoryPath]]) "
+"class CustomTemplate(TemplateProtocol):\n"
+"    def __init__(self, template_string: str) -> None:\n"
+"        self.template = StringTemplate(template_string)\n"
+"\n"
+"    def render(self, *args: Any, **kwargs: Any) -> str:\n"
+"        return self.template.substitute({key: escape(str(value)) for key, "
+"value in kwargs.items()})\n"
+"\n"
+"\n"
+"class CustomTemplateEngine(TemplateEngineProtocol[CustomTemplate, "
+"Mapping[str, Any]]):\n"
+"    def __init__(self, directory: Path | list[Path], engine_instance: Any | "
+"None) -> None:\n"
+"        self.directories = directory if isinstance(directory, list) else "
+"[directory]\n"
+"\n"
+"    def get_template(self, template_name: str) -> CustomTemplate:\n"
+"        for directory in self.directories:\n"
+"            for path in directory.iterdir():\n"
+"                if path.name == template_name:\n"
+"                    return CustomTemplate(path.read_text())\n"
+"        raise TemplateNotFoundException(template_name=template_name)\n"
+"\n"
+"    def render_string(self, template_string: str, context: Mapping[str, "
+"Any]) -> str:\n"
+"        return CustomTemplate(template_string).render(**context)\n"
+"\n"
+"    def register_template_callable(self, key: str, template_callable: Any) "
 "-> None:\n"
-"        \"\"\"Builds a template engine.\"\"\"\n"
-"        ...\n"
+"        raise NotImplementedError(\"string.Template does not support "
+"callables\")\n"
 "\n"
-"    def get_template(self, template_name: str) -> SomeTemplate:\n"
-"        \"\"\"Loads the template with template_name and returns it.\"\"\"\n"
-"        ..."
+"\n"
+"@get(\"/\", sync_to_thread=False)\n"
+"def index(name: FromQuery[str]) -> Template:\n"
+"    return Template(template_name=\"custom_engine.html\", context={\"name\": "
+"name})\n"
+"\n"
+"\n"
+"app = Litestar(\n"
+"    route_handlers=[index],\n"
+"    template_config=TemplateConfig(\n"
+"        directory=Path(__file__).parent / \"templates\",\n"
+"        engine=CustomTemplateEngine,\n"
+"    ),\n"
+")"
 msgstr ""
 
-#: ../../../usage/templating.rst:0
-msgid "Python 3.9+"
+#: ../../../usage/templating.rst:110
+msgid "``templates/custom_engine.html``"
 msgstr ""
 
-#: ../../../usage/templating.rst:107
-msgid ""
-"from typing import Protocol, Union\n"
-"from pydantic import DirectoryPath\n"
-"\n"
-"# the template class of the respective library\n"
-"from some_lib import SomeTemplate\n"
-"\n"
-"\n"
-"class TemplateEngineProtocol(Protocol[SomeTemplate]):\n"
-"    def __init__(self, directory: Union[DirectoryPath, list[DirectoryPath]]) "
-"-> None:\n"
-"        \"\"\"Builds a template engine.\"\"\"\n"
-"        ...\n"
-"\n"
-"    def get_template(self, template_name: str) -> SomeTemplate:\n"
-"        \"\"\"Loads the template with template_name and returns it.\"\"\"\n"
-"        ..."
+#: ../../../usage/templating.rst:110
+msgid "Hello <strong>$name</strong>\n"
 msgstr ""
 
-#: ../../../usage/templating.rst:0
-msgid "Python 3.10+"
-msgstr ""
-
-#: ../../../usage/templating.rst:107
-msgid ""
-"from typing import Protocol\n"
-"from pydantic import DirectoryPath\n"
-"\n"
-"# the template class of the respective library\n"
-"from some_lib import SomeTemplate\n"
-"\n"
-"\n"
-"class TemplateEngineProtocol(Protocol[SomeTemplate]):\n"
-"    def __init__(self, directory: DirectoryPath | list[DirectoryPath]) -> "
-"None:\n"
-"        \"\"\"Builds a template engine.\"\"\"\n"
-"        ...\n"
-"\n"
-"    def get_template(self, template_name: str) -> SomeTemplate:\n"
-"        \"\"\"Loads the template with template_name and returns it.\"\"\"\n"
-"        ..."
-msgstr ""
-
-#: ../../../usage/templating.rst:124
+#: ../../../usage/templating.rst:114
 msgid ""
 "Once you have your custom engine you can register it as you would the built-"
 "in engines."
 msgstr ""
 
-#: ../../../usage/templating.rst:127
+#: ../../../usage/templating.rst:117
 msgid "Accessing the template engine instance"
 msgstr ""
 
-#: ../../../usage/templating.rst:129
+#: ../../../usage/templating.rst:119
 msgid ""
-"If you need to access the template engine instance, you can do so via the :"
-"class:`TemplateConfig.engine <litestar.template.TemplateConfig>` attribute:"
+"If you need to access the template engine instance, you can do so via "
+"the :attr:`TemplateConfig.engine_instance "
+"<litestar.template.TemplateConfig.engine_instance>` attribute. Inside a "
+"route handler, the same instance is available as "
+"``request.app.template_engine``:"
 msgstr ""
 
-#: ../../../usage/templating.rst:138
+#: ../../../usage/templating.rst:129
 msgid ""
 "from litestar.plugins.jinja import JinjaTemplateEngine\n"
 "from litestar.template.config import TemplateConfig\n"
 "\n"
 "template_config = TemplateConfig(engine=JinjaTemplateEngine, "
-"directory=\"templates\")"
+"directory=\"templates\")\n"
+"template_engine = template_config.engine_instance"
 msgstr ""
 
-#: ../../../usage/templating.rst:144
+#: ../../../usage/templating.rst:135
 msgid ""
 "from litestar.plugins.mako import MakoTemplateEngine\n"
 "from litestar.template.config import TemplateConfig\n"
 "\n"
 "template_config = TemplateConfig(engine=MakoTemplateEngine, "
-"directory=\"templates\")"
+"directory=\"templates\")\n"
+"template_engine = template_config.engine_instance"
 msgstr ""
 
-#: ../../../usage/templating.rst:150
+#: ../../../usage/templating.rst:141
 msgid ""
 "from litestar.plugins.minijinja import MiniJinjaTemplateEngine\n"
 "from litestar.template.config import TemplateConfig\n"
 "\n"
 "template_config = TemplateConfig(engine=MiniJinjaTemplateEngine, "
-"directory=\"templates\")"
+"directory=\"templates\")\n"
+"template_engine = template_config.engine_instance"
 msgstr ""
 
-#: ../../../usage/templating.rst:153
+#: ../../../usage/templating.rst:144
 msgid "Template responses"
 msgstr ""
 
-#: ../../../usage/templating.rst:155
+#: ../../../usage/templating.rst:146
 msgid ""
 "Once you have a template engine registered you can return :class:`templates "
 "responses <.response.Template>` from your route handlers:"
 msgstr ""
 
-#: ../../../usage/templating.rst:164
+#: ../../../usage/templating.rst:155
 msgid ""
 "from pathlib import Path\n"
 "from typing import Literal\n"
@@ -342,7 +350,7 @@ msgid ""
 ")"
 msgstr ""
 
-#: ../../../usage/templating.rst:170
+#: ../../../usage/templating.rst:161
 msgid ""
 "from __future__ import annotations\n"
 "\n"
@@ -375,7 +383,7 @@ msgid ""
 ")"
 msgstr ""
 
-#: ../../../usage/templating.rst:176
+#: ../../../usage/templating.rst:167
 msgid ""
 "from __future__ import annotations\n"
 "\n"
@@ -408,26 +416,26 @@ msgid ""
 ")"
 msgstr ""
 
-#: ../../../usage/templating.rst:178
+#: ../../../usage/templating.rst:169
 msgid ""
-"``name`` is the name of the template file within on of the specified "
-"directories. If no file with that name is found, a :class:"
-"`TemplateNotFoundException <.exceptions.TemplateNotFoundException>` "
+"``template_name`` is the name of the template file within one of the "
+"specified directories. If no file with that name is found, "
+"a :class:`TemplateNotFoundException <.exceptions.TemplateNotFoundException>` "
 "exception will be raised."
 msgstr ""
 
-#: ../../../usage/templating.rst:181
+#: ../../../usage/templating.rst:172
 msgid ""
 "``context`` is a dictionary containing arbitrary data that will be passed to "
-"the template engine's ``render`` method. For Jinja and Mako, this data will "
-"be available in the `template context <#template-context>`_"
+"the template engine's ``render`` method. This data will be available in the "
+"`template context <#template-context>`_"
 msgstr ""
 
-#: ../../../usage/templating.rst:185
+#: ../../../usage/templating.rst:176
 msgid "Template Files vs. Strings"
 msgstr ""
 
-#: ../../../usage/templating.rst:187
+#: ../../../usage/templating.rst:178
 msgid ""
 "When you define a template response, you can either pass a template file "
 "name or a string containing the template. The latter is useful if you want "
@@ -439,11 +447,11 @@ msgstr ""
 msgid "File name"
 msgstr ""
 
-#: ../../../usage/templating.rst:196
+#: ../../../usage/templating.rst:187
 msgid "Template via file"
 msgstr ""
 
-#: ../../../usage/templating.rst:196
+#: ../../../usage/templating.rst:187
 msgid ""
 "@get()\n"
 "async def example() -> Template:\n"
@@ -455,11 +463,11 @@ msgstr ""
 msgid "String"
 msgstr ""
 
-#: ../../../usage/templating.rst:205
+#: ../../../usage/templating.rst:196
 msgid "Template via string"
 msgstr ""
 
-#: ../../../usage/templating.rst:205
+#: ../../../usage/templating.rst:196
 msgid ""
 "@get()\n"
 "async def example() -> Template:\n"
@@ -468,36 +476,33 @@ msgid ""
 "\"world\"})"
 msgstr ""
 
-#: ../../../usage/templating.rst:213
+#: ../../../usage/templating.rst:204
 msgid "Template context"
 msgstr ""
 
-#: ../../../usage/templating.rst:215
+#: ../../../usage/templating.rst:206
 msgid ""
-"Both `Jinja2 <https://jinja.palletsprojects.com/en/3.0.x/>`_ and `Mako "
-"<https://www.makotemplates.org/>`_ support passing a context object to the "
+"All built-in template engines support passing a context object to the "
 "template as well as defining callables that will be available inside the "
 "template."
 msgstr ""
 
-#: ../../../usage/templating.rst:219
+#: ../../../usage/templating.rst:210
 msgid "Accessing the request instance"
 msgstr ""
 
-#: ../../../usage/templating.rst:221
+#: ../../../usage/templating.rst:212
 msgid ""
 "The current :class:`Request <litestar.connection.request.Request>` is "
 "available within the template context under ``request``, which also provides "
 "access to the :doc:`app instance </usage/applications>`."
 msgstr ""
 
-#: ../../../usage/templating.rst:224
-msgid ""
-"Accessing ``app.state.key`` for example would look like this: "
-"<strong>check_context_key: </strong>{{ check_context_key() }}"
+#: ../../../usage/templating.rst:215
+msgid "Accessing ``app.state.key`` for example would look like this:"
 msgstr ""
 
-#: ../../../usage/templating.rst:232 ../../../usage/templating.rst:261
+#: ../../../usage/templating.rst:222 ../../../usage/templating.rst:250
 msgid ""
 "<html>\n"
 "    <body>\n"
@@ -508,9 +513,8 @@ msgid ""
 "</html>"
 msgstr ""
 
-#: ../../../usage/templating.rst:246
+#: ../../../usage/templating.rst:236
 msgid ""
-"html\n"
 "<html>\n"
 "    <body>\n"
 "        <div>\n"
@@ -520,11 +524,11 @@ msgid ""
 "</html>"
 msgstr ""
 
-#: ../../../usage/templating.rst:273
+#: ../../../usage/templating.rst:262
 msgid "Adding CSRF inputs"
 msgstr ""
 
-#: ../../../usage/templating.rst:275
+#: ../../../usage/templating.rst:264
 msgid ""
 "If you want to add a hidden ``<input>`` tag containing a `CSRF token "
 "<https://developer.mozilla.org/en-US/docs/Web/Security/"
@@ -534,7 +538,7 @@ msgid ""
 "form:"
 msgstr ""
 
-#: ../../../usage/templating.rst:285
+#: ../../../usage/templating.rst:274
 msgid ""
 "<html>\n"
 "    <body>\n"
@@ -552,7 +556,7 @@ msgid ""
 "</html>"
 msgstr ""
 
-#: ../../../usage/templating.rst:304
+#: ../../../usage/templating.rst:293
 msgid ""
 "<html>\n"
 "    <body>\n"
@@ -570,7 +574,7 @@ msgid ""
 "</html>"
 msgstr ""
 
-#: ../../../usage/templating.rst:323
+#: ../../../usage/templating.rst:312
 msgid ""
 "<html>\n"
 "    <body>\n"
@@ -588,31 +592,31 @@ msgid ""
 "</html>"
 msgstr ""
 
-#: ../../../usage/templating.rst:340
+#: ../../../usage/templating.rst:329
 msgid ""
 "The input holds a CSRF token as its value and is hidden so users cannot see "
 "or interact with it. The token is sent back to the server when the form is "
 "submitted, and is checked by the CSRF middleware."
 msgstr ""
 
-#: ../../../usage/templating.rst:345
+#: ../../../usage/templating.rst:334
 msgid ""
 "The `csrf_input` must be marked as safe in order to ensure that it does not "
 "get escaped."
 msgstr ""
 
-#: ../../../usage/templating.rst:348
+#: ../../../usage/templating.rst:337
 msgid "Passing template context"
 msgstr ""
 
-#: ../../../usage/templating.rst:350
+#: ../../../usage/templating.rst:339
 msgid ""
 "Passing context to the template is very simple - its one of the kwargs "
 "expected by the :class:`Template <litestar.response.Template>` container, so "
 "simply pass a string keyed dictionary of values:"
 msgstr ""
 
-#: ../../../usage/templating.rst:354
+#: ../../../usage/templating.rst:343
 msgid ""
 "from litestar import get\n"
 "from litestar.response import Template\n"
@@ -624,39 +628,39 @@ msgid ""
 "\"1234567890\"})"
 msgstr ""
 
-#: ../../../usage/templating.rst:365
+#: ../../../usage/templating.rst:354
 msgid "Template callables"
 msgstr ""
 
-#: ../../../usage/templating.rst:367
+#: ../../../usage/templating.rst:356
 msgid ""
-"Both `Jinja2 <https://jinja.palletsprojects.com/en/3.0.x/>`_ and `Mako "
-"<https://www.makotemplates.org/>`_ allow users to define custom callables "
-"that are ran inside the template. Litestar builds on this and offers some "
+"All built-in template engines allow users to define custom callables that "
+"are ran inside the template. Litestar builds on this and offers some "
 "functions out of the box."
 msgstr ""
 
-#: ../../../usage/templating.rst:371
+#: ../../../usage/templating.rst:360
 msgid "Built-in callables"
 msgstr ""
 
-#: ../../../usage/templating.rst:373
+#: ../../../usage/templating.rst:362
 msgid "``url_for``"
 msgstr ""
 
-#: ../../../usage/templating.rst:374
+#: ../../../usage/templating.rst:363
 msgid ""
 "To access urls for route handlers, you can use the ``url_for`` function. Its "
-"signature and behaviour match those of :meth:`route_reverse <litestar.app."
-"Litestar.route_reverse>`. More details about route handler indexing can be "
-"found :ref:`here <usage/routing/handlers:route handler indexing>`."
+"signature and behaviour match those of :meth:`route_reverse "
+"<litestar.app.Litestar.route_reverse>`. More details about route handler "
+"indexing can be found :ref:`here <usage/routing/handlers:route handler "
+"indexing>`."
 msgstr ""
 
-#: ../../../usage/templating.rst:378
+#: ../../../usage/templating.rst:367
 msgid "``csrf_token``"
 msgstr ""
 
-#: ../../../usage/templating.rst:379
+#: ../../../usage/templating.rst:368
 msgid ""
 "This function returns the request's unique :ref:`CSRF token <usage/"
 "middleware/builtin-middleware:csrf>` You can use this if you wish to insert "
@@ -665,38 +669,40 @@ msgid ""
 "example inside a special ``<meta>`` tag."
 msgstr ""
 
-#: ../../../usage/templating.rst:383
+#: ../../../usage/templating.rst:372
 msgid "``url_for`` for static files"
 msgstr ""
 
-#: ../../../usage/templating.rst:384
+#: ../../../usage/templating.rst:373
 msgid ""
-"For static file serving as provided by :func:`~litestar.static_files."
-"create_static_files_router`, ``url_for`` can be used with the ``static`` "
-"handler name: ``url_for(\"static\", file_name=\"style.css\")``"
+"For static file serving as provided "
+"by :func:`~litestar.static_files.create_static_files_router`, ``url_for`` "
+"can be used with the ``static`` handler name: ``url_for(\"static\", "
+"file_path=\"style.css\")``"
 msgstr ""
 
-#: ../../../usage/templating.rst:390
+#: ../../../usage/templating.rst:379
 msgid "Registering template callables"
 msgstr ""
 
-#: ../../../usage/templating.rst:392
+#: ../../../usage/templating.rst:381
 msgid ""
-"The  :class:`TemplateEngineProtocol <litestar.template.base."
-"TemplateEngineProtocol>` specifies the method ``register_template_callable`` "
-"that allows defining a custom callable on a template engine. This method is "
-"implemented for the two built in engines, and it can be used to register "
-"callables that will be injected into the template. The callable should "
-"expect one argument - the context dictionary. It can be any callable - a "
-"function, method, or class that defines the call method. For example:"
+"The  :class:`TemplateEngineProtocol "
+"<litestar.template.base.TemplateEngineProtocol>` specifies the method "
+"``register_template_callable`` that allows defining a custom callable on a "
+"template engine. This method is implemented for the three built-in engines, "
+"and it can be used to register callables that will be injected into the "
+"template. The callable should expect one argument - the context dictionary. "
+"It can be any callable - a function, method, or class that defines the call "
+"method. For example:"
 msgstr ""
 
-#: ../../../usage/templating.rst:404 ../../../usage/templating.rst:415
-#: ../../../usage/templating.rst:426
+#: ../../../usage/templating.rst:393 ../../../usage/templating.rst:404
+#: ../../../usage/templating.rst:415
 msgid "``template_functions.py``"
 msgstr ""
 
-#: ../../../usage/templating.rst:404
+#: ../../../usage/templating.rst:393
 msgid ""
 "from collections.abc import Mapping\n"
 "from pathlib import Path\n"
@@ -737,15 +743,15 @@ msgid ""
 ")"
 msgstr ""
 
-#: ../../../usage/templating.rst:407
+#: ../../../usage/templating.rst:396
 msgid "``templates/index.html.jinja2``"
 msgstr ""
 
-#: ../../../usage/templating.rst:407 ../../../usage/templating.rst:429
+#: ../../../usage/templating.rst:396 ../../../usage/templating.rst:418
 msgid "<strong>check_context_key: </strong>{{ check_context_key() }}\n"
 msgstr ""
 
-#: ../../../usage/templating.rst:415
+#: ../../../usage/templating.rst:404
 msgid ""
 "from collections.abc import Mapping\n"
 "from pathlib import Path\n"
@@ -786,11 +792,11 @@ msgid ""
 ")"
 msgstr ""
 
-#: ../../../usage/templating.rst:418
+#: ../../../usage/templating.rst:407
 msgid "``templates/index.html.mako``"
 msgstr ""
 
-#: ../../../usage/templating.rst:418
+#: ../../../usage/templating.rst:407
 msgid "<strong>check_context_key: </strong>${ check_context_key() }\n"
 msgstr ""
 
@@ -798,7 +804,7 @@ msgstr ""
 msgid "Minijinja"
 msgstr ""
 
-#: ../../../usage/templating.rst:426
+#: ../../../usage/templating.rst:415
 msgid ""
 "from pathlib import Path\n"
 "\n"
@@ -833,16 +839,16 @@ msgid ""
 "app = Litestar(route_handlers=[index], template_config=template_config)"
 msgstr ""
 
-#: ../../../usage/templating.rst:429
+#: ../../../usage/templating.rst:418
 msgid "``templates/index.html.minijinja``"
 msgstr ""
 
-#: ../../../usage/templating.rst:433
+#: ../../../usage/templating.rst:422
 msgid ""
-"Run the example with ``uvicorn template_functions:app`` , visit  "
-"http://127.0.0.1:8000, and you'll see"
+"Run the example with ``uvicorn template_functions:app`` , visit  http://"
+"127.0.0.1:8000, and you'll see"
 msgstr ""
 
-#: ../../../usage/templating.rst:436
+#: ../../../usage/templating.rst:425
 msgid "Template engine callable example"
 msgstr ""

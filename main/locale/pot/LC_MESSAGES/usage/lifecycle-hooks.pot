@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Litestar main\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-19 17:13+0000\n"
+"POT-Creation-Date: 2026-12-28 19:25+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -40,7 +40,7 @@ msgid "`before_request`_"
 msgstr ""
 
 #: ../../../usage/lifecycle-hooks.rst:10
-msgid "Before the router handler function"
+msgid "Before the route handler function"
 msgstr ""
 
 #: ../../../usage/lifecycle-hooks.rst:12
@@ -59,20 +59,64 @@ msgstr ""
 msgid "After the response has been sent"
 msgstr ""
 
-#: ../../../usage/lifecycle-hooks.rst:20
-msgid "Before Request"
+#: ../../../usage/lifecycle-hooks.rst:17
+msgid ""
+"They apply to HTTP route handlers only. A request is processed in the "
+"following order:"
 msgstr ""
 
-#: ../../../usage/lifecycle-hooks.rst:22
+#: ../../../usage/lifecycle-hooks.rst:19
+msgid ":doc:`Guards </usage/security/guards>`"
+msgstr ""
+
+#: ../../../usage/lifecycle-hooks.rst:20
+msgid "``before_request``"
+msgstr ""
+
+#: ../../../usage/lifecycle-hooks.rst:21
 msgid ""
-"The ``before_request`` hook runs immediately before calling the route "
-"handler function. It can be any callable accepting a :class:`~litestar."
-"connection.Request` as its first parameter and returns either ``None`` or a "
-"value that can be used in a response. If a value is returned, the router "
-"handler for this request will be bypassed."
+"Parsing and validation of the request data, and resolution of "
+"the :doc:`dependencies </usage/dependency-injection>`"
+msgstr ""
+
+#: ../../../usage/lifecycle-hooks.rst:23
+msgid "The route handler function"
+msgstr ""
+
+#: ../../../usage/lifecycle-hooks.rst:24
+msgid "``after_request``"
+msgstr ""
+
+#: ../../../usage/lifecycle-hooks.rst:25
+msgid "Sending of the response"
+msgstr ""
+
+#: ../../../usage/lifecycle-hooks.rst:26
+msgid "``after_response``"
 msgstr ""
 
 #: ../../../usage/lifecycle-hooks.rst:28
+msgid ""
+"If an exception is raised in one of these steps, ``after_request`` and "
+"``after_response`` do not run. For a response served from the :doc:`cache </"
+"usage/caching>`, the route handler function and ``after_request`` are "
+"skipped."
+msgstr ""
+
+#: ../../../usage/lifecycle-hooks.rst:34
+msgid "Before Request"
+msgstr ""
+
+#: ../../../usage/lifecycle-hooks.rst:36
+msgid ""
+"The ``before_request`` hook runs before the request data is validated and "
+"dependencies are resolved. It can be any callable accepting "
+"a :class:`~litestar.connection.Request` as its first parameter and returns "
+"either ``None`` or a value that can be used in a response. If a value is "
+"returned, it is used for the response and the route handler is bypassed."
+msgstr ""
+
+#: ../../../usage/lifecycle-hooks.rst:42
 msgid ""
 "from litestar import Litestar, Request, get\n"
 "from litestar.params import FromQuery\n"
@@ -107,20 +151,20 @@ msgid ""
 "{\"message\":\"These are not the bytes you are looking for\"}"
 msgstr ""
 
-#: ../../../usage/lifecycle-hooks.rst:34
+#: ../../../usage/lifecycle-hooks.rst:48
 msgid "After Request"
 msgstr ""
 
-#: ../../../usage/lifecycle-hooks.rst:36
+#: ../../../usage/lifecycle-hooks.rst:50
 msgid ""
 "The ``after_request`` hook runs after the route handler returned and the "
-"response object has been resolved. It can be any callable which takes a :"
-"class:`~litestar.response.Response` instance as its first parameter, and "
+"response object has been resolved. It can be any callable which takes "
+"a :class:`~litestar.response.Response` instance as its first parameter, and "
 "returns a ``Response`` instance. The ``Response`` instance returned does not "
 "necessarily have to be the one that was received."
 msgstr ""
 
-#: ../../../usage/lifecycle-hooks.rst:42
+#: ../../../usage/lifecycle-hooks.rst:56
 msgid ""
 "from litestar import Litestar, MediaType, Response, get\n"
 "\n"
@@ -152,24 +196,25 @@ msgid ""
 "{\"message\":\"Goodbye\"}"
 msgstr ""
 
-#: ../../../usage/lifecycle-hooks.rst:48
+#: ../../../usage/lifecycle-hooks.rst:62
 msgid "After Response"
 msgstr ""
 
-#: ../../../usage/lifecycle-hooks.rst:50
+#: ../../../usage/lifecycle-hooks.rst:64
 msgid ""
 "The ``after_response`` hook runs after the response has been returned by the "
-"server. It can be any callable accepting a :class:`~litestar.connection."
-"Request` as its first parameter and does not return any value."
+"server. It can be any callable accepting "
+"a :class:`~litestar.connection.Request` as its first parameter and does not "
+"return any value."
 msgstr ""
 
-#: ../../../usage/lifecycle-hooks.rst:54
+#: ../../../usage/lifecycle-hooks.rst:68
 msgid ""
 "This hook is meant for data post-processing, transmission of data to third "
 "party services, gathering of metrics, etc."
 msgstr ""
 
-#: ../../../usage/lifecycle-hooks.rst:58
+#: ../../../usage/lifecycle-hooks.rst:72
 msgid ""
 "from collections import defaultdict\n"
 "\n"
@@ -198,35 +243,35 @@ msgid ""
 "{\"/hello\":1}"
 msgstr ""
 
-#: ../../../usage/lifecycle-hooks.rst:63
+#: ../../../usage/lifecycle-hooks.rst:77
 msgid ""
-"Since the request has already been returned by the time the "
+"Since the response has already been returned by the time the "
 "``after_response`` is called, the updated state of ``COUNTER`` is not "
 "reflected in the response."
 msgstr ""
 
-#: ../../../usage/lifecycle-hooks.rst:68
+#: ../../../usage/lifecycle-hooks.rst:82
 msgid "Layered hooks"
 msgstr ""
 
-#: ../../../usage/lifecycle-hooks.rst:70
+#: ../../../usage/lifecycle-hooks.rst:84
 msgid "Layered architecture"
 msgstr ""
 
-#: ../../../usage/lifecycle-hooks.rst:72
+#: ../../../usage/lifecycle-hooks.rst:86
 msgid ""
 "Life cycle hooks are part of Litestar's layered architecture, which means "
 "you can set them on every layer of the application. If you set hooks on "
 "multiple layers, the layer closest to the route handler will take precedence."
 msgstr ""
 
-#: ../../../usage/lifecycle-hooks.rst:76
+#: ../../../usage/lifecycle-hooks.rst:90
 msgid ""
 "You can read more about this here: :ref:`Layered architecture <usage/"
 "applications:layered architecture>`"
 msgstr ""
 
-#: ../../../usage/lifecycle-hooks.rst:81
+#: ../../../usage/lifecycle-hooks.rst:95
 msgid ""
 "from litestar import Litestar, Response, get\n"
 "\n"

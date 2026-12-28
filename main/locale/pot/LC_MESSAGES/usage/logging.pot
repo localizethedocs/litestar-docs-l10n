@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Litestar main\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-03-09 09:38+0000\n"
+"POT-Creation-Date: 2026-12-28 19:25+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -37,6 +37,8 @@ msgid ""
 "from litestar import Litestar, get\n"
 "from litestar.middleware.logging import LoggingMiddleware\n"
 "\n"
+"logging.basicConfig(level=logging.INFO)\n"
+"\n"
 "\n"
 "@get(\"/\")\n"
 "async def my_handler() -> dict[str, str]:\n"
@@ -56,48 +58,74 @@ msgid ""
 msgstr ""
 
 #: ../../../usage/logging.rst:17
-msgid "Default request log properties"
+msgid "Configuring loggers"
 msgstr ""
 
 #: ../../../usage/logging.rst:19
-msgid "``path``"
-msgstr ""
-
-#: ../../../usage/logging.rst:20
-msgid ":attr:`~litestar.connection.Request.method`"
-msgstr ""
-
-#: ../../../usage/logging.rst:21
-msgid ":attr:`~litestar.connection.Request.content_type`"
+msgid ""
+"Litestar does not configure any loggers. Use the configuration of your "
+"logging library, such as :func:`logging.basicConfig` in the example above, "
+"or :func:`logging.config.dictConfig`."
 msgstr ""
 
 #: ../../../usage/logging.rst:22
-msgid ":attr:`~litestar.connection.ASGIConnection.query_params`"
-msgstr ""
-
-#: ../../../usage/logging.rst:23
-msgid ":attr:`~litestar.connection.ASGIConnection.path_params`"
+msgid ""
+"The middleware logs requests and responses, not exceptions. To log those "
+"with your own logger, use the :ref:`after_exception <usage/"
+"applications:After Exception>` hook. Unless debug mode is enabled, unhandled "
+"exceptions are also raised to the ASGI server, which logs them."
 msgstr ""
 
 #: ../../../usage/logging.rst:26
-msgid "Default response log properties"
+msgid ""
+"Litestar itself uses the loggers ``litestar.events.listener``, "
+"``litestar.channels.plugin`` and ``litestar.channels.subscriber`` to report "
+"errors that occur outside of a request."
 msgstr ""
 
-#: ../../../usage/logging.rst:28
-msgid "``status_code``"
+#: ../../../usage/logging.rst:30
+msgid "Default request log properties"
 msgstr ""
 
 #: ../../../usage/logging.rst:32
-msgid "Obfuscating Logging Output"
+msgid "``path``"
+msgstr ""
+
+#: ../../../usage/logging.rst:33
+msgid ":attr:`~litestar.connection.Request.method`"
 msgstr ""
 
 #: ../../../usage/logging.rst:34
+msgid ":attr:`~litestar.connection.Request.content_type`"
+msgstr ""
+
+#: ../../../usage/logging.rst:35
+msgid ":attr:`~litestar.connection.ASGIConnection.query_params`"
+msgstr ""
+
+#: ../../../usage/logging.rst:36
+msgid ":attr:`~litestar.connection.ASGIConnection.path_params`"
+msgstr ""
+
+#: ../../../usage/logging.rst:39
+msgid "Default response log properties"
+msgstr ""
+
+#: ../../../usage/logging.rst:41
+msgid "``status_code``"
+msgstr ""
+
+#: ../../../usage/logging.rst:45
+msgid "Obfuscating Logging Output"
+msgstr ""
+
+#: ../../../usage/logging.rst:47
 msgid ""
 "Sometimes certain data, e.g. request or response headers, needs to be "
 "obfuscated:"
 msgstr ""
 
-#: ../../../usage/logging.rst:37
+#: ../../../usage/logging.rst:50
 msgid ""
 "from litestar.middleware.logging import LoggingMiddleware\n"
 "\n"
@@ -109,50 +137,51 @@ msgid ""
 ")"
 msgstr ""
 
-#: ../../../usage/logging.rst:48
+#: ../../../usage/logging.rst:61
 msgid ""
 "The middleware will obfuscate the headers ``Authorization`` and ``X-API-"
 "KEY`` , and the cookie ``session`` by default."
 msgstr ""
 
-#: ../../../usage/logging.rst:53
+#: ../../../usage/logging.rst:66
 msgid "Compression and Logging of Response Body"
 msgstr ""
 
-#: ../../../usage/logging.rst:55
+#: ../../../usage/logging.rst:68
 msgid ""
-"If both :class:`~litestar.config.compression.CompressionConfig` and :class:"
-"`~litestar.middleware.logging.LoggingMiddleware` have been defined for the "
-"application, the response body will be omitted from response logging if it "
-"has been compressed, even if ``\"body\"`` has been included in :paramref:"
-"`~litestar.middleware.logging.LoggingMiddleware.response_log_fields`. To "
-"force the body of compressed responses to be logged, set :paramref:"
-"`~litestar.middleware.logging.LoggingMiddleware.include_compressed_body` to "
-"``True`` , in addition to including ``\"body\"`` in ``response_log_fields``."
+"If both :class:`~litestar.config.compression.CompressionConfig` "
+"and :class:`~litestar.middleware.logging.LoggingMiddleware` have been "
+"defined for the application, the response body will be omitted from response "
+"logging if it has been compressed, even if ``\"body\"`` has been included "
+"in :paramref:`~litestar.middleware.logging.LoggingMiddleware.response_log_fields`. "
+"To force the body of compressed responses to be logged, "
+"set :paramref:`~litestar.middleware.logging.LoggingMiddleware.include_compressed_body` "
+"to ``True`` , in addition to including ``\"body\"`` in "
+"``response_log_fields``."
 msgstr ""
 
-#: ../../../usage/logging.rst:65
+#: ../../../usage/logging.rst:78
 msgid "Structured logging"
 msgstr ""
 
-#: ../../../usage/logging.rst:67
+#: ../../../usage/logging.rst:80
 msgid ""
 "The middleware can be configured to log information in a structured way, by "
 "setting ``log_structured=True``. In this mode, Litestar will expect a logger "
 "that accept arbitrary data as keyword arguments."
 msgstr ""
 
-#: ../../../usage/logging.rst:73
+#: ../../../usage/logging.rst:86
 msgid "Integration with third party logging libraries"
 msgstr ""
 
-#: ../../../usage/logging.rst:75
+#: ../../../usage/logging.rst:88
 msgid ""
 "To integrate with a third party logging library, simply pass in the logger "
 "directly:"
 msgstr ""
 
-#: ../../../usage/logging.rst:78
+#: ../../../usage/logging.rst:91
 msgid ""
 "import structlog\n"
 "\n"
@@ -170,6 +199,7 @@ msgid ""
 "    middleware=[\n"
 "        LoggingMiddleware(\n"
 "            structlog.get_logger(\"my.app\"),\n"
+"            log_structured=True,\n"
 "            request_log_fields=(\"query\", \"body\"),  # only log query and "
 "body fields\n"
 "        )\n"
