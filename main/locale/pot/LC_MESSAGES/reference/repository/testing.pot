@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Litestar main\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-02-24 12:12+0000\n"
+"POT-Creation-Date: 2026-12-28 19:25+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -19,4 +19,18 @@ msgstr ""
 
 #: ../../../reference/repository/testing.rst:2
 msgid "testing"
+msgstr ""
+
+#: ../../../../litestar/repository/testing/generic_mock_repository.py:docstring
+#: of
+#: litestar.repository.testing.generic_mock_repository.GenericAsyncMockRepository:1
+#: litestar.repository.testing.generic_mock_repository.GenericSyncMockRepository:1
+msgid "A repository implementation for tests."
+msgstr ""
+
+#: ../../../../litestar/repository/testing/generic_mock_repository.py:docstring
+#: of
+#: litestar.repository.testing.generic_mock_repository.GenericAsyncMockRepository:3
+#: litestar.repository.testing.generic_mock_repository.GenericSyncMockRepository:3
+msgid "Uses a :class:`dict` for storage."
 msgstr ""

@@ -1,0 +1,32 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Litestar Organization
+# This file is distributed under the same license as the Litestar package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Litestar main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-28 19:25+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../release-notes/fragments/5439.rst:4
+msgid ""
+"The mark of a :class:`~litestar.dto.DTOField` was ignored on fields typed as "
+"``EmailStr``, ``AwareDatetime``, ``IPvAnyAddress``, ``IPvAnyInterface``, "
+"``IPvAnyNetwork`` or ``JsonValue``. Private and write-only fields of these "
+"types were included in responses, and private and read-only fields could be "
+"set by the client."
+msgstr ""
+
+#: ../../../release-notes/fragments/5439.rst:9
+msgid ""
+"A private or read-only field of these types now needs a default if the DTO "
+"is used for request data, as is already the case for fields of other types."
+msgstr ""

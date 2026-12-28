@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Litestar main\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 21:40+0000\n"
+"POT-Creation-Date: 2026-12-28 19:25+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -21,11 +21,48 @@ msgstr ""
 msgid "Built-in middleware"
 msgstr ""
 
-#: ../../../usage/middleware/builtin-middleware.rst:5
-msgid "CORS"
+#: ../../../usage/middleware/builtin-middleware.rst:4
+msgid ""
+"Middleware enabled through the options of :class:`~litestar.app.Litestar` "
+"runs in a fixed position. An incoming request passes through, in this order:"
 msgstr ""
 
 #: ../../../usage/middleware/builtin-middleware.rst:7
+#: ../../../usage/middleware/builtin-middleware.rst:18
+msgid "CORS"
+msgstr ""
+
+#: ../../../usage/middleware/builtin-middleware.rst:8
+msgid ""
+"The middleware passed to ``middleware``, from the application to the route "
+"handler"
+msgstr ""
+
+#: ../../../usage/middleware/builtin-middleware.rst:9
+msgid "Allowed hosts"
+msgstr ""
+
+#: ../../../usage/middleware/builtin-middleware.rst:10
+msgid ":doc:`Response cache </usage/caching>`"
+msgstr ""
+
+#: ../../../usage/middleware/builtin-middleware.rst:11
+#: ../../../usage/middleware/builtin-middleware.rst:193
+msgid "Compression"
+msgstr ""
+
+#: ../../../usage/middleware/builtin-middleware.rst:12
+#: ../../../usage/middleware/builtin-middleware.rst:41
+msgid "CSRF"
+msgstr ""
+
+#: ../../../usage/middleware/builtin-middleware.rst:14
+msgid ""
+"Only CORS runs for requests that result in a ``404 Not Found`` or ``405 "
+"Method Not Allowed`` response because no route matches them."
+msgstr ""
+
+#: ../../../usage/middleware/builtin-middleware.rst:20
 msgid ""
 "`CORS (Cross-Origin Resource Sharing) <https://developer.mozilla.org/en-US/"
 "docs/Web/HTTP/CORS>`_ is a common security mechanism that is often "
@@ -34,21 +71,28 @@ msgid ""
 "to :class:`~litestar.app.Litestar`:"
 msgstr ""
 
-#: ../../../usage/middleware/builtin-middleware.rst:12
+#: ../../../usage/middleware/builtin-middleware.rst:25
 msgid ""
 "from litestar import Litestar\n"
 "from litestar.config.cors import CORSConfig\n"
 "\n"
-"cors_config = CORSConfig(allow_origins=[\"https://www.example.com\"])\n"
+"cors_config = CORSConfig(\n"
+"    allow_origins=[\"https://www.example.com\"], allow_credentials=True\n"
+")\n"
 "\n"
 "app = Litestar(route_handlers=[...], cors_config=cors_config)"
 msgstr ""
 
-#: ../../../usage/middleware/builtin-middleware.rst:22
-msgid "CSRF"
+#: ../../../usage/middleware/builtin-middleware.rst:35
+msgid ""
+"CORS is configured for the whole application. By default, all origins are "
+"allowed. ``allow_credentials`` is only needed if the browser should send "
+"cookies or other credentials with the request. The allowed methods and "
+"headers, among others, can be configured as well, "
+"see :class:`~litestar.config.cors.CORSConfig`."
 msgstr ""
 
-#: ../../../usage/middleware/builtin-middleware.rst:24
+#: ../../../usage/middleware/builtin-middleware.rst:43
 msgid ""
 "`CSRF (Cross-site request forgery) <https://owasp.org/www-community/attacks/"
 "csrf>`_ is a type of attack where unauthorized commands are submitted from a "
@@ -62,7 +106,7 @@ msgid ""
 "perform an action the user didn't intend, for example:"
 msgstr ""
 
-#: ../../../usage/middleware/builtin-middleware.rst:32
+#: ../../../usage/middleware/builtin-middleware.rst:51
 msgid ""
 "POST /send-money HTTP/1.1\n"
 "Host: target.web.app\n"
@@ -71,37 +115,38 @@ msgid ""
 "amount=1000usd&to=attacker@evil.com"
 msgstr ""
 
-#: ../../../usage/middleware/builtin-middleware.rst:41
+#: ../../../usage/middleware/builtin-middleware.rst:60
 msgid "This middleware prevents CSRF attacks by doing the following:"
 msgstr ""
 
-#: ../../../usage/middleware/builtin-middleware.rst:43
+#: ../../../usage/middleware/builtin-middleware.rst:62
 msgid ""
 "On the first \"safe\" request (e.g GET) - set a cookie with a special token "
 "created by the server"
 msgstr ""
 
-#: ../../../usage/middleware/builtin-middleware.rst:44
+#: ../../../usage/middleware/builtin-middleware.rst:63
 msgid ""
 "On each subsequent \"unsafe\" request (e.g POST) - make sure the request "
 "contains either a"
 msgstr ""
 
-#: ../../../usage/middleware/builtin-middleware.rst:45
+#: ../../../usage/middleware/builtin-middleware.rst:64
 msgid ""
 "form field or an additional header that has this token (more on this below)"
 msgstr ""
 
-#: ../../../usage/middleware/builtin-middleware.rst:47
+#: ../../../usage/middleware/builtin-middleware.rst:66
 msgid ""
 "To enable CSRF protection in a Litestar application simply pass an instance "
 "of :class:`~litestar.config.csrf.CSRFConfig` to the Litestar constructor:"
 msgstr ""
 
-#: ../../../usage/middleware/builtin-middleware.rst:51
+#: ../../../usage/middleware/builtin-middleware.rst:70
 msgid ""
 "from litestar import Litestar, get, post\n"
 "from litestar.config.csrf import CSRFConfig\n"
+"from litestar.params import FromPath\n"
 "\n"
 "\n"
 "@get()\n"
@@ -110,7 +155,7 @@ msgid ""
 "    return \"some_resource\"\n"
 "\n"
 "@post(\"{id:int}\")\n"
-"async def create_resource(id: int) -> bool:\n"
+"async def create_resource(id: FromPath[int]) -> bool:\n"
 "    # POST is one of the unsafe methods\n"
 "    return True\n"
 "\n"
@@ -119,31 +164,31 @@ msgid ""
 "app = Litestar([get_resource, create_resource], csrf_config=csrf_config)"
 msgstr ""
 
-#: ../../../usage/middleware/builtin-middleware.rst:71
+#: ../../../usage/middleware/builtin-middleware.rst:91
 msgid ""
 "The following snippet demonstrates how to change the cookie name to ``\"some-"
 "cookie-name\"`` and header name to ``\"some-header-name\"``."
 msgstr ""
 
-#: ../../../usage/middleware/builtin-middleware.rst:74
+#: ../../../usage/middleware/builtin-middleware.rst:94
 msgid ""
 "csrf_config = CSRFConfig(secret=\"my-secret\", cookie_name='some-cookie-"
 "name', header_name='some-header-name')"
 msgstr ""
 
-#: ../../../usage/middleware/builtin-middleware.rst:78
+#: ../../../usage/middleware/builtin-middleware.rst:98
 msgid ""
 "A CSRF protected route can be accessed by any client that can make a request "
 "with either the header or form-data key."
 msgstr ""
 
-#: ../../../usage/middleware/builtin-middleware.rst:83
+#: ../../../usage/middleware/builtin-middleware.rst:103
 msgid ""
 "The form-data key can not be currently configured. It should only be passed "
 "via the key ``\"_csrf_token\"``"
 msgstr ""
 
-#: ../../../usage/middleware/builtin-middleware.rst:85
+#: ../../../usage/middleware/builtin-middleware.rst:105
 msgid ""
 "In Python, any client such as `requests <https://github.com/psf/requests>`_ "
 "or `httpx <https://github.com/encode/httpx>`_ can be used. The usage of "
@@ -152,7 +197,7 @@ msgid ""
 "www.python-httpx.org/api/#client>`_."
 msgstr ""
 
-#: ../../../usage/middleware/builtin-middleware.rst:90
+#: ../../../usage/middleware/builtin-middleware.rst:110
 msgid ""
 "import httpx\n"
 "\n"
@@ -183,52 +228,52 @@ msgid ""
 "post_response_with_no_persisted_cookie.text"
 msgstr ""
 
-#: ../../../usage/middleware/builtin-middleware.rst:114
+#: ../../../usage/middleware/builtin-middleware.rst:134
 msgid ""
 "Routes can be marked as being exempt from the protection offered by this "
 "middleware via :ref:`handler opts <handler_opts>`"
 msgstr ""
 
-#: ../../../usage/middleware/builtin-middleware.rst:118
+#: ../../../usage/middleware/builtin-middleware.rst:138
 msgid ""
 "@post(\"/post\", exclude_from_csrf=True)\n"
 "def handler() -> None: ..."
 msgstr ""
 
-#: ../../../usage/middleware/builtin-middleware.rst:123
+#: ../../../usage/middleware/builtin-middleware.rst:143
 msgid ""
 "If you need to exempt many routes at once you might want to consider using "
 "the :attr:`~litestar.config.csrf.CSRFConfig.exclude` kwarg which accepts "
 "list of path patterns to skip in the middleware."
 msgstr ""
 
-#: ../../../usage/middleware/builtin-middleware.rst:129
+#: ../../../usage/middleware/builtin-middleware.rst:149
 msgid ""
 "`Safe and Unsafe (HTTP Methods) <https://developer.mozilla.org/en-US/docs/"
 "Glossary/Safe/HTTP>`_"
 msgstr ""
 
-#: ../../../usage/middleware/builtin-middleware.rst:130
+#: ../../../usage/middleware/builtin-middleware.rst:150
 msgid "`HTTPX Clients <https://www.python-httpx.org/advanced/clients>`_"
 msgstr ""
 
-#: ../../../usage/middleware/builtin-middleware.rst:131
+#: ../../../usage/middleware/builtin-middleware.rst:151
 msgid ""
 "`Requests Session <https://requests.readthedocs.io/en/latest/user/advanced>`_"
 msgstr ""
 
-#: ../../../usage/middleware/builtin-middleware.rst:135
+#: ../../../usage/middleware/builtin-middleware.rst:155
 msgid "Allowed Hosts"
 msgstr ""
 
-#: ../../../usage/middleware/builtin-middleware.rst:137
+#: ../../../usage/middleware/builtin-middleware.rst:157
 msgid ""
 "Another common security mechanism is to require that each incoming request "
-"has a ``\"Host\"`` or ``\"X-Forwarded-Host\"`` header, and then to restrict "
-"hosts to a specific set of domains - what's called \"allowed hosts\"."
+"has a ``\"Host\"`` header, and then to restrict hosts to a specific set of "
+"domains - what's called \"allowed hosts\"."
 msgstr ""
 
-#: ../../../usage/middleware/builtin-middleware.rst:140
+#: ../../../usage/middleware/builtin-middleware.rst:160
 msgid ""
 "Litestar includes "
 "an :class:`~litestar.middleware.allowed_hosts.AllowedHostsMiddleware` class "
@@ -237,7 +282,7 @@ msgid ""
 "domains to :class:`~litestar.app.Litestar`:"
 msgstr ""
 
-#: ../../../usage/middleware/builtin-middleware.rst:145
+#: ../../../usage/middleware/builtin-middleware.rst:165
 msgid ""
 "from litestar import Litestar\n"
 "from litestar.config.allowed_hosts import AllowedHostsConfig\n"
@@ -250,7 +295,7 @@ msgid ""
 ")"
 msgstr ""
 
-#: ../../../usage/middleware/builtin-middleware.rst:158
+#: ../../../usage/middleware/builtin-middleware.rst:178
 msgid ""
 "You can use wildcard prefixes (``*.``) in the beginning of a domain to match "
 "any combination of subdomains. Thus, ``*.example.com`` will match "
@@ -262,11 +307,19 @@ msgid ""
 "validation exception being raised."
 msgstr ""
 
-#: ../../../usage/middleware/builtin-middleware.rst:166
-msgid "Compression"
+#: ../../../usage/middleware/builtin-middleware.rst:184
+msgid ""
+"``*.example.com`` does not match ``example.com`` itself, which has to be "
+"added separately."
 msgstr ""
 
-#: ../../../usage/middleware/builtin-middleware.rst:168
+#: ../../../usage/middleware/builtin-middleware.rst:188
+msgid ""
+"The ``\"X-Forwarded-Host\"`` header is not taken into account. When running "
+"behind a proxy, configure it to forward the original ``\"Host\"`` header."
+msgstr ""
+
+#: ../../../usage/middleware/builtin-middleware.rst:195
 msgid ""
 "HTTP responses can optionally be compressed. Litestar has support for gzip, "
 "brotli, and zstd. Gzip is supported by Litestar out of the box, while Brotli "
@@ -274,50 +327,50 @@ msgid ""
 "can be added by installing the ``zstd`` extra."
 msgstr ""
 
-#: ../../../usage/middleware/builtin-middleware.rst:171
+#: ../../../usage/middleware/builtin-middleware.rst:198
 msgid ""
 "You can enable any one of these backends by passing an instance "
 "of :class:`~litestar.config.compression.CompressionConfig` to "
 "``compression_config`` of :class:`~litestar.app.Litestar`."
 msgstr ""
 
-#: ../../../usage/middleware/builtin-middleware.rst:176
+#: ../../../usage/middleware/builtin-middleware.rst:203
 msgid "GZIP"
 msgstr ""
 
-#: ../../../usage/middleware/builtin-middleware.rst:178
+#: ../../../usage/middleware/builtin-middleware.rst:205
 msgid ""
 "You can enable gzip compression of responses by passing an instance "
 "of :class:`~litestar.config.compression.CompressionConfig` with the "
 "``backend`` parameter set to ``\"gzip\"``."
 msgstr ""
 
-#: ../../../usage/middleware/builtin-middleware.rst:181
+#: ../../../usage/middleware/builtin-middleware.rst:208
 msgid "You can configure the following additional gzip-specific values:"
 msgstr ""
 
-#: ../../../usage/middleware/builtin-middleware.rst:184
 #: ../../../usage/middleware/builtin-middleware.rst:211
+#: ../../../usage/middleware/builtin-middleware.rst:238
 msgid ""
 "``minimum_size``: the minimum threshold for response size to enable "
 "compression. Smaller responses will not be"
 msgstr ""
 
-#: ../../../usage/middleware/builtin-middleware.rst:185
+#: ../../../usage/middleware/builtin-middleware.rst:212
 msgid "compressed. Default is ``500``, i.e. half a kilobyte."
 msgstr ""
 
-#: ../../../usage/middleware/builtin-middleware.rst:186
+#: ../../../usage/middleware/builtin-middleware.rst:213
 msgid ""
 "``gzip_compress_level``: a range between 0-9, see the `official python docs "
 "<https://docs.python.org/3/library/gzip.html>`_."
 msgstr ""
 
-#: ../../../usage/middleware/builtin-middleware.rst:187
+#: ../../../usage/middleware/builtin-middleware.rst:214
 msgid "Defaults to ``9``, which is the maximum value."
 msgstr ""
 
-#: ../../../usage/middleware/builtin-middleware.rst:190
+#: ../../../usage/middleware/builtin-middleware.rst:217
 msgid ""
 "from litestar import Litestar\n"
 "from litestar.config.compression import CompressionConfig\n"
@@ -329,74 +382,74 @@ msgid ""
 ")"
 msgstr ""
 
-#: ../../../usage/middleware/builtin-middleware.rst:200
+#: ../../../usage/middleware/builtin-middleware.rst:227
 msgid "Brotli"
 msgstr ""
 
-#: ../../../usage/middleware/builtin-middleware.rst:202
+#: ../../../usage/middleware/builtin-middleware.rst:229
 msgid ""
 "The `Brotli <https://pypi.org/project/Brotli>`_ package is required to run "
 "this middleware. It is available as an extras to litestar with the "
 "``brotli`` extra (``pip install 'litestar[brotli]'``)."
 msgstr ""
 
-#: ../../../usage/middleware/builtin-middleware.rst:205
+#: ../../../usage/middleware/builtin-middleware.rst:232
 msgid ""
 "You can enable brotli compression of responses by passing an instance "
 "of :class:`~litestar.config.compression.CompressionConfig` with the "
 "``backend`` parameter set to ``\"brotli\"``."
 msgstr ""
 
-#: ../../../usage/middleware/builtin-middleware.rst:208
+#: ../../../usage/middleware/builtin-middleware.rst:235
 msgid "You can configure the following additional brotli-specific values:"
 msgstr ""
 
-#: ../../../usage/middleware/builtin-middleware.rst:212
+#: ../../../usage/middleware/builtin-middleware.rst:239
 msgid "compressed. Default is 500, i.e. half a kilobyte"
 msgstr ""
 
-#: ../../../usage/middleware/builtin-middleware.rst:213
+#: ../../../usage/middleware/builtin-middleware.rst:240
 msgid ""
 "``brotli_quality``: Range [0-11], Controls the compression-speed vs "
 "compression-density tradeoff. The higher the"
 msgstr ""
 
-#: ../../../usage/middleware/builtin-middleware.rst:214
+#: ../../../usage/middleware/builtin-middleware.rst:241
 msgid "quality, the slower the compression. Defaults to 5"
 msgstr ""
 
-#: ../../../usage/middleware/builtin-middleware.rst:215
+#: ../../../usage/middleware/builtin-middleware.rst:242
 msgid ""
 "``brotli_mode``: The compression mode can be ``\"generic\"`` (for mixed "
 "content), ``\"text\"`` (for UTF-8 format text input), or"
 msgstr ""
 
-#: ../../../usage/middleware/builtin-middleware.rst:216
+#: ../../../usage/middleware/builtin-middleware.rst:243
 msgid "``\"font\"`` (for WOFF 2.0). Defaults to ``\"text\"``"
 msgstr ""
 
-#: ../../../usage/middleware/builtin-middleware.rst:217
+#: ../../../usage/middleware/builtin-middleware.rst:244
 msgid ""
 "``brotli_lgwin``: Base 2 logarithm of size. Range [10-24]. Defaults to 22."
 msgstr ""
 
-#: ../../../usage/middleware/builtin-middleware.rst:218
+#: ../../../usage/middleware/builtin-middleware.rst:245
 msgid ""
 "``brotli_lgblock``: Base 2 logarithm of the maximum input block size. Range "
 "[16-24]. If set to 0, the value will"
 msgstr ""
 
-#: ../../../usage/middleware/builtin-middleware.rst:219
+#: ../../../usage/middleware/builtin-middleware.rst:246
 msgid "be set based on the quality. Defaults to 0"
 msgstr ""
 
-#: ../../../usage/middleware/builtin-middleware.rst:220
+#: ../../../usage/middleware/builtin-middleware.rst:247
 msgid ""
 "``brotli_gzip_fallback``: a boolean to indicate if gzip should be used if "
 "brotli is not supported"
 msgstr ""
 
-#: ../../../usage/middleware/builtin-middleware.rst:223
+#: ../../../usage/middleware/builtin-middleware.rst:250
 msgid ""
 "from litestar import Litestar\n"
 "from litestar.config.compression import CompressionConfig\n"
@@ -408,36 +461,37 @@ msgid ""
 ")"
 msgstr ""
 
-#: ../../../usage/middleware/builtin-middleware.rst:233
+#: ../../../usage/middleware/builtin-middleware.rst:260
 msgid "Zstd"
 msgstr ""
 
-#: ../../../usage/middleware/builtin-middleware.rst:235
+#: ../../../usage/middleware/builtin-middleware.rst:262
 msgid ""
 "The `backports.zstd <https://pypi.org/project/backports.zstd/>`_ package is "
-"required to run this middleware. It is available as an extra for Litestar "
-"via the ``zstd`` extra: (``pip install 'litestar[zstd]'``)."
+"required to run this middleware on Python versions before 3.14. It is "
+"available as an extra for Litestar via the ``zstd`` extra: (``pip install "
+"'litestar[zstd]'``). From Python 3.14 on, the standard library is used."
 msgstr ""
 
-#: ../../../usage/middleware/builtin-middleware.rst:237
+#: ../../../usage/middleware/builtin-middleware.rst:264
 msgid ""
 "You can enable zstd compression of responses by passing an instance "
 "of :class:`~litestar.config.compression.CompressionConfig` with the "
 "``backend`` parameter set to ``\"zstd\"``."
 msgstr ""
 
-#: ../../../usage/middleware/builtin-middleware.rst:240
+#: ../../../usage/middleware/builtin-middleware.rst:267
 msgid "You can configure the following additional zstd-specific values:"
 msgstr ""
 
-#: ../../../usage/middleware/builtin-middleware.rst:242
+#: ../../../usage/middleware/builtin-middleware.rst:269
 msgid ""
 "``minimum_size``: the minimum threshold for response size to enable "
 "compression. Smaller responses will not be compressed. Default is 500, i.e. "
 "half a kilobyte."
 msgstr ""
 
-#: ../../../usage/middleware/builtin-middleware.rst:243
+#: ../../../usage/middleware/builtin-middleware.rst:270
 msgid ""
 "``zstd_compress_level``: Integer >= 0. Controls the compression level. "
 "Higher values increase compression ratio but are slower. A value of 0 "
@@ -445,13 +499,13 @@ msgid ""
 "0."
 msgstr ""
 
-#: ../../../usage/middleware/builtin-middleware.rst:244
+#: ../../../usage/middleware/builtin-middleware.rst:271
 msgid ""
 "``zstd_gzip_fallback``: Boolean indicating whether to fall back to gzip if "
 "Zstd is not supported. Default is True."
 msgstr ""
 
-#: ../../../usage/middleware/builtin-middleware.rst:247
+#: ../../../usage/middleware/builtin-middleware.rst:274
 msgid ""
 "from litestar import Litestar\n"
 "from litestar.config.compression import CompressionConfig\n"
@@ -463,11 +517,11 @@ msgid ""
 ")"
 msgstr ""
 
-#: ../../../usage/middleware/builtin-middleware.rst:257
+#: ../../../usage/middleware/builtin-middleware.rst:284
 msgid "Rate-Limit Middleware"
 msgstr ""
 
-#: ../../../usage/middleware/builtin-middleware.rst:259
+#: ../../../usage/middleware/builtin-middleware.rst:286
 msgid ""
 "Litestar includes an "
 "optional :class:`~litestar.middleware.rate_limit.RateLimitMiddleware` that "
@@ -475,14 +529,14 @@ msgid ""
 "datatracker.ietf.org/doc/draft-ietf-httpapi-ratelimit-headers/>`_."
 msgstr ""
 
-#: ../../../usage/middleware/builtin-middleware.rst:262
+#: ../../../usage/middleware/builtin-middleware.rst:289
 msgid ""
 "To use the rate limit middleware, add a "
 "configured :class:`~litestar.middleware.rate_limit.RateLimitMiddleware` "
 "instance to the middleware list:"
 msgstr ""
 
-#: ../../../usage/middleware/builtin-middleware.rst:266
+#: ../../../usage/middleware/builtin-middleware.rst:293
 msgid ""
 "from litestar import Litestar, MediaType, get\n"
 "from litestar.middleware.rate_limit import RateLimitMiddleware\n"
@@ -501,25 +555,34 @@ msgid ""
 "app = Litestar(route_handlers=[handler], middleware=[rate_limit_middleware])"
 msgstr ""
 
-#: ../../../usage/middleware/builtin-middleware.rst:268
+#: ../../../usage/middleware/builtin-middleware.rst:295
 msgid ""
 "The only required kwarg is ``rate_limit``, which expects a tuple containing "
 "a time-unit (``\"second\"``, ``\"minute\"``, ``\"hour\"``, ``\"day\"``\\ ) "
 "and a value for the request quota (integer)."
 msgstr ""
 
-#: ../../../usage/middleware/builtin-middleware.rst:273
+#: ../../../usage/middleware/builtin-middleware.rst:298
+msgid ""
+"By default, clients are identified by their address, and requests are "
+"counted in memory, separately for each worker process. Use "
+"``identifier_for_request`` to identify clients in another way, and register "
+"a :doc:`store </usage/stores>` that is shared between the processes under "
+"the name ``rate_limit``."
+msgstr ""
+
+#: ../../../usage/middleware/builtin-middleware.rst:304
 msgid "Using behind a proxy"
 msgstr ""
 
-#: ../../../usage/middleware/builtin-middleware.rst:275
+#: ../../../usage/middleware/builtin-middleware.rst:306
 msgid ""
 "The default mode for uniquely identifying client uses the client's address. "
 "When an application is running behind a proxy, that address will be the "
 "proxy's, not the \"real\" address of the end-user."
 msgstr ""
 
-#: ../../../usage/middleware/builtin-middleware.rst:279
+#: ../../../usage/middleware/builtin-middleware.rst:310
 msgid ""
 "While there are special headers set by proxies to retrieve the remote "
 "client's actual address (``X-FORWARDED-FOR``), their values should not "
@@ -528,29 +591,29 @@ msgid ""
 "simply attaching a new, random address to each request."
 msgstr ""
 
-#: ../../../usage/middleware/builtin-middleware.rst:285
+#: ../../../usage/middleware/builtin-middleware.rst:316
 msgid ""
 "The best way to handle applications running behind a proxy is to use a "
 "middleware that updates the client's address in a secure way, such as "
-"uvicorn's `ProxyHeaderMiddleware <https://github.com/encode/uvicorn/blob/"
-"master/uvicorn/middleware/proxy_headers.py>`_ or hypercon's "
+"uvicorn's `ProxyHeadersMiddleware <https://github.com/Kludex/uvicorn/blob/"
+"main/uvicorn/middleware/proxy_headers.py>`_ or hypercorn's "
 "`ProxyFixMiddleware <https://hypercorn.readthedocs.io/en/latest/"
 "how_to_guides/proxy_fix.html>`_ ."
 msgstr ""
 
-#: ../../../usage/middleware/builtin-middleware.rst:291
+#: ../../../usage/middleware/builtin-middleware.rst:322
 msgid "Logging Middleware"
 msgstr ""
 
-#: ../../../usage/middleware/builtin-middleware.rst:293
+#: ../../../usage/middleware/builtin-middleware.rst:324
 msgid "This content has moved to :doc:`/usage/logging`"
 msgstr ""
 
-#: ../../../usage/middleware/builtin-middleware.rst:297
+#: ../../../usage/middleware/builtin-middleware.rst:328
 msgid "Session Middleware"
 msgstr ""
 
-#: ../../../usage/middleware/builtin-middleware.rst:299
+#: ../../../usage/middleware/builtin-middleware.rst:330
 msgid ""
 "Litestar includes "
 "a :class:`~litestar.middleware.session.base.SessionMiddleware`, offering "
@@ -558,27 +621,27 @@ msgid ""
 "Litestar's :doc:`stores </usage/stores>`, which offer support for:"
 msgstr ""
 
-#: ../../../usage/middleware/builtin-middleware.rst:303
+#: ../../../usage/middleware/builtin-middleware.rst:334
 msgid "In memory sessions"
 msgstr ""
 
-#: ../../../usage/middleware/builtin-middleware.rst:304
+#: ../../../usage/middleware/builtin-middleware.rst:335
 msgid "File based sessions"
 msgstr ""
 
-#: ../../../usage/middleware/builtin-middleware.rst:305
+#: ../../../usage/middleware/builtin-middleware.rst:336
 msgid "Redis based sessions"
 msgstr ""
 
-#: ../../../usage/middleware/builtin-middleware.rst:306
+#: ../../../usage/middleware/builtin-middleware.rst:337
 msgid "Valkey based sessions"
 msgstr ""
 
-#: ../../../usage/middleware/builtin-middleware.rst:309
+#: ../../../usage/middleware/builtin-middleware.rst:340
 msgid "Setting up the middleware"
 msgstr ""
 
-#: ../../../usage/middleware/builtin-middleware.rst:311
+#: ../../../usage/middleware/builtin-middleware.rst:342
 msgid ""
 "To start using sessions in your application all you have to do is create an "
 "instance of a :class:`configuration "
@@ -586,11 +649,11 @@ msgid ""
 "middleware to your application's middleware stack:"
 msgstr ""
 
-#: ../../../usage/middleware/builtin-middleware.rst:316
+#: ../../../usage/middleware/builtin-middleware.rst:347
 msgid "Hello World"
 msgstr ""
 
-#: ../../../usage/middleware/builtin-middleware.rst:316
+#: ../../../usage/middleware/builtin-middleware.rst:347
 msgid ""
 "from os import urandom\n"
 "\n"
@@ -630,7 +693,7 @@ msgid ""
 ")"
 msgstr ""
 
-#: ../../../usage/middleware/builtin-middleware.rst:322
+#: ../../../usage/middleware/builtin-middleware.rst:353
 msgid ""
 "Since both client- and server-side sessions rely on cookies (one for storing "
 "the actual session data, the other for storing the session ID), they share "
@@ -639,30 +702,30 @@ msgid ""
 "at :class:`~litestar.middleware.session.base.BaseBackendConfig`."
 msgstr ""
 
-#: ../../../usage/middleware/builtin-middleware.rst:327
+#: ../../../usage/middleware/builtin-middleware.rst:358
 msgid "Client-side sessions"
 msgstr ""
 
-#: ../../../usage/middleware/builtin-middleware.rst:329
+#: ../../../usage/middleware/builtin-middleware.rst:360
 msgid ""
 "Client side sessions are available through "
 "the :class:`~litestar.middleware.session.client_side.ClientSideSessionBackend`, "
-"which offers strong AES-CGM encryption security best practices while support "
-"cookie splitting."
+"which offers strong AES-GCM encryption security best practices while "
+"supporting cookie splitting."
 msgstr ""
 
-#: ../../../usage/middleware/builtin-middleware.rst:334
+#: ../../../usage/middleware/builtin-middleware.rst:365
 msgid ""
 "``ClientSideSessionBackend`` requires the `cryptography <https://"
 "cryptography.io/en/latest/>`_ library, which can be installed together with "
 "litestar as an extra using ``pip install 'litestar[cryptography]'``"
 msgstr ""
 
-#: ../../../usage/middleware/builtin-middleware.rst:338
+#: ../../../usage/middleware/builtin-middleware.rst:369
 msgid "``cookie_backend.py``"
 msgstr ""
 
-#: ../../../usage/middleware/builtin-middleware.rst:338
+#: ../../../usage/middleware/builtin-middleware.rst:369
 msgid ""
 "from os import urandom\n"
 "\n"
@@ -674,15 +737,15 @@ msgid ""
 "app = Litestar(middleware=[session_config.middleware])"
 msgstr ""
 
-#: ../../../usage/middleware/builtin-middleware.rst:344
+#: ../../../usage/middleware/builtin-middleware.rst:375
 msgid ":class:`~litestar.middleware.session.client_side.CookieBackendConfig`"
 msgstr ""
 
-#: ../../../usage/middleware/builtin-middleware.rst:348
+#: ../../../usage/middleware/builtin-middleware.rst:379
 msgid "Server-side sessions"
 msgstr ""
 
-#: ../../../usage/middleware/builtin-middleware.rst:350
+#: ../../../usage/middleware/builtin-middleware.rst:381
 msgid ""
 "Server side session store data - as the name suggests - on the server "
 "instead of the client. They use a cookie containing a session ID which is a "
@@ -690,7 +753,7 @@ msgid ""
 "from the store"
 msgstr ""
 
-#: ../../../usage/middleware/builtin-middleware.rst:354
+#: ../../../usage/middleware/builtin-middleware.rst:385
 msgid ""
 "from pathlib import Path\n"
 "\n"
@@ -704,10 +767,10 @@ msgid ""
 ")\n"
 msgstr ""
 
-#: ../../../usage/middleware/builtin-middleware.rst:359
+#: ../../../usage/middleware/builtin-middleware.rst:390
 msgid ":doc:`/usage/stores`"
 msgstr ""
 
-#: ../../../usage/middleware/builtin-middleware.rst:360
+#: ../../../usage/middleware/builtin-middleware.rst:391
 msgid ":class:`~litestar.middleware.session.server_side.ServerSideSessionConfig`"
 msgstr ""

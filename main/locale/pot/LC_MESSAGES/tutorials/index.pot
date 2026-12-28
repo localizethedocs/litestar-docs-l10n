@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Litestar main\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-02-24 12:12+0000\n"
+"POT-Creation-Date: 2026-12-28 19:25+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -19,4 +19,35 @@ msgstr ""
 
 #: ../../../tutorials/index.rst:2
 msgid "Tutorials"
+msgstr ""
+
+#: ../../../tutorials/index.rst:4
+msgid "If you are new to Litestar, start with the first one."
+msgstr ""
+
+#: ../../../tutorials/index.rst:6
+msgid ""
+":doc:`todo-app/index`: Build a small TODO application and learn about route "
+"handlers, parameters, request data and validation. Requires basic knowledge "
+"of Python and web development."
+msgstr ""
+
+#: ../../../tutorials/index.rst:8
+msgid ""
+":doc:`sqlalchemy/index`: Store the items of the TODO application in a "
+"database, and learn about dependency injection and plugins. Requires the "
+"previous tutorial."
+msgstr ""
+
+#: ../../../tutorials/index.rst:10
+msgid ""
+":doc:`dto-tutorial/index`: Control which fields an application receives and "
+"returns with Data Transfer Objects. Requires the TODO tutorial."
+msgstr ""
+
+#: ../../../tutorials/index.rst:12
+msgid ""
+":doc:`repository-tutorial/index`: Model database relationships and access "
+"them through repositories. Requires the SQLAlchemy tutorial, or some "
+"experience with SQLAlchemy."
 msgstr ""

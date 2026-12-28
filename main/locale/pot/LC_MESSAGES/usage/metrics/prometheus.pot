@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Litestar main\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 21:40+0000\n"
+"POT-Creation-Date: 2026-12-28 19:25+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -77,14 +77,51 @@ msgid ""
 msgstr ""
 
 #: ../../../usage/metrics/prometheus.rst:24
+msgid "The metrics are served at ``/metrics``:"
+msgstr ""
+
+#: ../../../usage/metrics/prometheus.rst:26
+msgid "``litestar_requests_total``: Number of requests"
+msgstr ""
+
+#: ../../../usage/metrics/prometheus.rst:27
+msgid ""
+"``litestar_requests_error_total``: Number of requests with a status code of "
+"500 or above"
+msgstr ""
+
+#: ../../../usage/metrics/prometheus.rst:28
+msgid ""
+"``litestar_request_duration_seconds``: Histogram of the request durations"
+msgstr ""
+
+#: ../../../usage/metrics/prometheus.rst:29
+msgid "``litestar_requests_in_progress``: Number of requests being processed"
+msgstr ""
+
+#: ../../../usage/metrics/prometheus.rst:31
+msgid ""
+"They are labeled with the path of the route handler, e.g. ``/users/{user_id}"
+"``, instead of the path of the request. This keeps the number of time series "
+"low, and can be turned off with ``group_path=False``."
+msgstr ""
+
+#: ../../../usage/metrics/prometheus.rst:35
+msgid ""
+"Anyone who can reach the application can read the metrics. To restrict "
+"access, set ``guards`` on a subclass of :class:`PrometheusController "
+"<litestar.plugins.prometheus.PrometheusController>`."
+msgstr ""
+
+#: ../../../usage/metrics/prometheus.rst:38
 msgid "You can also customize the configuration:"
 msgstr ""
 
-#: ../../../usage/metrics/prometheus.rst:27
+#: ../../../usage/metrics/prometheus.rst:41
 msgid "Configuring the Prometheus Exporter"
 msgstr ""
 
-#: ../../../usage/metrics/prometheus.rst:27
+#: ../../../usage/metrics/prometheus.rst:41
 msgid ""
 "from collections.abc import Callable\n"
 "from typing import Any\n"
@@ -141,4 +178,18 @@ msgid ""
 "and PrometheusController.\n"
 "app = Litestar(route_handlers=[CustomPrometheusController], "
 "middleware=[prometheus_middleware])"
+msgstr ""
+
+#: ../../../usage/metrics/prometheus.rst:44
+msgid "Running with multiple workers"
+msgstr ""
+
+#: ../../../usage/metrics/prometheus.rst:47
+msgid ""
+"Every worker process collects its own metrics, so ``/metrics`` only returns "
+"those of the worker that handled the request. To combine the metrics of all "
+"workers, set the ``PROMETHEUS_MULTIPROC_DIR`` environment variable to an "
+"existing directory, which has to be emptied before every start of the "
+"server, see `Multiprocess mode <https://prometheus.github.io/client_python/"
+"multiprocess/>`_."
 msgstr ""

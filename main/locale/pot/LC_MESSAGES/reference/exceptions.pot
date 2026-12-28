@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Litestar main\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-19 17:13+0000\n"
+"POT-Creation-Date: 2026-12-28 19:25+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -36,6 +36,7 @@ msgstr ""
 #: litestar.exceptions.PermissionDeniedException.status_code:1
 #: litestar.exceptions.ServiceUnavailableException.status_code:1
 #: litestar.exceptions.TooManyRequestsException.status_code:1
+#: litestar.exceptions.http_exceptions.RequestEntityTooLarge.status_code:1
 #: ../../../../litestar/exceptions/responses/__init__.py:docstring
 #: litestar.exceptions.responses.ExceptionResponseContent.status_code:1
 msgid "Exception status code."
@@ -115,6 +116,7 @@ msgstr ""
 
 #: ../../../../litestar/exceptions/http_exceptions.py:docstring of
 #: litestar.exceptions.HTTPException.detail:1
+#: litestar.exceptions.http_exceptions.RequestEntityTooLarge.detail:1
 #: ../../../../litestar/exceptions/responses/__init__.py:docstring
 #: litestar.exceptions.responses.ExceptionResponseContent.detail:1
 msgid "Exception details or message."

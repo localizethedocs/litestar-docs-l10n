@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Litestar main\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 21:40+0000\n"
+"POT-Creation-Date: 2026-12-28 19:25+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -25,9 +25,9 @@ msgstr ""
 msgid ""
 "Litestar "
 "exports :class:`~.middleware.authentication.AbstractAuthenticationMiddleware`, "
-"which is an :term:`abstract base class` (ABC) that implements "
-"the :class:`~.middleware.base.MiddlewareProtocol`. To add authentication to "
-"your app using this class as a basis, subclass it and implement the abstract "
+"which is an :term:`abstract base class` (ABC) built "
+"on :class:`~.middleware.ASGIMiddleware`. To add authentication to your app "
+"using this class as a basis, subclass it and implement the abstract "
 "method :meth:`~.middleware.authentication.AbstractAuthenticationMiddleware.authenticate_request`:"
 msgstr ""
 
@@ -70,11 +70,11 @@ msgstr ""
 
 #: ../../../usage/security/abstract-authentication-middleware.rst:34
 msgid ""
-"``auth``: an optional value representing the authentication scheme. Defaults "
-"to ``None``."
+"``auth``: a required value holding the data used to authenticate, such as a "
+"token or session. It is typed as ``Any`` and can be ``None``."
 msgstr ""
 
-#: ../../../usage/security/abstract-authentication-middleware.rst:36
+#: ../../../usage/security/abstract-authentication-middleware.rst:37
 msgid ""
 "These values are then set as part of the ``scope`` dictionary, and they are "
 "made available as :attr:`Request.user <.connection.ASGIConnection.user>` "
@@ -84,28 +84,28 @@ msgid ""
 "<.connection.ASGIConnection.auth>` for websocket route handlers."
 msgstr ""
 
-#: ../../../usage/security/abstract-authentication-middleware.rst:43
+#: ../../../usage/security/abstract-authentication-middleware.rst:44
 msgid "Creating a Custom Authentication Middleware"
 msgstr ""
 
-#: ../../../usage/security/abstract-authentication-middleware.rst:45
+#: ../../../usage/security/abstract-authentication-middleware.rst:46
 msgid ""
 "Since the above is quite hard to grasp in the abstract, let us see an "
 "example."
 msgstr ""
 
-#: ../../../usage/security/abstract-authentication-middleware.rst:47
+#: ../../../usage/security/abstract-authentication-middleware.rst:48
 msgid ""
 "We start off by creating a user model. It can be implemented using msgspec, "
 "Pydantic, an ODM, ORM, etc. For the sake of this example here let us say it "
 "is a dataclass:"
 msgstr ""
 
-#: ../../../usage/security/abstract-authentication-middleware.rst:51
+#: ../../../usage/security/abstract-authentication-middleware.rst:52
 msgid "user and token models"
 msgstr ""
 
-#: ../../../usage/security/abstract-authentication-middleware.rst:51
+#: ../../../usage/security/abstract-authentication-middleware.rst:52
 msgid ""
 "@dataclass\n"
 "class MyUser:\n"
@@ -117,15 +117,15 @@ msgid ""
 "    api_key: str"
 msgstr ""
 
-#: ../../../usage/security/abstract-authentication-middleware.rst:56
+#: ../../../usage/security/abstract-authentication-middleware.rst:57
 msgid "We can now create our authentication middleware:"
 msgstr ""
 
-#: ../../../usage/security/abstract-authentication-middleware.rst:59
+#: ../../../usage/security/abstract-authentication-middleware.rst:60
 msgid "authentication_middleware.py"
 msgstr ""
 
-#: ../../../usage/security/abstract-authentication-middleware.rst:59
+#: ../../../usage/security/abstract-authentication-middleware.rst:60
 msgid ""
 "class CustomAuthenticationMiddleware(AbstractAuthenticationMiddleware):\n"
 "    async def authenticate_request(self, connection: ASGIConnection) -> "
@@ -146,20 +146,19 @@ msgid ""
 "        return AuthenticationResult(user=user, auth=token)"
 msgstr ""
 
-#: ../../../usage/security/abstract-authentication-middleware.rst:64
+#: ../../../usage/security/abstract-authentication-middleware.rst:65
 msgid "Finally, we need to pass our middleware to the Litestar constructor:"
 msgstr ""
 
-#: ../../../usage/security/abstract-authentication-middleware.rst:68
+#: ../../../usage/security/abstract-authentication-middleware.rst:69
 msgid "main.py"
 msgstr ""
 
-#: ../../../usage/security/abstract-authentication-middleware.rst:68
+#: ../../../usage/security/abstract-authentication-middleware.rst:69
 msgid ""
 "# you can optionally exclude certain paths from authentication.\n"
-"# the following excludes all routes mounted at or under `/schema*`\n"
-"auth_mw = DefineMiddleware(CustomAuthenticationMiddleware, "
-"exclude=\"schema\")\n"
+"# the following excludes all routes whose path starts with `/schema`\n"
+"auth_mw = CustomAuthenticationMiddleware(exclude=\"^/schema\")\n"
 "\n"
 "app = Litestar(\n"
 "    route_handlers=[site_index, my_http_handler, my_ws_handler],\n"
@@ -168,20 +167,20 @@ msgid ""
 ")"
 msgstr ""
 
-#: ../../../usage/security/abstract-authentication-middleware.rst:73
+#: ../../../usage/security/abstract-authentication-middleware.rst:74
 msgid ""
 "That is it. ``CustomAuthenticationMiddleware`` will now run for every "
 "request, and we would be able to access these in a http route handler in the "
 "following way:"
 msgstr ""
 
-#: ../../../usage/security/abstract-authentication-middleware.rst:77
+#: ../../../usage/security/abstract-authentication-middleware.rst:78
 msgid ""
 "Accessing the user and auth in a http route handler with "
 "``CustomAuthenticationMiddleware``"
 msgstr ""
 
-#: ../../../usage/security/abstract-authentication-middleware.rst:77
+#: ../../../usage/security/abstract-authentication-middleware.rst:78
 msgid ""
 "@get(\"/\", sync_to_thread=False)\n"
 "def my_http_handler(request: Request[MyUser, MyToken, State]) -> None:\n"
@@ -191,17 +190,17 @@ msgid ""
 "    assert isinstance(auth, MyToken)"
 msgstr ""
 
-#: ../../../usage/security/abstract-authentication-middleware.rst:81
+#: ../../../usage/security/abstract-authentication-middleware.rst:82
 msgid "Or for a websocket route:"
 msgstr ""
 
-#: ../../../usage/security/abstract-authentication-middleware.rst:84
+#: ../../../usage/security/abstract-authentication-middleware.rst:85
 msgid ""
 "Accessing the user and auth in a websocket route handler with "
 "``CustomAuthenticationMiddleware``"
 msgstr ""
 
-#: ../../../usage/security/abstract-authentication-middleware.rst:84
+#: ../../../usage/security/abstract-authentication-middleware.rst:85
 msgid ""
 "@websocket(\"/\")\n"
 "async def my_ws_handler(socket: WebSocket[MyUser, MyToken, State]) -> None:\n"
@@ -211,18 +210,18 @@ msgid ""
 "    assert isinstance(auth, MyToken)"
 msgstr ""
 
-#: ../../../usage/security/abstract-authentication-middleware.rst:89
+#: ../../../usage/security/abstract-authentication-middleware.rst:90
 msgid ""
 "And if you would like to exclude individual routes outside those configured:"
 msgstr ""
 
-#: ../../../usage/security/abstract-authentication-middleware.rst:93
+#: ../../../usage/security/abstract-authentication-middleware.rst:94
 msgid "Excluding individual routes from ``CustomAuthenticationMiddleware``"
 msgstr ""
 
-#: ../../../usage/security/abstract-authentication-middleware.rst:93
+#: ../../../usage/security/abstract-authentication-middleware.rst:94
 msgid ""
-"@get(path=\"/\", exclude_from_auth=True)\n"
+"@get(path=\"/index\", exclude_from_auth=True)\n"
 "async def site_index() -> Response:\n"
 "    \"\"\"Site index\"\"\"\n"
 "    exists = await anyio.Path(\"index.html\").exists()\n"
@@ -235,15 +234,15 @@ msgid ""
 "    raise NotFoundException(\"Site index was not found\")"
 msgstr ""
 
-#: ../../../usage/security/abstract-authentication-middleware.rst:97
+#: ../../../usage/security/abstract-authentication-middleware.rst:98
 msgid "And of course use the same kind of mechanism for dependencies:"
 msgstr ""
 
-#: ../../../usage/security/abstract-authentication-middleware.rst:100
+#: ../../../usage/security/abstract-authentication-middleware.rst:101
 msgid "Using ``CustomAuthenticationMiddleware`` in a dependency"
 msgstr ""
 
-#: ../../../usage/security/abstract-authentication-middleware.rst:100
+#: ../../../usage/security/abstract-authentication-middleware.rst:101
 msgid ""
 "async def my_dependency(request: Request[MyUser, MyToken, State]) -> Any:\n"
 "    user = request.user  # correctly typed as MyUser\n"

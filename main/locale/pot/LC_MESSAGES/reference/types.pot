@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Litestar main\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 21:40+0000\n"
+"POT-Creation-Date: 2026-12-28 19:25+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -31,9 +31,10 @@ msgstr ""
 #: litestar.types.AfterResponseHookHandler:1
 #: litestar.types.BeforeMessageSendHookHandler:1
 #: litestar.types.BeforeRequestHookHandler:1 litestar.types.CacheKeyBuilder:1
-#: litestar.types.ExceptionHandler:1 litestar.types.Guard:1
-#: litestar.types.LifespanHook:1 litestar.types.OnAppInitHandler:1
-#: litestar.types.Scopes:1
+#: litestar.types.ControllerRouterHandler:1 litestar.types.ExceptionHandler:1
+#: litestar.types.Guard:1 litestar.types.LifespanHook:1
+#: litestar.types.OnAppInitHandler:1 litestar.types.OperationIDCreator:1
+#: litestar.types.RouteHandlerType:1 litestar.types.Scopes:1
 msgid "str(object='') -> str str(bytes_or_buffer[, encoding[, errors]]) -> str"
 msgstr ""
 
@@ -43,9 +44,10 @@ msgstr ""
 #: litestar.types.AfterResponseHookHandler:4
 #: litestar.types.BeforeMessageSendHookHandler:4
 #: litestar.types.BeforeRequestHookHandler:4 litestar.types.CacheKeyBuilder:4
-#: litestar.types.ExceptionHandler:4 litestar.types.Guard:4
-#: litestar.types.LifespanHook:4 litestar.types.OnAppInitHandler:4
-#: litestar.types.Scopes:4
+#: litestar.types.ControllerRouterHandler:4 litestar.types.ExceptionHandler:4
+#: litestar.types.Guard:4 litestar.types.LifespanHook:4
+#: litestar.types.OnAppInitHandler:4 litestar.types.OperationIDCreator:4
+#: litestar.types.RouteHandlerType:4 litestar.types.Scopes:4
 msgid ""
 "Create a new string object from the given object. If encoding or errors is "
 "specified, then the object must expose a data buffer that will be decoded "
@@ -54,19 +56,79 @@ msgid ""
 "sys.getdefaultencoding(). errors defaults to 'strict'."
 msgstr ""
 
+#: ../../../reference/types.rst:14
+msgid ""
+"A hook called with an exception and the ASGI scope after the exception "
+"occurred."
+msgstr ""
+
+#: ../../../reference/types.rst:18
+msgid ""
+"A hook called with the :class:`~litestar.response.Response` or ASGI "
+"application returned by the route handler. Returns the response or ASGI "
+"application to send."
+msgstr ""
+
+#: ../../../reference/types.rst:23
+msgid "A hook called with the request after the response has been sent."
+msgstr ""
+
+#: ../../../reference/types.rst:31
+msgid "A hook called with every ASGI message before it is sent."
+msgstr ""
+
+#: ../../../reference/types.rst:35
+msgid ""
+"A hook called with the request before the route handler. A return value "
+"other than ``None`` is used as the response, bypassing the route handler."
+msgstr ""
+
 #: ../../../reference/types.rst:40
+msgid ""
+"A callable that returns the key under which the response to a request is "
+"cached."
+msgstr ""
+
+#: ../../../reference/types.rst:44
+msgid "A callable that turns an exception into a response."
+msgstr ""
+
+#: ../../../reference/types.rst:48
+msgid ""
+"A callable that authorizes a connection to a route handler. Called with the "
+"connection and the route handler, and raises an exception to deny the "
+"connection."
+msgstr ""
+
+#: ../../../reference/types.rst:53
+msgid "A hook called on startup or shutdown of the application."
+msgstr ""
+
+#: ../../../reference/types.rst:57
+msgid ""
+"A hook that receives the configuration of the application before the "
+"application is created, and returns the configuration to use."
+msgstr ""
+
+#: ../../../reference/types.rst:62
+msgid ""
+"A callable that returns the OpenAPI operation ID of a route handler for an "
+"HTTP method and path."
+msgstr ""
+
+#: ../../../reference/types.rst:68
 msgid "ASGI Types"
 msgstr ""
 
-#: ../../../reference/types.rst:45
+#: ../../../reference/types.rst:73
 msgid "ASGI Application"
 msgstr ""
 
-#: ../../../reference/types.rst:50
+#: ../../../reference/types.rst:78
 msgid "ASGI Application Parameters"
 msgstr ""
 
-#: ../../../reference/types.rst:59
+#: ../../../reference/types.rst:87
 msgid "ASGI Scopes"
 msgstr ""
 
@@ -95,7 +157,7 @@ msgstr ""
 msgid "WebSocket-ASGI-scope."
 msgstr ""
 
-#: ../../../reference/types.rst:73
+#: ../../../reference/types.rst:101
 msgid "ASGI Events"
 msgstr ""
 
@@ -194,23 +256,54 @@ msgstr ""
 msgid "ASGI `lifespan.shutdown.failed` event."
 msgstr ""
 
-#: ../../../reference/types.rst:115
+#: ../../../reference/types.rst:143
 msgid "Event Groupings"
 msgstr ""
 
-#: ../../../reference/types.rst:134
+#: ../../../reference/types.rst:162
 msgid "Send / Receive Parameter Types"
 msgstr ""
 
-#: ../../../reference/types.rst:142
+#: ../../../reference/types.rst:170
 msgid "Helper Types"
 msgstr ""
 
-#: ../../../reference/types.rst:144
+#: ../../../reference/types.rst:172
 msgid "Helper types are useful generic types that can be used."
 msgstr ""
 
-#: ../../../reference/types.rst:152
+#: ../../../reference/types.rst:180
+msgid ""
+"The iterables that a streaming response accepts. alias "
+"of :py:class:`~collections.abc.Iterable`\\ "
+"[:py:obj:`~litestar.types.helper_types.T`] "
+"| :py:class:`~collections.abc.Iterator`\\ "
+"[:py:obj:`~litestar.types.helper_types.T`] "
+"| :py:class:`~collections.abc.AsyncIterable`\\ "
+"[:py:obj:`~litestar.types.helper_types.T`] "
+"| :py:class:`~collections.abc.AsyncIterator`\\ "
+"[:py:obj:`~litestar.types.helper_types.T`]"
+msgstr ""
+
+#: ../../../reference/types.rst:184
+msgid ""
+"The values that a :class:`~litestar.response.ServerSentEvent` can send. "
+"alias of :py:class:`int` | :py:class:`str` | :py:class:`bytes` "
+"| :py:class:`dict`\\ [:py:class:`str`, :py:obj:`~typing.Any`] "
+"| :py:class:`ServerSentEventMessage`"
+msgstr ""
+
+#: ../../../reference/types.rst:188
+msgid ""
+"A sentinel for a value that is not set, for parameters where ``None`` is a "
+"valid value."
+msgstr ""
+
+#: ../../../reference/types.rst:192
+msgid "The type of :data:`~litestar.types.Empty`."
+msgstr ""
+
+#: ../../../reference/types.rst:196
 msgid "Protocols"
 msgstr ""
 
@@ -316,6 +409,18 @@ msgstr ""
 msgid "None"
 msgstr ""
 
-#: ../../../reference/types.rst:158
+#: ../../../reference/types.rst:202
 msgid "Composite Types"
+msgstr ""
+
+#: ../../../reference/types.rst:218
+msgid "The ASGI scope types a middleware processes."
+msgstr ""
+
+#: ../../../reference/types.rst:230
+msgid "A route handler of any kind."
+msgstr ""
+
+#: ../../../reference/types.rst:234
+msgid "The values that can be registered as ``route_handlers``."
 msgstr ""

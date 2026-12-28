@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Litestar main\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 21:40+0000\n"
+"POT-Creation-Date: 2026-12-28 19:25+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -71,6 +71,11 @@ msgid ""
 msgstr ""
 
 #: ../../../../litestar/plugins/base.py:docstring of
+#: litestar.plugins.base.ConfigurablePlugin:1
+msgid "A plugin that can be configured on layers via their ``plugin_configs``"
+msgstr ""
+
+#: ../../../../litestar/plugins/base.py:docstring of
 #: litestar.plugins.base.DIPlugin:1
 msgid "Extend dependency injection"
 msgstr ""
@@ -108,10 +113,61 @@ msgstr ""
 
 #: ../../../../litestar/plugins/base.py:docstring of
 #: litestar.plugins.base.InitPlugin.on_app_init:6
+msgid ""
+"from litestar import Litestar, get\n"
+"from litestar.config.app import AppConfig\n"
+"from litestar.di import NamedDependency, Provider\n"
+"from litestar.plugins import InitPlugin\n"
+"\n"
+"\n"
+"def get_name() -> str:\n"
+"    return \"world\"\n"
+"\n"
+"\n"
+"@get(\"/my-path\")\n"
+"def my_route_handler(name: NamedDependency[str]) -> dict[str, str]:\n"
+"    return {\"hello\": name}\n"
+"\n"
+"\n"
+"class MyPlugin(InitPlugin):\n"
+"    def on_app_init(self, app_config: AppConfig) -> AppConfig:\n"
+"        app_config.dependencies[\"name\"] = Provider(\n"
+"            get_name, key=\"name\", sync_to_thread=False\n"
+"        )\n"
+"        app_config.route_handlers.append(my_route_handler)\n"
+"        return app_config\n"
+"\n"
+"\n"
+"app = Litestar(plugins=[MyPlugin()])"
+msgstr ""
+
+#: ../../../../litestar/plugins/base.py:docstring of
+#: litestar.plugins.base.InitPlugin.on_app_init:33
+#: litestar.plugins.base.InitPluginProtocol.on_app_init:33
+msgid "The :class:`AppConfig <litestar.config.app.AppConfig>` instance."
+msgstr ""
+
+#: ../../../reference/plugins/index.rst:0
+msgid "Returns"
+msgstr ""
+
+#: ../../../../litestar/plugins/base.py:docstring of
+#: litestar.plugins.base.InitPlugin.on_app_init:35
+#: litestar.plugins.base.InitPluginProtocol.on_app_init:35
+msgid "The app config object."
+msgstr ""
+
+#: ../../../../litestar/plugins/base.py:docstring of
+#: litestar.plugins.base.InitPluginProtocol:3
+msgid "Use 'InitPlugin' instead"
+msgstr ""
+
+#: ../../../../litestar/plugins/base.py:docstring of
 #: litestar.plugins.base.InitPluginProtocol.on_app_init:6
 msgid ""
 "from litestar import Litestar, get\n"
-"from litestar.di import Provider\n"
+"from litestar.config.app import AppConfig\n"
+"from litestar.di import NamedDependency, Provider\n"
 "from litestar.plugins import InitPluginProtocol\n"
 "\n"
 "\n"
@@ -120,7 +176,7 @@ msgid ""
 "\n"
 "\n"
 "@get(\"/my-path\")\n"
-"def my_route_handler(name: str) -> dict[str, str]:\n"
+"def my_route_handler(name: NamedDependency[str]) -> dict[str, str]:\n"
 "    return {\"hello\": name}\n"
 "\n"
 "\n"
@@ -134,27 +190,6 @@ msgid ""
 "\n"
 "\n"
 "app = Litestar(plugins=[MyPlugin()])"
-msgstr ""
-
-#: ../../../../litestar/plugins/base.py:docstring of
-#: litestar.plugins.base.InitPlugin.on_app_init:32
-#: litestar.plugins.base.InitPluginProtocol.on_app_init:32
-msgid "The :class:`AppConfig <litestar.config.app.AppConfig>` instance."
-msgstr ""
-
-#: ../../../reference/plugins/index.rst:0
-msgid "Returns"
-msgstr ""
-
-#: ../../../../litestar/plugins/base.py:docstring of
-#: litestar.plugins.base.InitPlugin.on_app_init:34
-#: litestar.plugins.base.InitPluginProtocol.on_app_init:34
-msgid "The app config object."
-msgstr ""
-
-#: ../../../../litestar/plugins/base.py:docstring of
-#: litestar.plugins.base.InitPluginProtocol:3
-msgid "Use 'InitPlugin' instead"
 msgstr ""
 
 #: ../../../../litestar/plugins/base.py:docstring of
@@ -240,6 +275,23 @@ msgid ""
 msgstr ""
 
 #: ../../../../litestar/plugins/base.py:docstring of
+#: litestar.plugins.base.PluginConfig:1
+msgid "The configuration for a plugin of type ``plugin_class``"
+msgstr ""
+
+#: ../../../../litestar/plugins/base.py:docstring of
+#: litestar.plugins.PluginConfig.plugin_class:1
+msgid "The class of the plugins that the configuration is for"
+msgstr ""
+
+#: ../../../../litestar/plugins/base.py:docstring of
+#: litestar.plugins.base.PluginConfig.merge:1
+msgid ""
+"Merge the 'PluginConfig' instance of the layer above with this one. By "
+"default, return the current config (i.e. closest layer wins)"
+msgstr ""
+
+#: ../../../../litestar/plugins/base.py:docstring of
 #: litestar.plugins.base.ReceiveRoutePlugin:1
 msgid "Receive routes as they are added to the application."
 msgstr ""
@@ -262,4 +314,75 @@ msgstr ""
 #: ../../../../litestar/plugins/base.py:docstring of
 #: litestar.plugins.base.SerializationPlugin.create_dto_for_type:5
 msgid "A DTO class."
+msgstr ""
+
+#: ../../../../litestar/plugins/base.py:docstring of
+#: litestar.plugins.base.PluginRegistry:1
+msgid "The plugins of an application, available as ``app.plugins``."
+msgstr ""
+
+#: ../../../../litestar/plugins/base.py:docstring of
+#: litestar.plugins.PluginRegistry.init:1
+msgid "Plugins that implement InitPlugin"
+msgstr ""
+
+#: ../../../../litestar/plugins/base.py:docstring of
+#: litestar.plugins.PluginRegistry.openapi:1
+msgid "Plugins that implement OpenAPISchemaPlugin"
+msgstr ""
+
+#: ../../../../litestar/plugins/base.py:docstring of
+#: litestar.plugins.PluginRegistry.receive_route:1
+msgid "ReceiveRoutePlugin instances"
+msgstr ""
+
+#: ../../../../litestar/plugins/base.py:docstring of
+#: litestar.plugins.PluginRegistry.serialization:1
+msgid "Plugins that implement SerializationPlugin"
+msgstr ""
+
+#: ../../../../litestar/plugins/base.py:docstring of
+#: litestar.plugins.PluginRegistry.cli:1
+msgid "Plugins that implement CLIPlugin"
+msgstr ""
+
+#: ../../../../litestar/plugins/base.py:docstring of
+#: litestar.plugins.PluginRegistry.di:1
+msgid "DIPlugin instances"
+msgstr ""
+
+#: ../../../../litestar/plugins/base.py:docstring of
+#: litestar.plugins.base.PluginRegistry.get:1
+msgid "Return the registered plugin of ``type_``."
+msgstr ""
+
+#: ../../../../litestar/plugins/base.py:docstring of
+#: litestar.plugins.base.PluginRegistry.get:3
+msgid "This should be used with subclasses of the plugin protocols."
+msgstr ""
+
+#: ../../../../litestar/plugins/base.py:docstring of
+#: litestar.plugins.base.PluginRegistry.get:5
+msgid "A plugin class, or the name of one."
+msgstr ""
+
+#: ../../../reference/plugins/index.rst:0
+msgid "Raises"
+msgstr ""
+
+#: ../../../../litestar/plugins/base.py:docstring of
+#: litestar.plugins.base.PluginRegistry.get:7
+msgid "If no such plugin is registered."
+msgstr ""
+
+#: ../../../reference/plugins/index.rst:14
+msgid ""
+"The plugins that can be passed to the ``plugins`` parameter "
+"of :class:`~litestar.app.Litestar`. alias "
+"of :py:class:`~litestar.plugins.base.CLIPlugin` "
+"| :py:class:`~litestar.plugins.base.InitPluginProtocol` "
+"| :py:class:`~litestar.plugins.base.OpenAPISchemaPlugin` "
+"| :py:class:`~litestar.plugins.base.ReceiveRoutePlugin` "
+"| :py:class:`~litestar.plugins.base.SerializationPlugin` "
+"| :py:class:`~litestar.plugins.base.DIPlugin`"
 msgstr ""

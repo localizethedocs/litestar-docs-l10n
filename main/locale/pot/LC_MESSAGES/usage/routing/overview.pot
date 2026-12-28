@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Litestar main\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 21:40+0000\n"
+"POT-Creation-Date: 2026-12-28 19:25+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -127,62 +127,35 @@ msgstr ""
 
 #: ../../../usage/routing/overview.rst:74
 msgid ""
-"Since the app instance is attached to all instances "
-"of :class:`~.connection.base.ASGIConnection`, :class:`~.connection.request.Request`, "
-"and :class:`~.connection.websocket.WebSocket` objects, you can in effect "
-"call the :meth:`~.router.Router.register` method inside route handler "
-"functions, middlewares, and even injected dependencies. For example:"
-msgstr ""
-
-#: ../../../usage/routing/overview.rst:80
-msgid ""
-"Call the :meth:`~.router.Router.register` method from inside a route handler "
-"function"
-msgstr ""
-
-#: ../../../usage/routing/overview.rst:80
-msgid ""
-"from typing import Any\n"
-"from litestar import Litestar, Request, get\n"
-"\n"
-"\n"
-"@get(\"/some-path\")\n"
-"def route_handler(request: Request[Any, Any]) -> None:\n"
-"   @get(\"/sub-path\")\n"
-"   def sub_path_handler() -> None: ...\n"
-"\n"
-"   request.app.register(sub_path_handler)\n"
-"\n"
-"\n"
-"app = Litestar(route_handlers=[route_handler])"
-msgstr ""
-
-#: ../../../usage/routing/overview.rst:96
-msgid ""
-"In the above we dynamically created the ``sub_path_handler`` and registered "
-"it inside the ``route_handler`` function."
-msgstr ""
-
-#: ../../../usage/routing/overview.rst:98
-msgid ""
 "Although Litestar exposes the :meth:`register <.router.Router.register>` "
 "method, it should not be abused. Dynamic route registration increases the "
 "application complexity and makes it harder to reason about the code. It "
 "should therefore be used only when absolutely required."
 msgstr ""
 
-#: ../../../usage/routing/overview.rst:103
+#: ../../../usage/routing/overview.rst:78
+msgid ""
+"Routes can only be registered before the application has started. "
+"Calling :meth:`register <.router.Router.register>` while the application is "
+"running, e.g. inside a route handler, raises "
+"an :exc:`~.exceptions.ImproperlyConfiguredException`. Prefer a :doc:`plugin "
+"</usage/plugins/index>` that adds the routes "
+"to :attr:`AppConfig.route_handlers "
+"<litestar.config.app.AppConfig.route_handlers>`."
+msgstr ""
+
+#: ../../../usage/routing/overview.rst:84
 msgid ":class:`Routers <.router.Router>`"
 msgstr ""
 
-#: ../../../usage/routing/overview.rst:105
+#: ../../../usage/routing/overview.rst:86
 msgid ""
 ":class:`Routers <.router.Router>` are instances of "
 "the :class:`~.router.Router`, class which is the base class for "
 "the :class:`Litestar app <.app.Litestar>` itself."
 msgstr ""
 
-#: ../../../usage/routing/overview.rst:108
+#: ../../../usage/routing/overview.rst:89
 msgid ""
 "A :class:`~.router.Router` can register :class:`Controllers "
 "<.controller.Controller>`, :class:`route handler "
@@ -190,11 +163,11 @@ msgid ""
 "Litestar constructor:"
 msgstr ""
 
-#: ../../../usage/routing/overview.rst:112
+#: ../../../usage/routing/overview.rst:93
 msgid "Registering a :class:`~.router.Router`"
 msgstr ""
 
-#: ../../../usage/routing/overview.rst:112
+#: ../../../usage/routing/overview.rst:93
 msgid ""
 "from litestar import Litestar, Router, get\n"
 "from litestar.params import FromPath\n"
@@ -209,18 +182,18 @@ msgid ""
 "app = Litestar(route_handlers=[base_router])"
 msgstr ""
 
-#: ../../../usage/routing/overview.rst:126
+#: ../../../usage/routing/overview.rst:107
 msgid ""
 "Once ``order_router`` is registered on ``base_router``, the handler function "
 "registered on ``order_router`` will become available on ``/base/orders/"
 "{order_id}``."
 msgstr ""
 
-#: ../../../usage/routing/overview.rst:130
+#: ../../../usage/routing/overview.rst:111
 msgid ":class:`Controllers <.controller.Controller>`"
 msgstr ""
 
-#: ../../../usage/routing/overview.rst:132
+#: ../../../usage/routing/overview.rst:113
 msgid ""
 ":class:`Controllers <.controller.Controller>` are subclasses of "
 "the :class:`Controller <.controller.Controller>` class. They are used to "
@@ -233,11 +206,11 @@ msgstr ""
 msgid "Click to see an example of registering a controller"
 msgstr ""
 
-#: ../../../usage/routing/overview.rst:139
+#: ../../../usage/routing/overview.rst:120
 msgid "Registering a :class:`~.controller.Controller`"
 msgstr ""
 
-#: ../../../usage/routing/overview.rst:139
+#: ../../../usage/routing/overview.rst:120
 msgid ""
 "from litestar.plugins.pydantic import PydanticDTO\n"
 "from litestar.controller import Controller\n"
@@ -269,15 +242,14 @@ msgid ""
 "\n"
 "   @patch(path=\"/{order_id:uuid}\", dto=PartialUserOrderDTO)\n"
 "   async def update_user_order(\n"
-"       self, order_id: FromPath[UUID4], data: "
-"JSONBody[DTOData[PartialUserOrderDTO]]\n"
+"       self, order_id: FromPath[UUID4], data: JSONBody[DTOData[UserOrder]]\n"
 "   ) -> UserOrder: ...\n"
 "\n"
 "   @delete(path=\"/{order_id:uuid}\")\n"
 "   async def delete_user_order(self, order_id: FromPath[UUID4]) -> None: ..."
 msgstr ""
 
-#: ../../../usage/routing/overview.rst:175
+#: ../../../usage/routing/overview.rst:156
 msgid ""
 "The above is a simple example of a \"CRUD\" controller for a model called "
 "``UserOrder``. You can place as many :doc:`route handler methods </usage/"
@@ -285,7 +257,7 @@ msgid ""
 "method is unique."
 msgstr ""
 
-#: ../../../usage/routing/overview.rst:179
+#: ../../../usage/routing/overview.rst:160
 msgid ""
 "The ``path`` that is defined on the :class:`controller "
 "<.controller.Controller>` is appended before the path that is defined for "
@@ -295,31 +267,31 @@ msgid ""
 "has the path ``/user-order/{order_id:uuid}\"``."
 msgstr ""
 
-#: ../../../usage/routing/overview.rst:184
+#: ../../../usage/routing/overview.rst:165
 msgid ""
 "If you do not declare a ``path`` class variable on the controller, it will "
 "default to the root path of ``\"/\"``."
 msgstr ""
 
-#: ../../../usage/routing/overview.rst:187
+#: ../../../usage/routing/overview.rst:168
 msgid "Registering components multiple times"
 msgstr ""
 
-#: ../../../usage/routing/overview.rst:189
+#: ../../../usage/routing/overview.rst:170
 msgid ""
 "You can register both standalone route handler functions and controllers "
 "multiple times."
 msgstr ""
 
-#: ../../../usage/routing/overview.rst:192
+#: ../../../usage/routing/overview.rst:173
 msgid "Controllers"
 msgstr ""
 
-#: ../../../usage/routing/overview.rst:195
+#: ../../../usage/routing/overview.rst:176
 msgid "Registering a controller multiple times"
 msgstr ""
 
-#: ../../../usage/routing/overview.rst:195
+#: ../../../usage/routing/overview.rst:176
 msgid ""
 "from litestar import Router, Controller, get\n"
 "\n"
@@ -336,7 +308,7 @@ msgid ""
 "consumer_router = Router(path=\"/consumer\", route_handlers=[MyController])"
 msgstr ""
 
-#: ../../../usage/routing/overview.rst:211
+#: ../../../usage/routing/overview.rst:192
 msgid ""
 "In the above, the same ``MyController`` class has been registered on three "
 "different routers. This is possible because what is passed to "
@@ -346,7 +318,7 @@ msgid ""
 "encapsulation."
 msgstr ""
 
-#: ../../../usage/routing/overview.rst:216
+#: ../../../usage/routing/overview.rst:197
 msgid ""
 "Therefore, in the above example, three different instances of "
 "``MyController`` will be created, each mounted on a different sub-path, "
@@ -354,19 +326,19 @@ msgid ""
 "controller``."
 msgstr ""
 
-#: ../../../usage/routing/overview.rst:220
+#: ../../../usage/routing/overview.rst:201
 msgid "Route handlers"
 msgstr ""
 
-#: ../../../usage/routing/overview.rst:222
+#: ../../../usage/routing/overview.rst:203
 msgid "You can also register standalone route handlers multiple times:"
 msgstr ""
 
-#: ../../../usage/routing/overview.rst:225
+#: ../../../usage/routing/overview.rst:206
 msgid "Registering a route handler multiple times"
 msgstr ""
 
-#: ../../../usage/routing/overview.rst:225
+#: ../../../usage/routing/overview.rst:206
 msgid ""
 "from litestar import Litestar, Router, get\n"
 "\n"
@@ -385,7 +357,7 @@ msgid ""
 "Litestar(route_handlers=[internal_router, partner_router, consumer_router])"
 msgstr ""
 
-#: ../../../usage/routing/overview.rst:240
+#: ../../../usage/routing/overview.rst:221
 msgid ""
 "When the handler function is registered, it's actually copied. Thus, each "
 "router has its own unique instance of the route handler. Path behaviour is "
@@ -394,17 +366,17 @@ msgid ""
 "handler``, and ``/consumer/handler``."
 msgstr ""
 
-#: ../../../usage/routing/overview.rst:244
+#: ../../../usage/routing/overview.rst:225
 msgid ""
 "You can nest routers as you see fit - but be aware that once a router has "
 "been registered it cannot be re-registered or an exception will be raised."
 msgstr ""
 
-#: ../../../usage/routing/overview.rst:248
+#: ../../../usage/routing/overview.rst:229
 msgid "Mounting ASGI Apps"
 msgstr ""
 
-#: ../../../usage/routing/overview.rst:250
+#: ../../../usage/routing/overview.rst:231
 msgid ""
 "Litestar support \"mounting\" ASGI applications on sub-paths, i.e., "
 "specifying a handler function that will handle all requests addressed to a "
@@ -415,11 +387,11 @@ msgstr ""
 msgid "Click to see an example of mounting an ASGI app"
 msgstr ""
 
-#: ../../../usage/routing/overview.rst:256
+#: ../../../usage/routing/overview.rst:237
 msgid "Mounting an ASGI App"
 msgstr ""
 
-#: ../../../usage/routing/overview.rst:256
+#: ../../../usage/routing/overview.rst:237
 msgid ""
 "import json\n"
 "from typing import TYPE_CHECKING\n"
@@ -451,7 +423,7 @@ msgid ""
 "app = Litestar(route_handlers=[my_asgi_app])"
 msgstr ""
 
-#: ../../../usage/routing/overview.rst:259
+#: ../../../usage/routing/overview.rst:240
 msgid ""
 "The handler function will receive all requests for ``/some/sub-path`` and "
 "any sub path under it, e.g, ``/some/sub-path``, ``/some/sub-path/abc``, ``/"
@@ -460,19 +432,35 @@ msgid ""
 "mounted."
 msgstr ""
 
-#: ../../../usage/routing/overview.rst:263
+#: ../../../usage/routing/overview.rst:244
 msgid "Technical Details"
 msgstr ""
 
-#: ../../../usage/routing/overview.rst:266
+#: ../../../usage/routing/overview.rst:247
 msgid ""
 "If we are sending a request to the above with the url ``/some/sub-path``, "
 "the handler will be invoked and the value of ``scope[\"path\"]`` will equal "
 "``\"/\"``. If we send a request to ``/some/sub-path/abc``, it will also be "
-"invoked,and ``scope[\"path\"]`` will equal ``\"/abc/\"``."
+"invoked,and ``scope[\"path\"]`` will equal ``\"/abc/\"``. For an application "
+"mounted at ``/``, ``scope[\"path\"]`` is the path of the request with a "
+"trailing slash."
 msgstr ""
 
-#: ../../../usage/routing/overview.rst:270
+#: ../../../usage/routing/overview.rst:252
+msgid ""
+"Route handlers can be registered below the path of a mounted application, "
+"including the root path ``/``, and take precedence over it: a request for a "
+"path that is registered for a route handler is handled by Litestar, which "
+"includes responding with a ``404 - Not Found`` if the value of a path "
+"parameter is not of the declared type, and with a ``405 - Method Not "
+"Allowed`` if there is no route handler for the method of the request. All "
+"other requests below the mount path are passed to the mounted application. A "
+"route handler whose path is the mount path followed by a single path "
+"parameter, such as ``/{value:int}`` with an application mounted at ``/``, "
+"cannot be registered."
+msgstr ""
+
+#: ../../../usage/routing/overview.rst:259
 msgid ""
 "The mounted application receives a copy of the ASGI ``scope``, so it cannot "
 "add, replace or remove top-level scope keys seen by the outer application - "
@@ -484,14 +472,14 @@ msgid ""
 "middleware to read."
 msgstr ""
 
-#: ../../../usage/routing/overview.rst:276
+#: ../../../usage/routing/overview.rst:265
 msgid ""
 "Pass ``copy_state=True`` to give the mounted application a shallow copy of "
 "``scope[\"state\"]`` as well, so the host application does not see the "
 "values set by the mounted application."
 msgstr ""
 
-#: ../../../usage/routing/overview.rst:279
+#: ../../../usage/routing/overview.rst:268
 msgid ""
 "Mounting is especially useful when you need to combine components of other "
 "ASGI applications - for example, for third party libraries. The following "
@@ -503,11 +491,11 @@ msgstr ""
 msgid "Click to see an example of mounting a Starlette app"
 msgstr ""
 
-#: ../../../usage/routing/overview.rst:286
+#: ../../../usage/routing/overview.rst:275
 msgid "Mounting a Starlette App"
 msgstr ""
 
-#: ../../../usage/routing/overview.rst:286
+#: ../../../usage/routing/overview.rst:275
 msgid ""
 "from typing import TYPE_CHECKING\n"
 "\n"
@@ -540,21 +528,21 @@ msgid ""
 "app = Litestar(route_handlers=[starlette_app])"
 msgstr ""
 
-#: ../../../usage/routing/overview.rst:290
+#: ../../../usage/routing/overview.rst:279
 msgid "Running the lifespan of a mounted app"
 msgstr ""
 
-#: ../../../usage/routing/overview.rst:292
+#: ../../../usage/routing/overview.rst:281
 msgid ""
 "Setting ``lifespan=True`` on the handler will run the ASGI lifespan protocol "
 "for the mounted application, as part of the host application's lifespan."
 msgstr ""
 
-#: ../../../usage/routing/overview.rst:296
+#: ../../../usage/routing/overview.rst:285
 msgid "Mounting a Litestar app"
 msgstr ""
 
-#: ../../../usage/routing/overview.rst:296
+#: ../../../usage/routing/overview.rst:285
 msgid ""
 "from litestar import Litestar, asgi, get\n"
 "\n"
@@ -570,32 +558,32 @@ msgid ""
 "lifespan=True)(mounted_app)])"
 msgstr ""
 
-#: ../../../usage/routing/overview.rst:299
+#: ../../../usage/routing/overview.rst:288
 msgid ""
 "The mounted application starts after "
 "the :paramref:`~litestar.app.Litestar.on_startup` hooks of the outer "
 "application and shuts down before the outer application does."
 msgstr ""
 
-#: ../../../usage/routing/overview.rst:302
+#: ../../../usage/routing/overview.rst:291
 msgid ""
 "Startup and shutdown failures of the mounted applications will be passed "
 "through, reporting as regular ``lifespan.startup.failed`` / "
 "``lifespan.shutdown.failed`` events to the server."
 msgstr ""
 
-#: ../../../usage/routing/overview.rst:305
+#: ../../../usage/routing/overview.rst:294
 msgid ""
 "Litestar will merge the ``state`` of the ``lifespan`` scope into the outer "
 "application's state. To isolate state of mounted apps, set "
 "``copy_state=True``, which will pass state as a shallow copy."
 msgstr ""
 
-#: ../../../usage/routing/overview.rst:309
+#: ../../../usage/routing/overview.rst:298
 msgid "Why Litestar uses radix based routing"
 msgstr ""
 
-#: ../../../usage/routing/overview.rst:311
+#: ../../../usage/routing/overview.rst:300
 msgid ""
 "The regex matching used by popular frameworks such as Starlette, FastAPI or "
 "Flask is very good at resolving path parameters fast, giving it an advantage "
@@ -609,13 +597,13 @@ msgid ""
 "expense of somewhat slower resolution of path parameters."
 msgstr ""
 
-#: ../../../usage/routing/overview.rst:319
+#: ../../../usage/routing/overview.rst:308
 msgid ""
 "Litestar implements its routing solution that is based on the concept of a "
 "`radix tree <https://en.wikipedia.org/wiki/Radix_tree>`_ or *trie*."
 msgstr ""
 
-#: ../../../usage/routing/overview.rst:322
+#: ../../../usage/routing/overview.rst:311
 msgid ""
 "If you are interested in the technical aspects of the implementation, refer "
 "to `this GitHub issue <https://github.com/litestar-org/litestar/issues/"

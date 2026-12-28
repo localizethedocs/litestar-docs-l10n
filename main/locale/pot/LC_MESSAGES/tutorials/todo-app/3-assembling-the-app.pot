@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Litestar main\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 21:40+0000\n"
+"POT-Creation-Date: 2026-12-28 19:25+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -100,6 +100,7 @@ msgstr ""
 
 #: ../../../tutorials/todo-app/3-assembling-the-app.rst:22
 msgid ""
+"@get(\"/\")\n"
 "async def get_list(done: FromQuery[bool | None] = None) -> list[TodoItem]:\n"
 "    if done is None:\n"
 "        return TODO_LIST\n"
@@ -119,6 +120,7 @@ msgstr ""
 
 #: ../../../tutorials/todo-app/3-assembling-the-app.rst:38
 msgid ""
+"@post(\"/\")\n"
 "async def add_item(data: JSONBody[TodoItem]) -> list[TodoItem]:\n"
 "    TODO_LIST.append(data)\n"
 "    return TODO_LIST"
@@ -130,12 +132,13 @@ msgid ""
 "and adds an item to the TODO list. The data for the new item is received via "
 "the request data, which the route handler accesses by specifying the "
 "``data`` parameter. The type annotation of ``TodoItem`` means the request "
-"data will parsed as JSON, which is then used to create an instance of the "
+"data will be parsed as JSON, which is then used to create an instance of the "
 "``TodoItem`` dataclass, which - finally - gets passed into the function."
 msgstr ""
 
 #: ../../../tutorials/todo-app/3-assembling-the-app.rst:53
 msgid ""
+"@put(\"/{item_title:str}\")\n"
 "async def update_item(item_title: FromPath[str], data: JSONBody[TodoItem]) "
 "-> list[TodoItem]:\n"
 "    todo_item = get_todo_by_title(item_title)\n"
@@ -178,4 +181,26 @@ msgid ""
 "This tutorial covered some of the fundamental concepts of Litestar. For a "
 "more in-depth explanation of these topics, refer to the :doc:`Usage Guide </"
 "usage/index>`."
+msgstr ""
+
+#: ../../../tutorials/todo-app/3-assembling-the-app.rst:87
+msgid "To continue from here:"
+msgstr ""
+
+#: ../../../tutorials/todo-app/3-assembling-the-app.rst:89
+msgid ":doc:`/tutorials/sqlalchemy/index` stores the TODO items in a database"
+msgstr ""
+
+#: ../../../tutorials/todo-app/3-assembling-the-app.rst:90
+msgid ""
+":doc:`/tutorials/dto-tutorial/index` controls which fields are received and "
+"returned"
+msgstr ""
+
+#: ../../../tutorials/todo-app/3-assembling-the-app.rst:91
+msgid ":doc:`/usage/testing` explains how to test an application"
+msgstr ""
+
+#: ../../../tutorials/todo-app/3-assembling-the-app.rst:92
+msgid ":doc:`/topics/deployment/index` explains how to deploy it"
 msgstr ""

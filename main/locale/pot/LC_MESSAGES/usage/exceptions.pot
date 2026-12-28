@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Litestar main\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 21:40+0000\n"
+"POT-Creation-Date: 2026-12-28 19:25+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -51,8 +51,8 @@ msgstr ""
 
 #: ../../../usage/exceptions.rst:16
 msgid ""
-"For missing extra dependencies, Litestar will raise "
-"either :class:`MissingDependencyException "
+"For missing extra dependencies, Litestar will "
+"raise :class:`MissingDependencyException "
 "<litestar.exceptions.MissingDependencyException>`. For example, if you try "
 "to use the :ref:`SQLAlchemyPlugin <plugins>` without having SQLAlchemy "
 "installed, this will be raised when you start the application."
@@ -82,184 +82,233 @@ msgstr ""
 msgid ""
 "{\n"
 "  \"status_code\": 500,\n"
-"  \"detail\": \"Internal Server Error\",\n"
-"  \"extra\": {}\n"
+"  \"detail\": \"Internal Server Error\"\n"
 "}"
 msgstr ""
 
-#: ../../../usage/exceptions.rst:40
+#: ../../../usage/exceptions.rst:39
+msgid ""
+"``detail`` is the message passed to the exception. For exceptions with the "
+"status code ``500`` it is replaced with ``\"Internal Server Error\"`` unless "
+"`debug mode`_ is enabled, so that internal details are not exposed. If "
+"``extra`` is passed to the exception it is added to the response body, and "
+"``headers`` are set on the response."
+msgstr ""
+
+#: ../../../usage/exceptions.rst:43
 msgid ""
 "Litestar also offers several pre-configured ``HTTPException`` subclasses "
 "with pre-set error codes that you can use, such as:"
 msgstr ""
 
-#: ../../../usage/exceptions.rst:46
+#: ../../../usage/exceptions.rst:49
 msgid "Exception"
 msgstr ""
 
-#: ../../../usage/exceptions.rst:46
+#: ../../../usage/exceptions.rst:49
 msgid "Status code"
 msgstr ""
 
-#: ../../../usage/exceptions.rst:46
+#: ../../../usage/exceptions.rst:49
 msgid "Description"
 msgstr ""
 
-#: ../../../usage/exceptions.rst:48
+#: ../../../usage/exceptions.rst:51
 msgid ":class:`ImproperlyConfiguredException`"
 msgstr ""
 
-#: ../../../usage/exceptions.rst:48 ../../../usage/exceptions.rst:58
+#: ../../../usage/exceptions.rst:51 ../../../usage/exceptions.rst:61
 msgid "500"
 msgstr ""
 
-#: ../../../usage/exceptions.rst:48
+#: ../../../usage/exceptions.rst:51
 msgid "Used internally for configuration errors"
 msgstr ""
 
-#: ../../../usage/exceptions.rst:50
+#: ../../../usage/exceptions.rst:53
 msgid ":class:`ValidationException`"
 msgstr ""
 
-#: ../../../usage/exceptions.rst:50
+#: ../../../usage/exceptions.rst:53
 msgid "400"
 msgstr ""
 
-#: ../../../usage/exceptions.rst:50
+#: ../../../usage/exceptions.rst:53
 msgid "Raised when validation or parsing failed"
 msgstr ""
 
-#: ../../../usage/exceptions.rst:52
+#: ../../../usage/exceptions.rst:55
 msgid ":class:`NotAuthorizedException`"
 msgstr ""
 
-#: ../../../usage/exceptions.rst:52
+#: ../../../usage/exceptions.rst:55
 msgid "401"
 msgstr ""
 
-#: ../../../usage/exceptions.rst:52
+#: ../../../usage/exceptions.rst:55
 msgid "HTTP status code 401"
 msgstr ""
 
-#: ../../../usage/exceptions.rst:54
+#: ../../../usage/exceptions.rst:57
 msgid ":class:`PermissionDeniedException`"
 msgstr ""
 
-#: ../../../usage/exceptions.rst:54
+#: ../../../usage/exceptions.rst:57
 msgid "403"
 msgstr ""
 
-#: ../../../usage/exceptions.rst:54
+#: ../../../usage/exceptions.rst:57
 msgid "HTTP status code 403"
 msgstr ""
 
-#: ../../../usage/exceptions.rst:56
+#: ../../../usage/exceptions.rst:59
 msgid ":class:`NotFoundException`"
 msgstr ""
 
-#: ../../../usage/exceptions.rst:56
+#: ../../../usage/exceptions.rst:59
 msgid "404"
 msgstr ""
 
-#: ../../../usage/exceptions.rst:56
+#: ../../../usage/exceptions.rst:59
 msgid "HTTP status code 404"
 msgstr ""
 
-#: ../../../usage/exceptions.rst:58
+#: ../../../usage/exceptions.rst:61
 msgid ":class:`InternalServerException`"
 msgstr ""
 
-#: ../../../usage/exceptions.rst:58
+#: ../../../usage/exceptions.rst:61
 msgid "HTTP status code 500"
 msgstr ""
 
-#: ../../../usage/exceptions.rst:60
+#: ../../../usage/exceptions.rst:63
 msgid ":class:`ServiceUnavailableException`"
 msgstr ""
 
-#: ../../../usage/exceptions.rst:60
+#: ../../../usage/exceptions.rst:63
 msgid "503"
 msgstr ""
 
-#: ../../../usage/exceptions.rst:60
+#: ../../../usage/exceptions.rst:63
 msgid "HTTP status code 503"
 msgstr ""
 
-#: ../../../usage/exceptions.rst:65
+#: ../../../usage/exceptions.rst:68
 msgid ""
 "When a value fails validation, the result will be "
 "a :class:`~litestar.exceptions.http_exceptions.ValidationException` with the "
-"``extra`` key set to the validation error message."
+"``extra`` key set to a list of validation errors. The response has the "
+"status code ``400``:"
 msgstr ""
 
-#: ../../../usage/exceptions.rst:67
+#: ../../../usage/exceptions.rst:71
+msgid ""
+"{\n"
+"  \"status_code\": 400,\n"
+"  \"detail\": \"Validation failed for POST /users\",\n"
+"  \"extra\": [\n"
+"    {\n"
+"      \"message\": \"Expected `int`, got `str`\",\n"
+"      \"key\": \"id\",\n"
+"      \"source\": \"body\"\n"
+"    }\n"
+"  ]\n"
+"}"
+msgstr ""
+
+#: ../../../usage/exceptions.rst:85
+msgid ""
+"``key`` is the name of the invalid field or parameter, and ``source`` the "
+"part of the request it was taken from, for example ``body`` or ``query``."
+msgstr ""
+
+#: ../../../usage/exceptions.rst:88
 msgid ""
 "All validation error messages will be made available for the API consumers "
 "by default. If this is not your intent, adjust the exception contents."
 msgstr ""
 
-#: ../../../usage/exceptions.rst:72
+#: ../../../usage/exceptions.rst:93
 msgid "Exception handling"
 msgstr ""
 
-#: ../../../usage/exceptions.rst:74
+#: ../../../usage/exceptions.rst:95
 msgid "There are 2 layers of exception handling:"
 msgstr ""
 
-#: ../../../usage/exceptions.rst:76
+#: ../../../usage/exceptions.rst:97
 msgid ""
 "Built-in exception handlers, for all exceptions deriving "
-"from :exc:`LitestarException` and :exc:`HTTPException`"
+"from :exc:`HTTPException`"
 msgstr ""
 
-#: ../../../usage/exceptions.rst:78
+#: ../../../usage/exceptions.rst:98
 msgid "User-defined exception handlers"
 msgstr ""
 
-#: ../../../usage/exceptions.rst:80
+#: ../../../usage/exceptions.rst:100
 msgid ""
 "If an exception is raised, Litestar will first attempt to find a user-"
-"defined exception handler (traversing all application layers from route "
-"handler -> application), defaulting to the built-in ones."
+"defined exception handler, defaulting to the built-in ones. The first match "
+"is used:"
 msgstr ""
 
-#: ../../../usage/exceptions.rst:84
+#: ../../../usage/exceptions.rst:103
+msgid "For an :exc:`HTTPException`, the handler registered for its status code"
+msgstr ""
+
+#: ../../../usage/exceptions.rst:104
+msgid ""
+"The handler registered for the class of the exception, or its closest base "
+"class"
+msgstr ""
+
+#: ../../../usage/exceptions.rst:105
+msgid ""
+"For any other exception, the handler registered for the status code ``500``"
+msgstr ""
+
+#: ../../../usage/exceptions.rst:106
+msgid "For an :exc:`HTTPException`, the built-in handler"
+msgstr ""
+
+#: ../../../usage/exceptions.rst:108
 msgid ""
 "If no exception handler is found, the exception will be re-raised, to be "
 "handled by the ASGI server."
 msgstr ""
 
-#: ../../../usage/exceptions.rst:89
+#: ../../../usage/exceptions.rst:112
+msgid ""
+"Exception handlers are only used for HTTP requests. If an exception is "
+"raised while handling a WebSocket, the connection is closed instead."
+msgstr ""
+
+#: ../../../usage/exceptions.rst:117
 msgid "Built-in exception handlers"
 msgstr ""
 
-#: ../../../usage/exceptions.rst:91
+#: ../../../usage/exceptions.rst:119
 msgid ""
-"Exceptions derived from :exc:`LitestarException` and :exc:`HTTPException` "
-"will be handled by Litestar's built-in exception handlers. Error responses "
-"for these will include the ``detail`` passed to the exception."
+"Exceptions derived from :exc:`HTTPException` will be handled by Litestar's "
+"built-in exception handlers. The response will have the status code set on "
+"that exception, which defaults to ``500``, and the content described in "
+"`Application Exceptions`_."
 msgstr ""
 
-#: ../../../usage/exceptions.rst:95
+#: ../../../usage/exceptions.rst:123
 msgid ""
-"If a subclass the exception is an :exc:`HTTPException`, the response will "
-"have the status code set on that exception, and default to ``500 - "
-"\"Internal Server Error\"`` otherwise."
+"The exception handlers will respect the handler's media type, but fall back "
+"to JSON."
 msgstr ""
 
-#: ../../../usage/exceptions.rst:99
-msgid ""
-"The exception handlers will respect the handler's media type, and but fall "
-"back to JSON."
-msgstr ""
-
-#: ../../../usage/exceptions.rst:101
+#: ../../../usage/exceptions.rst:125
 msgid ""
 "The following handler for instance will default to ``MediaType.TEXT`` so the "
 "exception will be raised as text."
 msgstr ""
 
-#: ../../../usage/exceptions.rst:104
+#: ../../../usage/exceptions.rst:128
 msgid ""
 "from litestar import get\n"
 "from litestar.exceptions import HTTPException\n"
@@ -271,11 +320,11 @@ msgid ""
 "    raise HTTPException(\"nope\", status_code=400)"
 msgstr ""
 
-#: ../../../usage/exceptions.rst:108
+#: ../../../usage/exceptions.rst:132
 msgid "Custom exception handlers"
 msgstr ""
 
-#: ../../../usage/exceptions.rst:110
+#: ../../../usage/exceptions.rst:134
 msgid ""
 "You can customize exception handling by passing a dictionary, mapping either "
 "status codes or exception classes to callables. For example, if you would "
@@ -283,7 +332,7 @@ msgid ""
 "plain-text responses you could do this:"
 msgstr ""
 
-#: ../../../usage/exceptions.rst:115
+#: ../../../usage/exceptions.rst:139
 msgid ""
 "from litestar import Litestar, MediaType, Request, Response, get\n"
 "from litestar.exceptions import HTTPException\n"
@@ -301,6 +350,7 @@ msgid ""
 "        media_type=MediaType.TEXT,\n"
 "        content=detail,\n"
 "        status_code=status_code,\n"
+"        headers=getattr(exc, \"headers\", None),\n"
 "    )\n"
 "\n"
 "\n"
@@ -321,14 +371,26 @@ msgid ""
 "an error occurred"
 msgstr ""
 
-#: ../../../usage/exceptions.rst:118
+#: ../../../usage/exceptions.rst:142
 msgid ""
 "The above will define a top level exception handler that will apply the "
 "``plain_text_exception_handler`` function to all exceptions that inherit "
-"from ``HTTPException``. You could of course be more granular:"
+"from ``HTTPException``."
 msgstr ""
 
-#: ../../../usage/exceptions.rst:123
+#: ../../../usage/exceptions.rst:147
+msgid ""
+"Make sure to use :exc:`litestar.exceptions.HTTPException`. The standard "
+"library has a class of the same name, :exc:`http.client.HTTPException`, "
+"which editors may suggest first. A handler registered for that class is "
+"never called for Litestar's exceptions, and no error is raised."
+msgstr ""
+
+#: ../../../usage/exceptions.rst:152
+msgid "You could of course be more granular:"
+msgstr ""
+
+#: ../../../usage/exceptions.rst:155
 msgid ""
 "from litestar import Litestar, MediaType, Request, Response, get\n"
 "from litestar.exceptions import HTTPException, ValidationException\n"
@@ -397,17 +459,23 @@ msgid ""
 "value error: this is wrong"
 msgstr ""
 
-#: ../../../usage/exceptions.rst:126
+#: ../../../usage/exceptions.rst:158
 msgid ""
 "The choice whether to use a single function that has switching logic inside "
 "it, or multiple functions depends on your specific needs."
 msgstr ""
 
-#: ../../../usage/exceptions.rst:131
+#: ../../../usage/exceptions.rst:163
+msgid ""
+"To return errors in the standardized format defined by RFC 9457, use "
+"the :doc:`problem details plugin </usage/plugins/problem_details>`."
+msgstr ""
+
+#: ../../../usage/exceptions.rst:168
 msgid "Exception handling layers"
 msgstr ""
 
-#: ../../../usage/exceptions.rst:133
+#: ../../../usage/exceptions.rst:170
 msgid ""
 "Since Litestar allows users to define both exception handlers and "
 "middlewares in a layered fashion, i.e. on individual route handlers, "
@@ -415,11 +483,11 @@ msgid ""
 "handlers are required to ensure that exceptions are handled correctly:"
 msgstr ""
 
-#: ../../../usage/exceptions.rst:141
+#: ../../../usage/exceptions.rst:178
 msgid "Exception Handlers"
 msgstr ""
 
-#: ../../../usage/exceptions.rst:144
+#: ../../../usage/exceptions.rst:181
 msgid ""
 "As a result of the above structure, the exceptions raised by the ASGI Router "
 "itself, namely ``404 Not Found`` and ``405 Method Not Allowed`` are handled "
@@ -429,15 +497,19 @@ msgid ""
 "purpose."
 msgstr ""
 
-#: ../../../usage/exceptions.rst:149
+#: ../../../usage/exceptions.rst:186
 msgid ""
-"Litestar supports defining exception handlers on all layers of the app, with "
-"the lower layers overriding layer above them. In the following example, the "
-"exception handler for the route handler function will only handle the "
-"``ValidationException`` occurring within that route handler:"
+"Litestar supports defining exception handlers on all layers of the app. The "
+"handlers of all layers are merged before one is selected, and a lower layer "
+"only overrides a handler that a layer above it registered for the same "
+"status code or exception class. A handler for the status code ``404`` on the "
+"app layer is therefore used before a handler for ``HTTPException`` on the "
+"route handler. In the following example, the exception handler for the route "
+"handler function will only handle the ``ValidationException`` occurring "
+"within that route handler:"
 msgstr ""
 
-#: ../../../usage/exceptions.rst:154
+#: ../../../usage/exceptions.rst:193
 msgid ""
 "from litestar import Litestar, Request, Response, get\n"
 "from litestar.exceptions import HTTPException, ValidationException\n"
@@ -493,4 +565,34 @@ msgid ""
 "wrong\",\"status_code\":500}\n"
 "> curl http://127.0.0.1:8000/greet\n"
 "{\"error\":\"validation error\",\"path\":\"/greet\"}"
+msgstr ""
+
+#: ../../../usage/exceptions.rst:197
+msgid "Debug mode"
+msgstr ""
+
+#: ../../../usage/exceptions.rst:199
+msgid ""
+"If the application is created with ``debug=True`` or run with ``litestar run "
+"--debug``, exceptions that would result in a ``500`` response, and that have "
+"no user-defined exception handler, return the full traceback to the client."
+msgstr ""
+
+#: ../../../usage/exceptions.rst:204
+msgid ""
+"Never enable debug mode in production, as it exposes details of your "
+"application."
+msgstr ""
+
+#: ../../../usage/exceptions.rst:208
+msgid "Logging and reporting exceptions"
+msgstr ""
+
+#: ../../../usage/exceptions.rst:210
+msgid ""
+"To log exceptions or to report them to a monitoring service, use "
+"the :ref:`after_exception <usage/applications:after exception>` hook. It is "
+"called whether or not there is an exception handler for the exception, but "
+"not for exceptions raised after the response has started, for example while "
+"streaming."
 msgstr ""
